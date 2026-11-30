@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Product Playbook — Bản ghi nhớ cá nhân</title>
+<!-- Optional web font; remove these three lines for a fully offline file. The fallback stack below still renders Vietnamese. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6578; --line:#d9dee8; --accent:#1f5fbf; --bg:#ffffff;
+          --font: "Be Vietnam Pro", "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 var(--font); }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1, h2, h3, h4 { line-height: 1.3; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { font-size: 1.05rem; color: var(--muted); margin: 16px 0 4px; }
+  h4 { font-size: 1rem; margin: 14px 0 2px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .step { color: var(--muted); font-style: italic; margin: 0; }
+  .note, .takeaway { border-left: 3px solid var(--accent); padding: 4px 12px; }
+  .note { color: var(--muted); }
+  .takeaway, .method { background: #f4f6fa; }
+  .method { border-left: 3px solid var(--line); padding: 4px 12px; }
+  .small { font-size: .92rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4f6fa; }
+  figure { margin: 16px 0; }
+  svg { max-width: 100%; height: auto; }
+  .page-diagram h2 { margin-top: 0; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  @media print {
+    @page { size: A4; margin: 16mm; }   /* print area: 178 × 265 mm */
+    /* Optional page numbers (Chrome and Edge only): add inside @page above
+       @bottom-center { content: counter(page); font: 9pt var(--font); color: #5b6578; } */
+    body { font-size: 11pt; line-height: 1.55; }
+    main { max-width: none; padding: 0; }
+    p { orphans: 3; widows: 3; }
+    h1, h2, h3, h4, .step { break-after: avoid; }
+    li, tr, figure, .takeaway, .note, .method { break-inside: avoid; }
+    thead { display: table-header-group; }
+    table { font-size: 10pt; }
+    .takeaway, .note, .method, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    svg { max-width: 100%; max-height: 228mm; height: auto; }
+    .page-diagram { break-before: page; break-after: page; }   /* one-page sketchnote */
+    .page-diagram h2 { margin-top: 0; }
+    figcaption { font-size: 9pt; margin-top: 2mm; }
+    .chapter-break { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The AI Product Playbook: Strategies, Skills, and Frameworks for the AI-Driven Product Manager</h1>
+  <p class="meta">Marily Nika &amp; Diego Granados · 2026 · Nguồn Tier C · Chế độ Đọc thong thả · 28/11/2026</p>
+  <p class="note">Tier C: bản ghi nhớ dựng từ toàn văn file PDF bạn cung cấp (327 trang). Các bản đọc rút gọn là diễn đạt lại bằng lời của mình, không phải trích nguyên văn. Con số và ví dụ lấy từ sách; phần nào là diễn giải của mình thì có đánh dấu. Chưa có phần nào được kiểm chứng với nguồn ngoài sách.</p>
+
+  <h2>Cuốn sách trong một trang</h2>
+  <p>Hai tác giả làm sản phẩm AI tại Google từng thấy nhiều đội kỹ thuật dựng được mô hình mạnh nhưng sản phẩm vẫn không chạm tới người dùng. Họ cũng thấy nhiều lãnh đạo sản phẩm bị thuật ngữ làm chùn bước. Vì vậy họ cho rằng người quản lý sản phẩm (PM) thành công trong thời AI là người biết kết hợp nghề làm sản phẩm lâu đời với hiểu biết đủ sâu về AI, chứ không cần thành nhà khoa học dữ liệu. Sách đi theo ba chặng. Chặng một xây kiến thức nền về AI và học máy. Chặng hai giới thiệu ba kiểu AI PM để bạn tìm chỗ đứng. Chặng ba dạy cách tìm cơ hội, tính ROI, triển khai và làm AI có trách nhiệm, rồi kết bằng lộ trình nghề nghiệp.</p>
+  <ul>
+    <li><strong>Biết đủ để hợp tác, không cần biết để tự làm.</strong> PM cần hiểu cách mô hình học và được đánh giá để đặt câu hỏi đúng và nhận ra việc nào khả thi.</li>
+    <li><strong>Chọn chỉ số theo cái giá của lỗi.</strong> Độ chính xác chung chưa đủ. Cần cân giữa precision và recall tùy lỗi nào tốn kém hơn cho sản phẩm.</li>
+    <li><strong>Từ hiệu năng mô hình đến tác động kinh doanh.</strong> Một mô hình chỉ có giá trị khi được đo bằng baseline, A/B test và ROI.</li>
+    <li><strong>Con người trong vòng lặp (human-in-the-loop).</strong> Kết hợp phán đoán của người với AI là điều kiện để sản phẩm đáng tin.</li>
+    <li><strong>Không có một con đường AI PM duy nhất.</strong> Ba vai trò khác nhau, cộng với đạo đức và sự thích nghi, quyết định hướng đi lâu dài.</li>
+  </ul>
+
+  <h2>Phương pháp và khung trong sách</h2>
+  <p class="small">Lấy từ các chương đã đọc (cả 12 chương). Sách không nêu nguồn gốc cho hầu hết các mục dưới đây, nên "nhãn nguồn" ghi là sách trình bày như khung của chính mình hay chỉ trình bày lại kỹ thuật chuẩn của ngành; mình không đoán thêm về xuất xứ.</p>
+
+  <h3>Phương pháp và kỹ thuật</h3>
+
+  <h4>Năm nguyên tắc dẫn đường của AI PM</h4>
+  <p>Chương 1 · Dùng khi bắt đầu hoặc rà soát một ý tưởng AI. Mỗi nguyên tắc kèm một câu hỏi tự kiểm tra: (1) Bắt đầu từ vấn đề, không từ công nghệ: có bằng chứng nào cho thấy AI hiệu quả hơn giải pháp đơn giản không? (2) Dữ liệu là nền móng: ta có dữ liệu chất lượng, đại diện và được thu thập hợp đạo đức không? (3) Chấp nhận xác suất: sản phẩm xử lý ra sao khi dự đoán sai? (4) Trách nhiệm từ ngày đầu: rủi ro đạo đức nào cần giảm ngay từ thiết kế? (5) Nghĩ theo vòng đời: kế hoạch giám sát, bảo trì và huấn luyện lại sau ra mắt là gì? Ví dụ trong sách: Zillow Offers (chương 1) cho thấy hậu quả khi bỏ qua nguyên tắc về cái giá của lỗi. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Chia dữ liệu và đánh giá bằng ma trận nhầm lẫn</h4>
+  <p>Chương 2 (nhắc lại ở chương 3 và 9) · Dùng để đánh giá mô hình phân loại. Các bước: chia dữ liệu thành tập huấn luyện, tập kiểm định (chỉnh hyperparameter) và tập kiểm tra (dữ liệu chưa từng thấy); đếm TP, FN, FP, TN; tính Accuracy = (TP + TN) / tổng, Precision = TP / (TP + FP), Recall = TP / (TP + FN), và F1 là trung bình điều hòa của precision và recall; chọn chỉ số theo cái giá của dương tính giả và âm tính giả. Ví dụ trong sách: TP=8, FN=2, FP=3, TN=7 cho accuracy 75%, precision 73%, recall 80%. Nhãn nguồn: kỹ thuật chuẩn của ngành, sách trình bày lại. Tier C.</p>
+
+  <h4>Triển khai Human-in-the-Loop (HITL) theo năm bước</h4>
+  <p>Chương 2 · Dùng khi mô hình chạm giới hạn hoặc rủi ro cao. Các bước: (1) xác định các điểm quyết định then chốt cần con người, dựa trên mức rủi ro, độ phức tạp và độ tự tin của mô hình; (2) thiết kế quy trình rõ ràng cho người và AI; (3) đào tạo người duyệt; (4) đo và tối ưu bằng tỷ lệ đồng thuận, tỷ lệ can thiệp, thời gian xử lý và mức hài lòng của người dùng; (5) lặp lại khi dữ liệu đổi. Ví dụ trong sách: kiểm duyệt nội dung, hỗ trợ chẩn đoán y tế, chatbot chuyển ca khó cho nhân viên, phát hiện gian lận, sàng lọc hồ sơ tuyển dụng. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Quy trình học có giám sát, học không giám sát, đánh giá AI tạo sinh và prompt engineering</h4>
+  <p>Chương 3 · Dùng để chọn và hiểu từng kỹ thuật ML. Học có giám sát có năm bước: chuẩn bị và chia dữ liệu (ví dụ 8.000 và 2.000 ticket), chọn thuật toán, huấn luyện (hàm mất mát, gradient descent, learning rate), đánh giá (accuracy, precision, recall, F1), triển khai. Học không giám sát có năm bước: chuẩn bị dữ liệu, chọn thuật toán (K-Means, PCA), khám phá mẫu, diễn giải bởi con người, ứng dụng. Đánh giá AI tạo sinh (GenAI Evals) có ba cách: đánh giá bởi con người, số liệu tự động (BLEU, ROUGE, perplexity) và kết hợp; chọn theo tiêu chí, dữ liệu, chi phí và mức rủi ro. Prompt engineering có sáu nguyên tắc: rõ ràng, ngữ cảnh, định dạng và giọng, ví dụ (few-shot), lặp lại, điều khiển tham số (temperature, top-p, độ dài tối đa). Ví dụ trong sách: phân loại ticket hỗ trợ, bộ lọc thư rác. Nhãn nguồn: kỹ thuật chuẩn của ngành, sách trình bày lại. Tier C. <em>Lưu ý: các bước ghi theo tên giai đoạn mình rút ra khi đọc; chi tiết từng bước nằm trong chương 3.</em></p>
+
+  <h4>Vòng đời AI tám giai đoạn</h4>
+  <p>Chương 4 · Dùng để biết PM làm gì ở từng giai đoạn của một dự án AI. Các bước: (1) xác định vấn đề và hiểu kinh doanh; (2) thu thập và khám phá dữ liệu; (3) tiền xử lý dữ liệu; (4) feature engineering; (5) chọn và huấn luyện mô hình; (6) đánh giá và tinh chỉnh; (7) triển khai và giám sát (data drift, concept drift, kế hoạch dự phòng); (8) huấn luyện lại và bảo trì. Ví dụ trong sách: dịch vụ phát video theo gói giảm churn, với các đặc trưng như độ gần đây của lần dùng cuối. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Lập kế hoạch thử nghiệm A/B theo ví dụ ngày làm việc</h4>
+  <p>Chương 5 · Dùng khi cải tiến một tính năng đang chạy. Các bước: xác định giả thuyết, chọn chỉ số mục tiêu (ví dụ tỷ lệ chấp nhận gợi ý), tính cỡ mẫu, lên kế hoạch triển khai, phân khúc người dùng để xem tính năng chạy khác nhau thế nào giữa các nhóm. Ví dụ trong sách: Smart Compose. Nhãn nguồn: kỹ thuật chuẩn của ngành, sách trình bày lại. Tier C.</p>
+
+  <h4>Thang ba mức thành thạo kỹ năng</h4>
+  <p>Chương 6 (cũng dùng ở chương 5 và 7) · Dùng để đối chiếu một vai trò với từng nhóm kỹ năng. Ba mức: Foundational (hiểu cơ bản để theo kịp thảo luận), Working Knowledge (áp dụng độc lập trong tình huống thường gặp), Expert (thành thạo sâu, đủ dẫn dắt người khác), áp cho bốn nhóm: nghề PM cốt lõi, nền tảng kỹ thuật, lãnh đạo và hợp tác, vòng đời và vận hành AI. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Phân nhóm công cụ AI cho PM</h4>
+  <p>Chương 7 · Dùng khi chọn công cụ cho quy trình làm việc. Năm nhóm: lên ý tưởng và viết (Gemini, Claude, ChatGPT), nghiên cứu theo thời gian thực (Perplexity, Grok), chắt lọc thông tin từ tài liệu (NotebookLM), năng suất họp và quy trình (Granola, Otter.ai, SuperWhisper), dựng nguyên mẫu và giao diện (Bolt kết hợp Cursor, v0.dev, Lovable). Tác giả nhấn mạnh danh sách chỉ là ảnh chụp tại một thời điểm. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Khám phá và đánh giá cơ hội AI</h4>
+  <p>Chương 8 · Dùng khi tìm chỗ nên đưa AI vào sản phẩm. Các bước: (1) tìm vấn đề giàu dữ liệu trong bốn vùng (tác vụ lặp lại, nhận dạng mẫu, cá nhân hóa, nút thắt phân tích dữ liệu) bằng cách đọc nhật ký hành vi, dữ liệu nội dung, dữ liệu hiệu năng và phản hồi; (2) ghép vấn đề với năm năng lực (phân loại, phân cụm, tạo sinh, gợi ý, phát hiện bất thường); (3) áp "ống kính AI" lên hành trình người dùng: vẽ lộ trình, đánh dấu điểm chạm, ghi mục tiêu từng bước, rồi nối điểm đau với năng lực AI; (4) tìm cơ hội nâng cấp tính năng sẵn có (phân tích phản hồi, xem dữ liệu sử dụng, so với đối thủ, câu hỏi "nếu có thông tin hoàn hảo"); (5) sàng qua hai bộ lọc: năm mối lo đạo đức (thiên kiến và công bằng, quyền riêng tư, minh bạch và giải thích, nguy cơ lạm dụng, trách nhiệm giải trình) và năm yếu tố khả thi (dữ liệu có sẵn và chất lượng, truy cập, quyền sử dụng, nguồn lực kỹ thuật, phạm vi bắt đầu nhỏ). Sách cũng đưa năm kỹ thuật ý tưởng: AI Feature Storming (liệt kê thật nhiều ý tưởng trong 15–30 phút), AI Scenario Planning (cặp "trước AI / sau AI" cho 2–3 kịch bản), Data Opportunity Mapping (kiểm kê dữ liệu rồi nối với ứng dụng AI và giá trị người dùng), AI Capability Alignment (ghép vấn đề với năng lực), AI-Powered Feature Reverse Engineering (học từ tính năng AI của sản phẩm khác, như Smart Compose của Gmail). Ví dụ trong sách: tìm kiếm trong hệ thống quản lý tài liệu, chatbot hỗ trợ khách hàng, bảng điều khiển marketing. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Chọn chỉ số theo ngữ cảnh và tính ROI cho dự án AI</h4>
+  <p>Chương 9 · Dùng để nối hiệu năng mô hình với kết quả kinh doanh. Bốn bước chọn chỉ số: xác định mục tiêu kinh doanh và nối với nhu cầu người dùng, cân nhắc loại bài toán, đánh giá chi phí của lỗi, chuyển chỉ số kỹ thuật thành tác động kinh doanh. Quy trình chín bước qua ví dụ churn: (1) mục tiêu kinh doanh; (2) giải pháp AI; (3) dữ liệu và đặc trưng; (4) chỉ số; (5) baseline; (6) huấn luyện và đánh giá; (7) A/B test; (8) tính kết quả và ROI; (9) giám sát và bảo trì. Hướng dẫn A/B test tám bước: (1) giả thuyết đo được; (2) chỉ số chính và chỉ số phụ; (3) cỡ mẫu (baseline, MDE, power, alpha); (4) chia ngẫu nhiên; (5) triển khai chỉ thay một biến; (6) chạy đủ lâu và đừng nhìn lén quá nhiều; (7) phân tích bằng p-value, khoảng tin cậy và ý nghĩa thực tế; (8) kết luận và hành động theo ba kết quả (dương, không có ý nghĩa thống kê, âm). Ví dụ trong sách: nền tảng học trực tuyến với 10.000 người dùng, phí 50 đô la mỗi tháng, churn giảm từ 20% xuống 15%, tương đương 25.000 đô la mỗi tháng hoặc 300.000 đô la mỗi năm, chưa trừ chi phí. Nhãn nguồn: kỹ thuật chuẩn của ngành, sách trình bày lại. Tier C.</p>
+
+  <h4>Dây chuyền MLOps sáu giai đoạn</h4>
+  <p>Chương 10 · Dùng để đưa mô hình từ phòng thí nghiệm vào sản phẩm và giữ nó chạy tốt. Các bước: (1) kỹ thuật dữ liệu; (2) phát triển mô hình; (3) kiểm định và kiểm thử (hiệu năng, thiên kiến và công bằng, bảo mật, dựng A/B test); (4) triển khai (môi trường, API, đóng gói, chiến lược ra mắt như canary, theo pha, toàn bộ hay A/B test); (5) giám sát (chỉ số chính, model drift, cảnh báo, phản hồi người dùng); (6) huấn luyện lại và cập nhật (điều kiện kích hoạt, pipeline tự động, A/B test bản mới, kế hoạch rollback). Ba trụ cột: CI/CD, IaC (Infrastructure as Code) và cộng tác. Ví dụ trong sách: ví dụ churn của chương 9 kể lại từ góc MLOps, mỗi bước có "việc kỹ thuật", "việc của PM" và "vì sao quan trọng". Nhãn nguồn: thực hành chuẩn của ngành, sách trình bày lại. Tier C.</p>
+
+  <h4>Năm nguồn thiên kiến, sáu hành động giảm thiên kiến và mười bước cho AI đúng đạo đức và pháp luật</h4>
+  <p>Chương 11 · Dùng khi thiết kế, kiểm thử và vận hành tính năng AI. Năm nguồn thiên kiến: mẫu, định kiến, đo lường, loại trừ, thuật toán. Sáu hành động cho nhóm được bảo vệ: kiểm toán dữ liệu, chỉ số công bằng, kỹ thuật giảm thiên kiến (lấy mẫu lại, đặt lại trọng số, adversarial debiasing), minh bạch và khả năng giải thích, giám sát sau triển khai, con người trong vòng lặp. Mười bước: (1) checklist đạo đức và pháp lý trước phát triển; (2) khung quản trị dữ liệu; (3) khả năng giải thích (mô hình dễ hiểu, hoặc feature importance, LIME, SHAP); (4) phản hồi và khiếu nại; (5) theo dõi quy định; (6) con người trong vòng lặp cho ứng dụng rủi ro cao; (7) tài liệu hóa; (8) hội đồng hoặc quy trình xem xét đạo đức; (9) đào tạo; (10) đánh giá tác động. Ví dụ trong sách: công cụ tuyển dụng học từ dữ liệu tuyển dụng thiên về nam giới, mã bưu điện đóng vai trò đặc trưng đại diện cho chủng tộc. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Lộ trình sự nghiệp AI PM</h4>
+  <p>Chương 12 · Dùng khi vạch hướng phát triển cá nhân. Các nhóm việc: học liên tục (theo dõi xu hướng mỗi tuần, thử nghiệm khoảng một giờ mỗi hai tuần, học có cấu trúc) → tư duy lấy người dùng làm trung tâm → hợp tác liên chức năng (data scientist, UX, pháp lý) → hồ sơ dự án (dự án phụ, case study, đóng góp mã nguồn mở) → tầm nhìn cá nhân (thế mạnh, mốc, tác động đạo đức) → bền bỉ và thích ứng (lặp nhanh, phương án dự phòng, ăn mừng tiến bộ nhỏ). Hình 12-1 của sách nói bảy bước, còn phần chữ mình đọc có sáu nhóm việc cộng phần "Final Thoughts". Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h3>Khung và mô hình sách dùng</h3>
+
+  <h4>AI, ML và Deep Learning; phổ năng lực AI</h4>
+  <p>Chương 1 và 3 · Cấu trúc: AI là mục tiêu rộng tạo ra hành vi thông minh; ML là phần con trong đó hệ thống học từ dữ liệu; Deep Learning là nhánh của ML dùng mạng nơ-ron nhiều tầng. Theo phổ năng lực có AI hẹp (ANI), AI tổng quát (AGI) và siêu AI (ASI); mọi sản phẩm hiện nay, kể cả AI tạo sinh, thuộc loại hẹp. Nhãn nguồn: khái niệm chuẩn, sách trình bày lại. Tier C.</p>
+
+  <h4>Bốn kỹ thuật ML và kiến trúc LLM</h4>
+  <p>Chương 3 · Cấu trúc: học có giám sát (dữ liệu có nhãn), học không giám sát (dữ liệu không nhãn, tìm cấu trúc), học tăng cường (tác nhân, môi trường, hành động, phần thưởng, chính sách), AI tạo sinh (LLM dựa trên transformer: token, embedding, attention, dự đoán token tiếp theo). Tám "gotcha" của LLM: hallucination, thiên kiến và nội dung độc hại, thiếu hiểu biết về thế giới, quên ngữ cảnh dài, khó giải thích, nhạy với prompt, phụ thuộc dữ liệu, nguy cơ phụ thuộc quá mức. Nhãn nguồn: kiến thức chuẩn, sách trình bày lại. Tier C.</p>
+
+  <h4>Ba vai trò AI PM</h4>
+  <p>Chương 5–7 · Cấu trúc: AI-Experiences PM (định hình trải nghiệm người dùng với AI, lấy người dùng làm trung tâm), AI-Builder PM (xây nền tảng, mô hình và khung dùng chung; khách hàng là các đội nội bộ), AI-Enhanced PM (dùng AI để cải thiện quy trình PM của mình và nhóm). Đây là các trọng tâm chứ không phải chức danh loại trừ nhau. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h4>Hai tầng đo lường của ROI AI</h4>
+  <p>Chương 9 · Cấu trúc: tầng chỉ số hiệu năng mô hình (chính xác, nhanh) và tầng chỉ số kết quả kinh doanh (giảm churn, tăng doanh thu); PM bắc cầu giữa hai tầng bằng baseline và A/B test. Nhãn nguồn: sách trình bày như khung riêng. Tier C.</p>
+
+  <h2>Danh sách chương</h2>
+  <p class="step">PHẦN I — Foundational AI/ML Concepts (Kiến thức nền về AI và học máy)</p>
+  <ul>
+    <li><strong>Chương 01:</strong> AI khác ML ở đâu, vì sao PM cần phân biệt, cùng bảng thuật ngữ, các quan niệm sai thường gặp và nguyên tắc dẫn đường.</li>
+    <li><strong>Chương 02:</strong> Mô hình học qua huấn luyện, kiểm định, kiểm tra. Cách đo hiệu năng, overfitting và underfitting, và vai trò của con người trong vòng lặp.</li>
+    <li><strong>Chương 03:</strong> Bốn loại học máy, cách LLM hoạt động và giới hạn của chúng, đánh giá AI tạo sinh, prompt engineering và mạng nơ-ron.</li>
+    <li><strong>Chương 04:</strong> Tám giai đoạn của vòng đời AI, từ xác định vấn đề đến huấn luyện lại, và việc PM làm ở mỗi giai đoạn.</li>
+  </ul>
+  <p class="step">PHẦN II — AI PM Specializations (Các chuyên môn AI PM)</p>
+  <ul>
+    <li><strong>Chương 05:</strong> Vai trò định hình trải nghiệm người dùng với AI: trách nhiệm, kỹ năng, một ngày làm việc và cách phối hợp với các vai khác.</li>
+    <li><strong>Chương 06:</strong> Vai trò xây nền tảng AI cho cả tổ chức: trách nhiệm, kỹ năng cần có, thách thức và cách làm việc với đội kỹ thuật.</li>
+    <li><strong>Chương 07:</strong> Dùng AI để làm công việc PM tốt hơn, kèm ví dụ công cụ và bảng so sánh kỹ năng của cả ba vai trò.</li>
+  </ul>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft (Nối kiến thức AI với nghề PM)</p>
+  <ul>
+    <li><strong>Chương 08:</strong> Tìm ra chỗ AI đáng làm trong sản phẩm, ghép bài toán với năng lực AI, rồi sàng lọc bằng góc nhìn đạo đức và khả thi.</li>
+    <li><strong>Chương 09:</strong> Biến chỉ số kỹ thuật thành giá trị kinh doanh qua ví dụ dự đoán khách rời bỏ, cùng hướng dẫn A/B test cho AI.</li>
+    <li><strong>Chương 10:</strong> MLOps là dây chuyền đưa mô hình từ phòng thí nghiệm lên sản phẩm thật, minh họa lại bằng ví dụ churn.</li>
+    <li><strong>Chương 11:</strong> Nhận diện và giảm thiên kiến, thiết kế công bằng cho nhóm được bảo vệ, rồi nối nguyên tắc đạo đức với quy định pháp lý.</li>
+    <li><strong>Chương 12:</strong> Gợi ý xây danh mục dự án, tầm nhìn nghề nghiệp, sự bền bỉ và thích ứng khi bước vào AI PM.</li>
+  </ul>
+
+  <h2 class="chapter-break">Chương 01 — Artificial Intelligence and Machine Learning (Trí tuệ nhân tạo và học máy)</h2>
+  <p class="step">PHẦN I — Foundational AI/ML Concepts</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>AI là mục tiêu rộng, tạo ra máy móc hành xử thông minh. ML (học máy) là một cách đạt mục tiêu đó bằng việc học từ dữ liệu, và Deep Learning (học sâu) là nhánh chuyên biệt của ML. Sự phân biệt này quyết định việc đánh giá khả thi, nguồn lực và kỳ vọng của người dùng.</li>
+    <li>Bốn quan niệm sai phổ biến (AI là hộp đen kỳ diệu, cần bộ dữ liệu hoàn hảo mới bắt đầu được, AI thay được nghiên cứu người dùng, ra mắt xong là xong) đều dẫn PM đến quyết định tồi.</li>
+    <li>Năm nguyên tắc dẫn đường: bắt đầu từ vấn đề, dữ liệu là nền móng, chấp nhận xác suất, đặt trách nhiệm lên đầu, và nghĩ theo vòng đời.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Các tác giả mở đầu bằng một cảnh quen thuộc: PM ngồi họp mà nghe người ta nói về "huấn luyện mô hình" hay "precision so với recall" thì thấy lạc lõng. Chương này nhằm dạy bạn "nói được ngôn ngữ" của AI để dẫn dắt nhóm, chứ không dạy bạn viết thuật toán.</p>
+  <p>Điểm xuất phát là phân biệt hai khái niệm hay bị dùng lẫn. Artificial Intelligence (AI) là mục tiêu tạo ra máy móc mô phỏng trí thông minh con người, và theo truyền thống nó thường chạy bằng các luật lập trình sẵn. Một máy chơi cờ đời đầu là AI nhưng không học gì, chỉ làm theo hàng loạt chỉ dẫn. Machine Learning (ML) là phần con của AI trong đó hệ thống tự rút ra quy luật từ dữ liệu rồi cải thiện theo thời gian. Deep Learning (DL) là nhánh của ML dùng mạng nơ-ron nhiều tầng để học các mẫu rất phức tạp. Tác giả ví ML như dạy chó làm trò: bạn không lập trình cơ bắp của nó, bạn cho xem ví dụ và thưởng. Với PM, sự khác biệt này có bốn hệ quả. ML cần dữ liệu nên phải tính công thu thập và gắn nhãn. Mô hình học dần nên lịch phát hành phải có các vòng lặp. Tính năng ML khó đoán hơn tính năng theo luật nên phải quản lý kỳ vọng người dùng. Và việc phán đoán khả thi bắt đầu từ chỗ biết bài toán hợp với loại nào. Chatbot trả lời FAQ theo kịch bản là AI không phải ML, bộ lọc thư rác học từ mẫu là ML, còn xe tự lái là AI chạy bằng ML.</p>
+  <p>Phần tiếp theo gỡ bốn ngộ nhận. Thứ nhất, AI không phải hộp đen kỳ diệu: nó là toán và thống kê chạy trên dữ liệu, và PM ảnh hưởng nhiều đến chất lượng dữ liệu cũng như cách định nghĩa vấn đề. Thứ hai, bạn không cần bộ dữ liệu khổng lồ và hoàn hảo trước khi bắt đầu, vì nhiều dự án hiệu quả khởi đầu bằng bộ dữ liệu nhỏ, được chọn kỹ, để dựng một "AI MVP". Thứ ba, AI không thay được nghiên cứu người dùng, vì AI cho biết người dùng đang làm gì nhưng không cho biết vì sao. Thứ tư, ra mắt không phải điểm kết thúc, vì hiệu năng mô hình có thể giảm khi dữ liệu thực tế đổi khác (model drift, tức trôi mô hình). Sau đó là bảng thuật ngữ gồm mô hình, dữ liệu huấn luyện, suy luận (inference), đặc trưng (feature), nhãn (label), mạng nơ-ron, xử lý ngôn ngữ tự nhiên, AI tạo sinh và prompt engineering, mỗi mục kèm lời giải thích đơn giản và ví dụ.</p>
+  <p>Rồi năm ca thực tế cho thấy PM làm gì ở từng tình huống. Ở Spotify, Discover Weekly dùng collaborative filtering để so thói quen nghe của bạn với hàng triệu người khác. PM không phát minh thuật toán mà hiểu rõ vấn đề "khám phá nhạc quá khó" và bảo vệ trải nghiệm bất ngờ hằng tuần. Ca Zillow là bài học cảnh báo. Zestimate là tính năng thông tin thành công, nhưng khi công ty dùng cùng loại dự đoán để tự động mua và bán lại nhà trong Zillow Offers, sai số nhỏ nhân lên qua hàng nghìn giao dịch giá trị cao và dẫn đến thua lỗ hàng trăm triệu đô la rồi đóng cửa mảng này. Bài học là PM phải hiểu chi phí của việc sai, không chỉ độ chính xác. Uber dùng ML dự đoán cung cầu theo thời gian thực để tăng giá khi thiếu xe, và PM phải cân bằng sức khỏe thị trường với cảm nhận khó chịu của từng khách. Meta dùng nhiều lớp AI để kiểm duyệt nội dung ở quy mô khổng lồ, nên PM luôn phải cân giữa bỏ sót nội dung có hại và gỡ nhầm nội dung hợp lệ. Duolingo cá nhân hóa bài học bằng các mô hình dự đoán khả năng làm đúng, giữ người học ở "vùng vừa sức", và thêm tính năng AI tạo sinh như nhập vai hội thoại.</p>
+  <p>Chương khép lại bằng năm nguyên tắc dẫn đường, mỗi nguyên tắc có một câu hỏi để PM tự hỏi. Có nguyên tắc nhấn rằng AI chỉ nên dùng khi nó thực sự là cách tốt nhất, vì đôi khi giải pháp không-AI đơn giản lại nhanh và đáng tin hơn. Có nguyên tắc nói trong ML, logic cốt lõi được học từ dữ liệu, nên chất lượng dữ liệu đặt trần cho sản phẩm. Phần xác suất nhắc rằng mô hình chỉ nói "98% khả năng là thư rác", nên sản phẩm phải biết xử lý lúc mô hình sai. Đạo đức phải vào từ ngày đầu, vì kiểm tra thiên kiến sát ngày ra mắt thì đã muộn. Và ra mắt mô hình là vạch xuất phát của một vòng đời giám sát và huấn luyện lại.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Trước khi hỏi "dùng AI thế nào", PM phải hỏi AI có thực sự là cách tốt nhất cho vấn đề này không, rồi thiết kế quanh việc dữ liệu, xác suất và vòng đời của mô hình đều không hoàn hảo.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Năm nguyên tắc dẫn đường của AI PM, mỗi nguyên tắc kèm một câu hỏi để tự kiểm tra: (1) Bắt đầu từ vấn đề, không từ công nghệ: có bằng chứng nào cho thấy AI hiệu quả hơn giải pháp đơn giản không? (2) Dữ liệu là nền móng: ta có dữ liệu chất lượng, đại diện và được thu thập hợp đạo đức không? (3) Chấp nhận xác suất: sản phẩm xử lý ra sao khi dự đoán sai? (4) Trách nhiệm từ ngày đầu: rủi ro đạo đức nào cần giảm ngay từ thiết kế? (5) Nghĩ theo vòng đời: kế hoạch giám sát, bảo trì và huấn luyện lại sau ra mắt là gì?</p>
+
+  <h3>Đào sâu: năm case study của chương 1</h3>
+  <p>Mỗi ca trong năm ca này nhấn vào một việc khác của PM, nên khi đọc chung chúng thành một bộ bài học liền mạch. Tác giả dặn trước rằng ở cả năm ca, điểm xuất phát đều là hiểu sâu một vấn đề của người dùng hoặc của doanh nghiệp, chứ không phải một công nghệ.</p>
+  <p><strong>Spotify Discover Weekly: hiểu vấn đề trước.</strong> Với thư viện hơn 100 triệu bài, người dùng gặp "nghịch lý của sự lựa chọn" và cứ nghe lại bài cũ. Spotify không dùng luật đơn giản kiểu "người nghe nghệ sĩ X cũng nghe nghệ sĩ Y". Họ dùng collaborative filtering: hệ thống xem bạn nghe, bỏ qua, thêm vào playlist hay nghe lại bài nào, rồi so với hàng triệu người khác để tìm những người có khẩu vị giống bạn. Sau đó nó gợi ý các bài họ đang nghe mà bạn chưa nghe. Theo tác giả, việc của PM không phải phát minh thuật toán mà là nhìn ra vấn đề và bảo vệ trải nghiệm. Kết quả được gói thành một playlist mỗi tuần, tạo ra niềm vui tìm được nghệ sĩ mới, và đó là thứ kéo người dùng ở lại.</p>
+  <p><strong>Zillow Zestimate và Zillow Offers: chi phí của việc sai.</strong> Zestimate là mô hình hồi quy học từ đặc điểm ngôi nhà, các giao dịch gần đây và xu hướng thị trường. Làm công cụ cung cấp thông tin, nó rất thành công. Rắc rối đến khi công ty dùng đúng loại dự đoán đó để tự động mua hàng nghìn căn nhà rồi bán lại. Một sai số nhỏ, vốn chấp nhận được với người chỉ muốn tham khảo giá, nhân lên qua hàng nghìn giao dịch giá trị cao và gây thua lỗ hàng trăm triệu đô la, dẫn đến việc đóng mảng này. Cùng một mô hình nhưng đổi ứng dụng thì rủi ro đổi theo. Vì vậy PM phải hiểu cả độ chính xác lẫn cái giá của việc sai, rồi giới hạn phạm vi dùng tính năng cho phù hợp.</p>
+  <p><strong>Uber surge pricing: tối ưu thời gian thực và cảm nhận người dùng.</strong> ML dự đoán cung cầu ngay lúc đó, dựa trên giờ giấc, thời tiết, sự kiện địa phương và dữ liệu lịch sử. Khi cầu vượt cung, giá tự tăng. Tăng giá có hai tác dụng cùng lúc: kéo thêm tài xế ra đường và làm giảm cầu từ khách nhạy cảm về giá, nên thị trường cân bằng nhanh hơn. Thách thức của PM nằm ở tâm lý hơn là kỹ thuật. Họ phải quản lý một trải nghiệm có thể khiến người dùng khó chịu, đồng thời truyền đạt rằng giá cao là để bạn thực sự gọi được xe.</p>
+  <p><strong>Meta, phát hiện nội dung có hại: hai loại lỗi.</strong> Con người không thể duyệt hàng tỷ bài đăng mỗi ngày. Meta dùng hệ thống nhiều lớp: mô hình đơn giản gắn cờ nội dung vi phạm đã biết, các mô hình học sâu và cả LLM hiểu ngữ cảnh để phát hiện dạng nội dung mới. Hệ thống ưu tiên nội dung nghiêm trọng nhất và chuyển các ca nhập nhằng cho đội duyệt người thật. PM luôn phải cân giữa false negative (bỏ sót nội dung có hại) và false positive (gỡ nhầm nội dung hợp lệ, có thể bị coi là kiểm duyệt). Vì thế việc của họ gồm định nghĩa chính sách rõ ràng, báo cáo minh bạch và lập quy trình khiếu nại.</p>
+  <p><strong>Duolingo: nhiều tính năng cùng phục vụ một kết quả.</strong> Nhóm mô hình tên Birdbrain dự đoán xác suất bạn làm đúng một bài tập, từ đó chỉnh bài học để giữ bạn trong "vùng Goldilocks", tức không quá khó và không quá dễ. Tác giả nói Duolingo còn dùng GPT-4 cho tính năng như Roleplay và Explain my Answer. Mục tiêu kinh doanh là giữ chân người dùng, và con đường đi qua kết quả học tập. PM tìm mọi chỗ trong hành trình học mà AI cá nhân hóa được, rồi xếp thứ tự và ghép chúng thành một sản phẩm mạch lạc.</p>
+  <p><strong>Điểm chung (diễn giải của mình):</strong> đóng góp của PM nằm ở việc định phạm vi, chọn đánh đổi và thiết kế trải nghiệm xung quanh mô hình. Phần thuật toán gần như chỉ là nền.</p>
+  <p class="note">Lưu ý: đây là phần mình diễn giải. Các ca được kể ngắn, từ góc nhìn bên ngoài, và bốn trong năm ca là thành công, nên chỉ Zillow cho thấy hậu quả khi sai. Các con số như hơn 100 triệu bài hay hàng trăm triệu đô la thua lỗ là do tác giả nêu, và trong phần mình đọc sách không kèm nguồn dẫn.</p>
+
+  <h2 class="chapter-break">Chương 02 — How Machine Learning Models Learn: A Peek Under the Hood (Mô hình học máy học như thế nào: nhìn vào bên trong)</h2>
+  <p class="step">PHẦN I — Foundational AI/ML Concepts</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Mô hình học bằng cách chia dữ liệu làm ba phần: huấn luyện (training), kiểm định (validation) và kiểm tra (testing). Chất lượng dự đoán không vượt quá chất lượng dữ liệu đã học.</li>
+    <li>Đánh giá mô hình cần nhìn qua ma trận nhầm lẫn (confusion matrix), và PM phải chọn giữa precision và recall tùy cái giá của từng loại lỗi.</li>
+    <li>Mục tiêu là khả năng tổng quát hóa (generalization): tránh overfitting (học thuộc) lẫn underfitting (học quá thô), và dùng Human-in-the-Loop (HITL) khi mô hình chạm giới hạn.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Các tác giả dùng một ví dụ quen thuộc để giải thích: dạy một đứa trẻ nhận ra táo, chuối và cam. Mô hình nhìn vào các đặc trưng (features), tức những thuộc tính đo được của dữ liệu, ở đây là màu sắc và hình dạng. PM cùng đội dữ liệu chọn đặc trưng sao cho liên quan đến kết quả cần dự đoán, thu thập được và dễ hiểu.</p>
+  <p>Quá trình học diễn ra qua ba pha. Toàn bộ dữ liệu được chia thành tập huấn luyện lớn nhất để dạy mô hình tìm mẫu, tập kiểm định nhỏ hơn để chỉnh các thiết lập gọi là hyperparameter (giống bài kiểm tra thử), và tập kiểm tra gồm dữ liệu mô hình chưa từng thấy (giống kỳ thi cuối). Để minh họa, tác giả dùng thuật toán k-Nearest Neighbors (k-NN): muốn phân loại một quả mới, nhìn k điểm gần nhất trên "bản đồ" màu và hình, rồi lấy loại phổ biến nhất trong các điểm đó. Họ cho mô hình học từ táo và chuối rồi đưa vào một quả cam. Vì chưa từng thấy cam, mọi khoảng cách đều bằng nhau, nên với k=1 mô hình đoán ngẫu nhiên, còn với k=3 nó bỏ phiếu và gọi nhầm quả cam là táo. Tác giả rút ra rằng dự đoán chỉ tốt bằng dữ liệu huấn luyện, và dữ liệu thiếu một loại thì mô hình khó nhận ra loại đó. Chọn k nhỏ làm mô hình nhạy với nhiễu và dễ overfit, chọn k lớn làm đường phân chia mượt hơn nhưng dễ underfit. PM không tự chọn k, nhưng cần biết nó chỉnh được và hỏi đội kỹ thuật.</p>
+  <p>Sang phần đánh giá, tác giả dùng ma trận nhầm lẫn, bảng đếm bốn trường hợp: dương thật (TP), âm thật (TN), dương giả (FP) và âm giả (FN). Với ví dụ mô hình đoán "có phải táo không" gồm TP=8, FN=2, FP=3, TN=7, độ chính xác (accuracy) là 75%, precision là 73% và recall là 80%. Accuracy là điểm khởi đầu nhưng dễ đánh lừa khi các lớp mất cân bằng. Precision cho biết trong những lần mô hình báo dương tính, bao nhiêu lần đúng, nên quan trọng khi dương tính giả gây hại, như bộ lọc thư rác đẩy thư quan trọng vào mục rác. Recall cho biết trong các ca thật, mô hình bắt được bao nhiêu, nên quan trọng khi bỏ sót là nguy hiểm, như chẩn đoán bệnh hay phát hiện gian lận. Hai chỉ số thường đánh đổi: tăng cái này thì giảm cái kia. Vì vậy PM phải tự hỏi hậu quả của dương tính giả và âm tính giả, rồi chọn chỉ số hợp với mục tiêu sản phẩm.</p>
+  <p>Tiếp theo là hai bệnh phổ biến của mô hình. Mô hình overfit giống học sinh học thuộc đáp án bài tập: đạt điểm cao trên dữ liệu huấn luyện nhưng kém trên dữ liệu kiểm tra, vì quá phức tạp nên học cả nhiễu. Hệ quả là sản phẩm thử nghiệm thì ổn nhưng ra thực tế thì sai nhiều. Mô hình underfit giống học sinh chưa học đủ, kém trên cả hai tập vì quá đơn giản. Tác giả dùng hình ảnh khớp đường cong: đường thẳng bỏ lỡ hình dạng, đường ngoằn ngoèo đi qua mọi điểm nhưng không tổng quát được, còn đường mượt vừa phải mới "đúng". Mục tiêu là generalization, và các kỹ thuật như regularization hay cross-validation giúp đạt tới nó. PM không cần cài đặt các kỹ thuật này, nhưng nên hỏi đội cách họ đảm bảo mô hình tổng quát, theo dõi hiệu năng trên cả hai tập và ưu tiên có thêm dữ liệu đa dạng.</p>
+  <p>Phần cuối nói về Human-in-the-Loop (HITL, con người trong vòng lặp): một mẫu thiết kế trong đó con người tham gia gắn nhãn dữ liệu, kiểm định kết quả, ra quyết định khi mô hình không chắc hoặc rủi ro cao, đưa phản hồi và xử lý các ca ngoài dữ liệu. Tác giả coi đây là quyết định chiến lược của sản phẩm vì nó tăng độ tin cậy, xử lý ca nhập nhằng, giảm thiên kiến và tạo lòng tin. Ví dụ gồm kiểm duyệt nội dung, hỗ trợ chẩn đoán y tế, chatbot chuyển ca khó cho nhân viên, phát hiện gian lận và sàng lọc hồ sơ tuyển dụng, một lĩnh vực nhiều rủi ro thiên kiến.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Một mô hình tốt được đo bằng khả năng làm đúng trên dữ liệu mới, theo chỉ số khớp với cái giá của từng loại lỗi, và khi nó chạm giới hạn thì con người là một phần của thiết kế chứ không phải dấu hiệu thất bại.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Triển khai HITL theo năm bước: (1) xác định các điểm quyết định then chốt cần con người, dựa trên mức rủi ro, độ phức tạp và độ tự tin của mô hình; (2) thiết kế quy trình rõ ràng cho người và AI; (3) đào tạo người duyệt; (4) đo và tối ưu bằng tỷ lệ đồng thuận, tỷ lệ can thiệp, thời gian xử lý và mức hài lòng của người dùng; (5) lặp lại khi dữ liệu đổi.</p>
+
+  <h3>Đào sâu: ma trận nhầm lẫn (confusion matrix)</h3>
+  <p><strong>Cách đọc bảng.</strong> Mỗi hàng là thực tế, mỗi cột là điều mô hình đoán. Bạn chọn một lớp làm "dương" (positive), tức thứ mô hình cần bắt. Cách nhớ tên (mình tự đặt): chữ thứ hai (Positive hay Negative) là mô hình đoán gì, còn chữ thứ nhất (True hay False) cho biết đoán đúng hay sai.</p>
+  <table>
+    <thead><tr><th></th><th>Mô hình đoán: Dương</th><th>Mô hình đoán: Âm</th></tr></thead>
+    <tbody>
+      <tr><th>Thực tế: Dương</th><td><strong>TP</strong> (dương thật): đoán dương, đúng là dương</td><td><strong>FN</strong> (âm giả): đoán âm, nhưng thực ra là dương. Sách gọi là lỗi loại II</td></tr>
+      <tr><th>Thực tế: Âm</th><td><strong>FP</strong> (dương giả): đoán dương, nhưng thực ra là âm. Sách gọi là lỗi loại I</td><td><strong>TN</strong> (âm thật): đoán âm, đúng là âm</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ví dụ của sách (dương = "là táo"):</strong> TP=8, FN=2, FP=3, TN=7.</p>
+  <table>
+    <thead><tr><th></th><th>Đoán Táo</th><th>Đoán Không phải táo</th><th>Tổng hàng</th></tr></thead>
+    <tbody>
+      <tr><th>Thực tế Táo</th><td>8</td><td>2</td><td>10</td></tr>
+      <tr><th>Thực tế Không phải táo</th><td>3</td><td>7</td><td>10</td></tr>
+      <tr><th>Tổng cột</th><td>11</td><td>9</td><td>20</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Cùng một bảng, ba tình huống.</strong> Mỗi tình huống chỉ đổi định nghĩa của "dương". Ba tình huống này lấy từ ví dụ của sách, còn cách mô tả từng ô là phần diễn giải của mình.</p>
+  <table>
+    <thead><tr><th></th><th>Bộ lọc thư rác (dương = thư rác)</th><th>Hỗ trợ chẩn đoán (dương = có bệnh)</th><th>Phát hiện gian lận (dương = gian lận)</th></tr></thead>
+    <tbody>
+      <tr><th>TP</th><td>Thư rác bị lọc đúng</td><td>Ca bệnh được phát hiện</td><td>Giao dịch gian lận bị bắt</td></tr>
+      <tr><th>FN</th><td>Thư rác lọt vào hộp thư</td><td>Bỏ sót ca bệnh</td><td>Giao dịch gian lận lọt qua</td></tr>
+      <tr><th>FP</th><td>Thư quan trọng bị đẩy vào mục rác</td><td>Báo nhầm người khỏe là có bệnh</td><td>Giao dịch hợp lệ bị chặn</td></tr>
+      <tr><th>TN</th><td>Thư thường vào đúng hộp thư</td><td>Người khỏe được xác nhận khỏe</td><td>Giao dịch hợp lệ chạy bình thường</td></tr>
+      <tr><th>Lỗi đắt hơn</th><td>FP → cần precision cao</td><td>FN → cần recall cao</td><td>FN → cần recall cao, chấp nhận chặn nhầm vài ca</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Cách phân tích, theo từng bước</strong></p>
+  <ol>
+    <li><strong>Chốt "dương" là gì.</strong> Đó là thứ bạn muốn bắt. Nếu chọn ngược lại thì FP và FN đổi chỗ, và mọi kết luận đổi theo.</li>
+    <li><strong>Gọi tên cái giá của từng lỗi.</strong> Với FP, ai chịu thiệt (người dùng mất thư, khách bị chặn thẻ)? Với FN, ai chịu thiệt (bệnh nhân, công ty mất tiền)? Hai lỗi hiếm khi nặng bằng nhau, và đó là câu hỏi sách khuyên PM đặt ra.</li>
+    <li><strong>Chọn chỉ số khớp với lỗi đắt hơn.</strong> Precision = TP / (TP + FP): đọc theo cột "Đoán Dương", tức trong những ca mô hình báo dương, bao nhiêu ca đúng; với bảng trên là 8/11 ≈ 73%. Recall = TP / (TP + FN): đọc theo hàng "Thực tế Dương", tức trong các ca dương thật, mô hình bắt được bao nhiêu; với bảng trên là 8/10 = 80%. Accuracy = (TP + TN) / tổng; với bảng trên là 15/20 = 75%.</li>
+    <li><strong>Nhớ rằng hai chỉ số kéo nhau.</strong> Sách nói precision và recall thường đánh đổi. Mình giải thích thêm cơ chế: mô hình thường đưa ra một xác suất, rồi một ngưỡng quyết định có đoán dương hay không. Hạ ngưỡng thì bắt được nhiều ca thật hơn (recall tăng) nhưng báo nhầm nhiều hơn (precision giảm). Nâng ngưỡng thì ngược lại.</li>
+  </ol>
+  <p><strong>Vì sao không nên chỉ nhìn accuracy.</strong> Sách chỉ nói accuracy có thể gây hiểu lầm khi các lớp mất cân bằng. Ví dụ dưới đây là của mình, để minh họa: giả sử trong 1.000 giao dịch có 10 giao dịch gian lận, và một mô hình luôn đoán "không gian lận". Khi đó TP=0, FN=10, FP=0, TN=990. Accuracy là 99%, nghe rất tốt, nhưng recall là 0%, vì mô hình không bắt được ca gian lận nào. Precision không tính được vì mô hình chưa từng báo dương.</p>
+  <p class="note">Lưu ý: bảng 8/2/3/7 chỉ có 20 ca, nên các phần trăm chỉ để minh họa cách tính. Sách nói các chỉ số này đo trên tập kiểm tra (dữ liệu mô hình chưa thấy). Nếu đo trên tập huấn luyện thì sẽ lạc quan hơn thực tế, đúng như bài học overfitting trong cùng chương.</p>
+
+  <h2 class="chapter-break">Chương 03 — The Big Picture: AI, ML, and You (Bức tranh lớn: AI, ML và bạn)</h2>
+  <p class="step">PHẦN I — Foundational AI/ML Concepts</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>PM cần chọn công cụ theo bài toán: luật cố định, ML hay Deep Learning. Bốn kỹ thuật ML chính (có giám sát, không giám sát, học tăng cường, AI tạo sinh) mỗi loại có rủi ro riêng.</li>
+    <li>LLM chỉ dự đoán từ tiếp theo, nên chúng có thể bịa thông tin, mang thiên kiến và quên ngữ cảnh. Vì vậy cần đánh giá GenAI (GenAI Evals) và viết prompt cẩn thận.</li>
+    <li>Mạng nơ-ron học bằng cách chỉnh trọng số qua nhiều lớp, và đây là nền của học sâu cũng như LLM.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Chương mở đầu bằng một ý đã quen: AI là tham vọng tạo ra hành vi thông minh, còn ML là phương tiện mạnh và dễ thích nghi để đạt được nó. Lợi thế lớn của ML là khả năng cải thiện theo dữ liệu, như ứng dụng gọi xe ước tính giờ đến chính xác hơn khi gom thêm dữ liệu giao thông và thời tiết. Tác giả khuyên PM khớp công cụ với bài toán. Chatbot trả lời FAQ theo từ khóa thì dùng AI theo luật là đủ, phát hiện gian lận thì cần ML, còn nhận diện khuôn mặt trong ảnh thì cần Deep Learning. Sách cũng nêu phổ khả năng AI gồm AI hẹp (ANI), AI tổng quát (AGI) và siêu AI (ASI). Mọi sản phẩm hiện nay, kể cả AI tạo sinh, đều thuộc loại hẹp, nên PM cứ tập trung vào đó.</p>
+  <p>Kỹ thuật đầu tiên là học có giám sát (supervised learning). Mô hình học từ dữ liệu có nhãn, như nhân viên hỗ trợ mới học từ các ticket đã được phân loại. Sách chia quá trình thành năm bước: chia dữ liệu huấn luyện và kiểm tra (ví dụ 8.000 và 2.000 ticket), chọn thuật toán (hồi quy tuyến tính, hồi quy logistic, cây quyết định, random forest, gradient boosting, mạng nơ-ron), huấn luyện, đánh giá, rồi triển khai. Lúc huấn luyện, hàm mất mát (loss function) đo mô hình sai bao nhiêu, và thuật toán gradient descent chỉnh tham số theo từng bước, với learning rate quy định độ lớn của bước. Khi đánh giá, sách thêm F1-score làm chỉ số cân bằng giữa precision và recall. Các rủi ro cần canh gồm dữ liệu kém, nhãn đắt (có thể dùng active learning), overfitting và thiên kiến thừa hưởng từ dữ liệu.</p>
+  <p>Học không giám sát (unsupervised learning) làm việc với dữ liệu không nhãn và tự tìm cấu trúc, như phân nhóm khách hàng, phát hiện bất thường hay giảm số chiều dữ liệu. Các thuật toán tiêu biểu là K-Means và PCA. Điểm khó là không có đáp án đúng để đối chiếu, nên con người phải diễn giải kết quả bằng hiểu biết về sản phẩm. Thường người ta dùng nó để khám phá, rồi đưa kết quả vào mô hình có giám sát, như phân khúc khách hàng trước rồi dự đoán churn cho từng nhóm. Học tăng cường (reinforcement learning) thì giống huấn luyện chó con bằng phần thưởng: tác nhân (agent) hành động trong môi trường, nhận thưởng hoặc phạt, và học một chính sách (policy) tối đa hóa phần thưởng tích lũy. Q-learning cập nhật giá trị của từng hành động dựa trên phần thưởng và giá trị tương lai. Sách nhấn mạnh việc thiết kế hàm thưởng (một robot được thưởng khi tiến lên có thể học chạy vòng tròn), cân bằng giữa khám phá và khai thác, chi phí tính toán, an toàn và dùng giả lập.</p>
+  <p>Phần lớn chương dành cho AI tạo sinh. LLM dựa trên kiến trúc transformer: văn bản được tách thành token, chuyển thành embedding (vector số), rồi qua các lớp với cơ chế attention để hiểu ngữ cảnh. Mô hình dự đoán token tiếp theo và sinh văn bản từng token một (tự hồi quy). Các kiểu chọn token như greedy, temperature, top-k và top-p quyết định mức sáng tạo và mạch lạc. Tác giả liệt kê các "gotcha" PM phải nhớ: hallucination (bịa thông tin trôi chảy), thiên kiến và nội dung độc hại, thiếu hiểu biết về thế giới thật, quên ngữ cảnh dài, khó giải thích, nhạy với cách viết prompt, phụ thuộc dữ liệu và nguy cơ con người mất kỹ năng khi quá dựa vào máy. Vì đầu ra thay đổi và mang tính chủ quan, GenAI Evals trở thành bắt buộc. Có ba cách làm: đánh giá bởi con người, số liệu tự động (như BLEU, ROUGE, perplexity) và kết hợp cả hai. Việc chọn cách nào tùy tiêu chí, dữ liệu, chi phí và mức rủi ro. Prompt engineering là cách "nói chuyện" với mô hình, với các nguyên tắc như nêu rõ yêu cầu, cung cấp ngữ cảnh, chỉ định định dạng và giọng văn, đưa vài ví dụ (few-shot learning), lặp lại thử nghiệm và điều khiển tham số.</p>
+  <p>Cuối chương, tác giả giải thích mạng nơ-ron gồm lớp vào, các lớp ẩn và lớp ra, học bằng backpropagation (lan truyền ngược): so dự đoán với đáp án, tính sai số rồi chỉnh trọng số, lặp nhiều vòng. Các kiến trúc khác nhau phục vụ nhiệm vụ khác nhau (CNN cho ảnh, RNN cho chuỗi, transformer cho ngôn ngữ). Thách thức của học sâu gồm tín hiệu yếu hoặc quá mạnh khi truyền qua các lớp, overfitting, underfitting và chi phí tính toán lớn.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Hiểu từng kỹ thuật ML đang đòi hỏi dữ liệu gì và hỏng ở đâu thì PM mới chọn đúng công cụ cho bài toán, và với AI tạo sinh thì phải đo chất lượng bằng GenAI Evals chứ không tin vào đầu ra trôi chảy.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Quy trình học có giám sát 5 bước (chuẩn bị dữ liệu, chọn thuật toán, huấn luyện, đánh giá, triển khai) · Quy trình học không giám sát 5 bước (chuẩn bị dữ liệu, chọn thuật toán, khám phá mẫu, diễn giải, ứng dụng) · Ba cách đánh giá GenAI (con người, tự động, kết hợp) với bảng cân nhắc chọn cách đánh giá · Sáu nguyên tắc prompt engineering (rõ ràng, ngữ cảnh, định dạng và giọng, ví dụ few-shot, lặp lại, điều khiển tham số).</p>
+
+  <h2 class="chapter-break">Chương 04 — The AI Lifecycle (Vòng đời AI)</h2>
+  <p class="step">PHẦN I — Foundational AI/ML Concepts</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Vòng đời AI là bản đồ đi từ ý tưởng đến bảo trì, gồm tám giai đoạn. PM không phải làm hết các bước nhưng phải hiểu để hợp tác, đặt kỳ vọng thực tế, ưu tiên tính năng, quản lý rủi ro và giữ AI khớp với chiến lược sản phẩm.</li>
+    <li>Giai đoạn đầu (xác định vấn đề) do PM dẫn dắt. Ở các giai đoạn sau, PM đóng góp hiểu biết về người dùng và sản phẩm, đồng thời đặt tiêu chí và kế hoạch dự phòng.</li>
+    <li>Triển khai không phải điểm kết thúc: mô hình cần giám sát, huấn luyện lại và bảo trì liên tục.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Tác giả ví vòng đời dữ liệu và AI như một công thức nấu ăn có cấu trúc, trong đó bước nào cũng quan trọng. Cả chương đi theo một ví dụ duy nhất là dịch vụ phát video theo gói muốn giảm tỷ lệ khách hủy gói (churn), nên mỗi giai đoạn đều có một cảnh cụ thể.</p>
+  <p>Giai đoạn đầu là xác định vấn đề và hiểu kinh doanh, phần PM làm chủ nhất. PM xác định vấn đề của người dùng, mục tiêu kinh doanh, mục tiêu đo được (ví dụ giảm churn 15% trong một quý) và câu hỏi cụ thể mô hình phải trả lời, như "người dùng nào có khả năng hủy trong 30 ngày tới?". Kế đến là thu thập và khám phá dữ liệu: tìm nguồn, gom dữ liệu, rồi xem thiếu gì, có ngoại lệ nào, có thiên kiến nào không. Việc khám phá có thể cho thấy người xem dưới năm giờ mỗi tháng dễ hủy hơn. Rồi đến tiền xử lý, tức làm sạch (điền giá trị thiếu, thống nhất định dạng ngày) và biến đổi (đưa các đặc trưng số về cùng thang đo). Tác giả nhắc PM hiểu những lựa chọn này ảnh hưởng đến hiệu năng và thiên kiến, đồng thời giữ ưu tiên cho chất lượng và quyền riêng tư.</p>
+  <p>Giai đoạn tiếp theo là feature engineering (kỹ thuật đặc trưng): tạo hoặc biến đổi đặc trưng để dữ liệu giàu thông tin hơn. Với churn, đó có thể là độ gần đây của lần dùng cuối, tần suất dùng, độ đa dạng thể loại, hay tổ hợp giờ và ngày trong tuần. Đây là chỗ PM đóng góp rõ nhất nhờ hiểu hành vi người dùng. PM cũng nên hỏi đội dữ liệu đặc trưng nào quan trọng nhất, vì kết quả có thể dẫn tới quyết định sản phẩm, như làm chiến dịch kéo người dùng quay lại nếu độ gần đây là dự báo mạnh. Giai đoạn chọn và huấn luyện mô hình tùy vào loại bài toán, đặc điểm dữ liệu và nhu cầu giải thích được. Với churn, các lựa chọn gồm hồi quy logistic, cây quyết định, random forest, gradient boosting và mạng nơ-ron, đi từ dễ diễn giải đến mạnh nhưng khó giải thích. PM cân các đánh đổi giữa độ chính xác, khả năng diễn giải và chi phí tính toán, rồi nhắc lại chỉ số thành công như precision, recall và F1.</p>
+  <p>Giai đoạn đánh giá và tinh chỉnh dùng tập kiểm tra để đo mô hình. Ví dụ của sách là mô hình có accuracy cao nhưng recall thấp, tức bỏ sót nhiều người sắp hủy. Giải pháp là chỉnh ngưỡng coi một người là "rủi ro cao" để tăng recall, dù precision giảm nhẹ. Đây là lúc PM dùng đúng điều đã học ở chương 2: chọn chỉ số theo cái giá của lỗi. Sau đó là triển khai và giám sát. Mô hình có thể nằm trong ứng dụng di động, chạy như dịch vụ web (API) hoặc nằm trong hệ thống nền để tự động ra quyết định. Giám sát gồm hiệu năng, system health, data drift (phân bố dữ liệu đầu vào đổi) và concept drift (mối liên hệ giữa đặc trưng và kết quả đổi, ví dụ yếu tố dự báo churn thay đổi theo thời gian). PM đặt yêu cầu triển khai, dựng bảng theo dõi, đặt ngưỡng cảnh báo và lập kế hoạch dự phòng, như quay về hệ thống theo luật hoặc nhờ con người can thiệp.</p>
+  <p>Giai đoạn cuối là huấn luyện lại và bảo trì, vì mô hình không phải loại "cài xong là xong". Ví dụ của sách huấn luyện lại hằng tháng với dữ liệu mới, và huấn luyện lại thêm khi ra một tính năng lớn có thể đổi hành vi người dùng. Việc PM là xếp lịch huấn luyện lại, dành ngân sách bảo trì và đảm bảo vẫn tiếp tục thu thập dữ liệu cần thiết.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Một dự án AI là một chuỗi tám giai đoạn không dừng ở lúc ra mắt, và PM đóng góp ở mọi giai đoạn: định nghĩa vấn đề ở đầu, hiểu biết về người dùng ở giữa, rồi theo dõi và kế hoạch dự phòng ở cuối.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Vòng đời AI tám giai đoạn, mỗi giai đoạn kèm việc của PM: (1) xác định vấn đề và hiểu kinh doanh; (2) thu thập và khám phá dữ liệu; (3) tiền xử lý dữ liệu; (4) feature engineering; (5) chọn và huấn luyện mô hình; (6) đánh giá và tinh chỉnh; (7) triển khai và giám sát (data drift, concept drift, dự phòng); (8) huấn luyện lại và bảo trì.</p>
+
+  <h2 class="chapter-break">Chương 05 — AI-Experiences PM: Shaping User Interaction with AI (PM trải nghiệm AI: định hình cách người dùng tương tác với AI)</h2>
+  <p class="step">PHẦN II — AI PM Specializations</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Phần II giới thiệu ba vai trò AI PM: AI-Experiences PM (trải nghiệm người dùng), AI-Builder PM (nền tảng AI) và AI-Enhanced PM (dùng AI để làm việc PM). Chúng là các trọng tâm chứ không phải chức danh loại trừ nhau, và một người có thể kiêm nhiều vai ở tổ chức nhỏ.</li>
+    <li>AI-Experiences PM là người đại diện cho người dùng, biến nhu cầu thành tính năng AI dùng được, đáng tin và có trách nhiệm. Họ không xây mô hình nhưng phải có "AI Fluency" (thông thạo AI ở mức đủ để dẫn dắt thiết kế).</li>
+    <li>Thách thức trung tâm là cân bằng giữa AI tiên tiến và trải nghiệm đơn giản, giữa cá nhân hóa và công bằng, và quản lý kỳ vọng về một công nghệ mang tính xác suất.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Phần II mở đầu bằng lời nhắn rằng nguyên tắc cốt lõi của nghề PM không đổi (hiểu người dùng, định chiến lược, tạo giá trị), nhưng AI đòi thêm kỹ năng và góc nhìn mới. Ba vai trò được giới thiệu ngắn: AI-Experiences PM là người bảo vệ trải nghiệm, AI-Builder PM là kiến trúc sư của hạ tầng AI, còn AI-Enhanced PM là người dùng AI thành thạo để làm việc hiệu quả hơn. Tác giả muốn bạn dùng khung này để nhận ra thế mạnh, định hướng học tập, vạch đường nghề nghiệp và hiểu đồng đội, và nhấn rằng các vai trò này xác định chuyên môn chứ không dựng vách ngăn.</p>
+  <p>Chương 5 bắt đầu bằng lý do vai trò này quan trọng: AI tinh vi đến đâu cũng vô ích nếu người dùng không hiểu, không dùng hoặc không tin nó. AI-Experiences PM đứng giữa năng lực kỹ thuật và kỳ vọng của người dùng. Họ phối hợp với data scientist, kỹ sư, nhà thiết kế UX và các PM khác, đồng thời liên tục phải cân bằng ba cặp xung đột: dùng AI mạnh nhất nhưng giữ trải nghiệm đơn giản, cá nhân hóa tối đa nhưng tránh thiên kiến, đổi mới nhưng giữ AI có trách nhiệm.</p>
+  <p>Sách liệt kê tám trách nhiệm chính. Đó là xác định và ưu tiên cơ hội AI theo tác động, giá trị kinh doanh và tính khả thi, viết yêu cầu lấy người dùng làm trung tâm (không chỉ nói "làm hệ thống gợi ý" mà phải nói gợi ý gì, trình bày ra sao, phản hồi quay lại thế nào), thiết kế tương tác trực quan với UX, bảo vệ thực hành AI có đạo đức, dẫn dắt thử nghiệm A/B, giám sát hiệu năng sau ra mắt, truyền đạt với các bên liên quan, và quản lý kỳ vọng cùng sự không chắc chắn. Với mục cuối, tác giả đưa các ví dụ cụ thể: chatbot báo rõ khi chưa chắc và chuyển cho nhân viên thật, hệ thống gợi ý cho người dùng phản hồi độ phù hợp, tính năng sinh văn bản kèm lưu ý rằng nội dung có thể sai sự thật.</p>
+  <p>Phần "ngày làm việc" cho thấy công việc thật trông ra sao. Buổi sáng PM xem phản hồi người dùng và số liệu của tính năng "Smart Compose" trong ứng dụng email, thấy tỷ lệ chấp nhận gợi ý giảm nhẹ, rồi cùng nhóm bàn nguyên nhân (đội dữ liệu nghi do thay đổi mô hình ngôn ngữ). Sau đó là buổi duyệt thiết kế cho "Meeting Summarizer" và một workshop về prompt engineering. Buổi chiều có lập kế hoạch A/B test, họp ưu tiên lộ trình, xem lại các chỉ số đánh giá AI tạo sinh (độ chính xác, mạch lạc, tỷ lệ hallucination, thiên kiến) và soạn PRD cho một tính năng "Smart Reply". Kỹ năng cần có được xếp thành các bảng theo mức thành thạo: nghề PM cốt lõi (nghiên cứu người dùng, ưu tiên, A/B test), nền tảng kỹ thuật (API, hạ tầng, độ trễ), lãnh đạo và hợp tác, và nhận thức về vòng đời AI (dữ liệu, đưa vào sản xuất, đạo đức và tuân thủ, prompt, đánh giá AI tạo sinh).</p>
+  <p>Về thách thức, tác giả kể đến việc cân bằng đổi mới và dễ dùng, quản lý kỳ vọng khi AI bị thổi phồng, xử lý lỗi một cách khéo léo, các vấn đề đạo đức, theo kịp một lĩnh vực đổi nhanh, phụ thuộc vào dữ liệu và điều phối nhiều bên. Phần thưởng của vai trò là định hình tương lai trải nghiệm người dùng, giải quyết vấn đề thật, làm việc ở tuyến đầu công nghệ và thấy kết quả đo được. Cuối chương, sách ví PM như nhạc trưởng điều phối một dàn nhạc gồm data scientist, ML engineer, UX designer, kỹ sư phần mềm, marketing, sales, pháp lý và các PM khác. Với mỗi nhóm, sách nêu bản chất tương tác, trách nhiệm của PM và một ví dụ, như làm việc với ML engineer để mô hình phát hiện gian lận xử lý giao dịch đủ nhanh mà không làm khách hợp lệ chờ lâu.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> AI-Experiences PM nắm "chặng cuối" của AI: họ bắt đầu từ người dùng, dịch giữa người dùng và đội kỹ thuật, và chịu trách nhiệm để AI công bằng, minh bạch và xử lý tốt lúc nó sai.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Lập kế hoạch thử nghiệm A/B theo ví dụ ngày làm việc: xác định giả thuyết, chọn chỉ số mục tiêu (ví dụ tỷ lệ chấp nhận gợi ý), tính cỡ mẫu, lên kế hoạch triển khai và phân khúc người dùng để xem tính năng chạy khác nhau thế nào giữa các nhóm.</p>
+
+  <h3>Đào sâu: một ngày của AI-Experiences PM</h3>
+  <p>Tác giả nói rõ đây là một ngày giả định, chỉ để minh họa chứ không phải lịch cố định. Ngày được dựng quanh hai tính năng: Smart Compose (gợi ý soạn email, đã ra mắt) và Meeting Summarizer (tóm tắt cuộc họp, đang phát triển), cộng thêm một tính năng mới là Smart Reply cho email hỗ trợ khách hàng.</p>
+  <table>
+    <thead><tr><th>Giờ</th><th>Việc</th><th>Kỹ năng sách gán</th><th>Điều nó cho thấy (mình diễn giải)</th></tr></thead>
+    <tbody>
+      <tr><td>8:30–9:00</td><td>Xem phản hồi người dùng và số liệu; thấy tỷ lệ chấp nhận gợi ý của Smart Compose giảm nhẹ</td><td>Phân tích dữ liệu, nghiên cứu người dùng</td><td>Ngày bắt đầu từ số liệu sản phẩm đang chạy, chưa phải từ ý tưởng mới</td></tr>
+      <tr><td>9:00–10:00</td><td>Stand-up với đội Smart Compose; đội dữ liệu nghi thay đổi mô hình ngôn ngữ là nguyên nhân</td><td>Giao tiếp, AI Fluency, giải quyết vấn đề</td><td>PM mang bằng chứng người dùng vào, đội kỹ thuật đề xuất nguyên nhân kỹ thuật</td></tr>
+      <tr><td>10:00–11:00</td><td>Duyệt thiết kế Meeting Summarizer; bàn cách xử lý lỗi và phản hồi</td><td>Thiết kế AI lấy người dùng làm trung tâm, hiểu năng lực AI</td><td>PM góp góc nhìn người dùng, và xử lý lỗi được bàn ngay từ thiết kế</td></tr>
+      <tr><td>11:00–12:00</td><td>Workshop prompt engineering do data scientist dẫn</td><td>Prompt engineering, học liên tục</td><td>PM tự thử prompt để hiểu mô hình hoạt động ra sao</td></tr>
+      <tr><td>13:00–14:00</td><td>Lập kế hoạch A/B test cho phiên bản mới của Smart Compose: giả thuyết, chỉ số (tỷ lệ chấp nhận), cỡ mẫu, kế hoạch triển khai, phân khúc người dùng</td><td>Thử nghiệm A/B, phân tích dữ liệu</td><td>Việc kiểm chứng giả thuyết diễn ra trước khi tung bản mới ra rộng rãi</td></tr>
+      <tr><td>14:00–15:00</td><td>Họp ưu tiên lộ trình; PM bảo vệ các cải tiến AI bằng dữ liệu người dùng, phân tích đối thủ và tác động kinh doanh</td><td>Ưu tiên và lộ trình, thuyết phục</td><td>PM cạnh tranh nguồn lực với các hạng mục khác</td></tr>
+      <tr><td>15:00–16:00</td><td>Xem chỉ số đánh giá Meeting Summarizer: độ chính xác, mạch lạc, tỷ lệ hallucination, thiên kiến và công bằng</td><td>Phân tích dữ liệu, hiểu đánh giá AI tạo sinh</td><td>PM kiểm tra cả chất lượng lẫn rủi ro đạo đức trước khi ra mắt</td></tr>
+      <tr><td>16:00–17:00</td><td>Soạn PRD cho Smart Reply: vấn đề, giải pháp, yêu cầu chức năng, chỉ số thành công, cân nhắc đạo đức</td><td>Định nghĩa yêu cầu, giao tiếp</td><td>Phần đạo đức nằm ngay trong tài liệu yêu cầu</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ba điều đáng chú ý (diễn giải của mình)</strong></p>
+  <ol>
+    <li><strong>Có hai mạch việc chạy song song.</strong> Mạch Smart Compose đi từ số liệu giảm, qua nghi ngờ nguyên nhân, đến thiết kế thử nghiệm. Mạch Meeting Summarizer đi từ thiết kế, qua thử prompt, đến đánh giá chất lượng. Sách không nói thẳng rằng bài test buổi chiều nhằm đáp lại mức giảm buổi sáng, nhưng cấu trúc ngày làm việc gợi ra vòng lặp "quan sát → giả thuyết → thử nghiệm".</li>
+    <li><strong>Phần lớn thời gian là làm việc với người khác.</strong> Trong 7,5 giờ được liệt kê, có 6 giờ là họp hoặc làm việc nhóm. Chỉ khoảng 1,5 giờ là việc cá nhân (đọc phản hồi và soạn PRD). Điều này khớp với hình ảnh "nhạc trưởng" ở cuối chương.</li>
+    <li><strong>PM không trực tiếp làm phần kỹ thuật.</strong> Cả ngày không có việc huấn luyện mô hình. PM đóng góp bằng bối cảnh người dùng, bằng tiêu chí đo (như chọn tỷ lệ chấp nhận làm chỉ số) và bằng câu hỏi về giới hạn mô hình. Cách làm này đúng với ý "AI Fluency, không cần thành thạo kỹ thuật" ở phần kết chương.</li>
+  </ol>
+  <p class="note">Lưu ý: đây là ngày minh họa, nên nó gọn hơn thực tế: sách không kể kết quả của cuộc thảo luận nguyên nhân hay của bài test, và không có phần nào bị trễ hay bất đồng. Kỹ năng gán cho từng giờ cũng do tác giả chọn, còn cột cuối trong bảng là cách mình đọc.</p>
+
+  <h2 class="chapter-break">Chương 06 — AI-Builder PM: Architecting the Foundation of Intelligent Systems (PM nền tảng AI: xây móng cho các hệ thống thông minh)</h2>
+  <p class="step">PHẦN II — AI PM Specializations</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>AI-Builder PM làm chủ nền tảng, mô hình và khung dùng chung của cả tổ chức. "Sản phẩm" của họ là nền tảng, "khách hàng" là các đội sản phẩm nội bộ, và thành công được đo bằng việc những đội đó xây và triển khai AI nhanh, tốt đến đâu.</li>
+    <li>Vai trò đòi hỏi chiều sâu kỹ thuật hơn AI-Experiences PM, nhất là về hạ tầng, MLOps và đánh giá AI tạo sinh, vì chính chiều sâu đó làm quyết định chiến lược đáng tin.</li>
+    <li>Mục tiêu cốt lõi là tạo đòn bẩy: những tài sản AI tái sử dụng được giúp nhiều sản phẩm đi nhanh hơn và nhất quán hơn.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Chương mở bằng việc đặt AI-Builder PM đối lập với chương trước: họ thường không lo từng tính năng hướng người dùng, mà xây và quản lý nền tảng, mô hình, khung giúp các đội khác làm sản phẩm AI. Họ chuyển nhu cầu kinh doanh thành lộ trình kỹ thuật cho hạ tầng AI, làm việc sát với data scientist, ML engineer, kỹ sư phần mềm và các AI-Experiences PM. Thách thức đặc trưng là cân bằng giữa năng lực AI tiên tiến và những ràng buộc thực tế như khả năng mở rộng, bảo trì và chi phí, cộng với quản trị dữ liệu, quản lý phiên bản mô hình và kế hoạch đánh giá mô hình, nhất là mô hình AI tạo sinh.</p>
+  <p>Các trách nhiệm chính gồm sáu việc lớn. PM xây chiến lược và lộ trình cho nền tảng AI (một lộ trình sản phẩm cho chính nền tảng, chứ không chỉ lộ trình kỹ thuật), dẫn dắt phát triển các mô hình nền dùng chung (ví dụ một mô hình dự đoán churn cung cấp qua API cho nhiều đội thay vì mỗi đội tự làm), xây công cụ và khung như khung A/B test chuẩn hoặc khung xây tác tử AI tạo sinh. Họ cũng định nghĩa và giám sát hạ tầng cùng MLOps (bảng theo dõi, huấn luyện lại tự động, quản lý phiên bản và rollback), thiết lập quản trị dữ liệu và tuân thủ (ẩn danh hóa, thời hạn lưu trữ, xử lý vi phạm dữ liệu), rồi quản lý quy trình đánh giá AI tạo sinh để mô hình đạt chuẩn về chất lượng, an toàn và đạo đức. Thêm vào đó là thúc đẩy chia sẻ kiến thức và bảo đảm hiệu năng vận hành.</p>
+  <p>Ngày làm việc minh họa của vai trò này đi từ giám sát đến chiến lược. Buổi sáng PM xem bảng theo dõi nền tảng và thấy độ trễ của API gợi ý sản phẩm tăng nhẹ, báo cho kỹ sư và cùng lên kế hoạch chẩn đoán. Sau đó họ gặp một đội muốn tích hợp mô hình NLP mới, bàn về dữ liệu đầu vào, kỳ vọng hiệu năng, khả năng tích hợp và hỏi cách đội giảm thiên kiến. Họ cũng rà soát và ưu tiên các yêu cầu tính năng cho nền tảng. Buổi chiều có phiên làm việc thiết kế một khung đánh giá AI tạo sinh dùng chung cho cả tổ chức (chọn chỉ số, thu thập phản hồi của con người, tự động hóa), duyệt tài liệu API của một mô hình phân tích cảm xúc vừa triển khai, họp với pháp lý về chính sách dữ liệu và đọc tin tức ngành. Năm "trụ cột" hoạt động của vai trò này gồm lập kế hoạch chiến lược, giám sát kỹ thuật, truyền thông liên chức năng và tự cập nhật cùng xử lý sự cố.</p>
+  <p>Về kỹ năng, bảng của chương dùng ba mức thành thạo: Foundational (hiểu cơ bản để theo kịp thảo luận), Working Knowledge (áp dụng độc lập trong tình huống thường gặp) và Expert (thành thạo sâu, đủ dẫn dắt người khác). AI-Builder PM cần mức Expert ở tư duy chiến lược, ưu tiên và lộ trình, hạ tầng AI (điện toán đám mây, container), hiểu năng lực AI, đưa vào sản xuất (MLOps) và đánh giá AI tạo sinh. Đối lập với chương 5, những kỹ năng gần người dùng như triển khai ra thị trường chỉ cần ở mức nền tảng, vì "khách hàng" là đội nội bộ.</p>
+  <p>Về thách thức, tác giả kể đến việc cân bằng ưu tiên giữa các đội cùng xin tài nguyên, độ phức tạp kỹ thuật, theo kịp tốc độ đổi mới, và đảm bảo nền tảng được dùng (một nền tảng đẹp mà không ai dùng thì vô ích). Còn có quản trị dữ liệu và bảo mật, quản lý kỳ vọng, và điều khó nhất là đo thành công, vì giá trị của nền tảng đến gián tiếp. Sách gợi ý các thước đo như thời gian đưa một mô hình mới vào sản xuất, số đội dùng nền tảng và khoản tiết kiệm từ tự động hóa. Phần thưởng là thúc đẩy đổi mới ở quy mô lớn, xây móng cho tương lai và thấy tác động trải rộng qua nhiều sản phẩm. Cuối chương, sách điểm lại quan hệ với từng vai: các AI-Experiences PM chính là "khách hàng" của AI-Builder PM, còn lãnh đạo cấp cao cung cấp định hướng, nguồn lực và sự ủng hộ cho tầm nhìn dài hạn.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> AI-Builder PM tạo giá trị bằng đòn bẩy. Họ xây nền tảng và mô hình dùng chung, đo thành công bằng việc các đội khác làm AI nhanh và tốt hơn, và dựa vào chiều sâu kỹ thuật để quyết định đúng.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Thang ba mức thành thạo kỹ năng (Foundational · Working Knowledge · Expert) dùng để đối chiếu một vai trò với từng nhóm kỹ năng: nghề PM cốt lõi, nền tảng kỹ thuật, lãnh đạo và hợp tác, vòng đời và vận hành AI.</p>
+
+  <h2 class="chapter-break">Chương 07 — AI-Enhanced PM: Supercharging Product Management with AI (PM tăng cường bằng AI: nâng công việc quản lý sản phẩm lên tầm mới)</h2>
+  <p class="step">PHẦN II — AI PM Specializations</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>AI-Enhanced PM dùng AI để cải thiện chính quy trình làm PM của mình và của nhóm, chứ không tập trung xây sản phẩm AI cho người dùng. Họ là người dùng công cụ AI ở mức thành thạo, tác giả gọi họ là "force multiplier" (nhân lực lượng) cho cả đội.</li>
+    <li>Đặc trưng của vai trò là tính linh hoạt và tư duy phản biện: thành thạo công cụ nhưng không chấp nhận đầu ra của AI một cách mù quáng.</li>
+    <li>Cuối chương là bảng so sánh kỹ năng cho cả ba vai trò, dùng để nhìn ra chỗ mạnh và chỗ cần học thêm.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Chương mở đầu bằng định nghĩa: AI-Enhanced PM không chủ yếu xây tính năng AI, mà là "power user" biến AI thành công cụ năng suất và tạo insight. Quan hệ với data scientist và ML engineer cũng khác hai vai trước. Họ tiêu thụ công cụ và insight do các đội đó làm ra, chứ không cộng tác xây mô hình. Thách thức nằm ở việc theo kịp tốc độ ra công cụ mới, chọn đúng công cụ, đưa vào quy trình hiện có, đánh giá phê phán đầu ra để tránh phụ thuộc quá mức, và thúc đẩy cả đội cùng dùng.</p>
+  <p>Các trách nhiệm xoay quanh một chu trình: nhận ra chỗ nào trong quy trình PM có thể dùng AI (ví dụ phân tích đối thủ vốn tốn thời gian), đánh giá và chọn công cụ theo năng lực, chi phí, khả năng tích hợp, đưa công cụ vào công việc hằng ngày kèm quy tắc dùng, hướng dẫn đồng nghiệp, đo tác động lên năng suất và chất lượng quyết định, theo dõi xu hướng mới, thúc đẩy hiểu biết về AI trong tổ chức và bảo đảm dùng AI có đạo đức. Với hoạt động hằng ngày, sách chia thành năm mảng: phân tích thị trường và đối thủ, nghiên cứu người dùng và phản hồi, chiến lược và kế hoạch sản phẩm, giao tiếp và cộng tác, và năng suất cá nhân cùng học tập. Ở mảng nghiên cứu người dùng, PM dùng công cụ NLP để tóm tắt đánh giá, khảo sát, ticket và dùng học không giám sát (phân cụm) để tìm các nhóm người dùng chưa được định nghĩa trước. Ở mảng chiến lược, PM dùng LLM để brainstorm ý tưởng, soạn nháp PRD và hỗ trợ xếp hạng ưu tiên lộ trình.</p>
+  <p>Ngày làm việc minh họa diễn ra ở một công ty phần mềm quản lý dự án. PM mở ngày bằng công cụ tình báo đối thủ, thấy một đối thủ vừa ra tính năng giống một mục trên lộ trình của mình. Công cụ phân tích cảm xúc cho thấy người dùng bực mình với tính năng báo cáo. Trong buổi lập kế hoạch sprint, công cụ dựa trên dữ liệu sprint cũ dự đoán thời gian hoàn thành và điểm nghẽn, giúp đội chọn mục tiêu thực tế. PM tải các bản ghi phỏng vấn lên một công cụ như NotebookLM để rút ra các điểm đau và trích dẫn người dùng, dùng LLM để brainstorm và soạn nháp PRD (nhưng tự chỉnh sửa có phê phán), dùng công cụ ưu tiên để xếp hạng tính năng nhưng vẫn điều chỉnh bằng phán đoán sản phẩm của mình. Họ cũng dành thời gian dùng thử một nền tảng nghiên cứu người dùng mới, chuẩn bị buổi đào tạo đội về công cụ tóm tắt và xem bảng theo dõi việc sử dụng công cụ AI để chỉnh kế hoạch hôm sau.</p>
+  <p>Về công cụ, tác giả cảnh báo danh sách chỉ là ảnh chụp tại một thời điểm, vì thị trường đổi mỗi tuần. Họ chia theo công việc: LLM như Gemini, Claude, ChatGPT để lên ý tưởng và viết, các "answer engine" như Perplexity và Grok để nghiên cứu theo thời gian thực, NotebookLM để chắt lọc từ tài liệu của chính mình, Granola và Otter.ai để ghi chú họp, và các công cụ dựng nguyên mẫu như Bolt kết hợp Cursor, v0.dev và Lovable.</p>
+  <p>Phần thách thức lặp lại các rủi ro của việc phụ thuộc vào công cụ: quá nhiều lựa chọn (shiny object syndrome), tích hợp phức tạp, dữ liệu kém chất lượng, phụ thuộc quá mức vào AI, các công cụ "hộp đen", tốc độ thay đổi, khó thuyết phục đồng nghiệp đổi cách làm và khó đo ROI của chính công cụ. Phần thưởng là năng suất cao hơn, quyết định dựa trên dữ liệu hơn, sáng tạo hơn, kết quả sản phẩm tốt hơn và vị thế dẫn dắt trong tổ chức. Cuối chương, bảng so sánh ba vai cho thấy nhiều kỹ năng chung nhưng mức yêu cầu khác nhau, như AI-Builder PM ở mức Expert về hạ tầng, còn AI-Enhanced PM ở mức Expert về phân tích dữ liệu và khả năng thích ứng.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> AI-Enhanced PM dùng AI để khuếch đại khả năng làm việc của mình và đội, và giá trị của họ đến từ việc vừa dùng thành thạo công cụ vừa giữ phán đoán của con người.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Phân nhóm công cụ AI theo loại việc: lên ý tưởng và viết, nghiên cứu theo thời gian thực, chắt lọc thông tin từ tài liệu, năng suất họp và quy trình, dựng nguyên mẫu và giao diện.</p>
+
+  <h2 class="chapter-break">Chương 08 — Identifying and Evaluating AI Opportunities (Nhận diện và đánh giá cơ hội AI)</h2>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Phần III chuyển từ kiến thức sang hành động. Bước đầu là tập tư duy "AI-first": bắt đầu từ vấn đề của người dùng hay doanh nghiệp, tìm những vấn đề giàu dữ liệu (data-rich) rồi mới ghép với năng lực AI phù hợp.</li>
+    <li>Cơ hội nằm ở ba nơi: vấn đề giàu dữ liệu trong sản phẩm, các điểm đau trên hành trình người dùng, và việc nâng cấp tính năng sẵn có. Ý tưởng được sàng qua hai bộ lọc: đạo đức và tính khả thi.</li>
+    <li>Có năm kỹ thuật ý tưởng có cấu trúc để biến suy nghĩ mơ hồ thành ca sử dụng AI cụ thể.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Phần III mở đầu hứa rằng bạn sẽ nối kiến thức AI với nghề PM: tìm cơ hội AI, căn chỉnh các đội, chuyển năng lực kỹ thuật thành giá trị người dùng, rồi đưa tư duy AI vào mọi giai đoạn từ chiến lược đến đánh giá đạo đức. Chương 8 là bước đầu, và tác giả nhắc ngay: đừng chạy theo công nghệ mới nhất, hãy bắt đầu từ vấn đề.</p>
+  <p>Bước đầu là "khai thác vàng", tức tìm các vấn đề giàu dữ liệu, nơi dữ liệu có mẫu và quan hệ mà mô hình học được chứ không chỉ nhiều về số lượng. Sách chỉ ra bốn vùng hay gặp: các tác vụ lặp đi lặp lại (như tự gắn thẻ cho task hoặc phân loại sản phẩm), nhận dạng mẫu (gợi ý nội dung, phát hiện gian lận, bảo trì dự đoán), cơ hội cá nhân hóa (học liệu, thông báo, ứng dụng việc cần làm) và các nút thắt phân tích dữ liệu (báo cáo tài chính, bảng phân tích marketing). Để tìm chúng, PM làm "thám tử dữ liệu": đọc nhật ký hành vi, dữ liệu nội dung, dữ liệu hiệu năng và phản hồi người dùng, rồi tự hỏi các câu như người dùng tốn nhiều công sức nhất ở đâu, mắc nhiều lỗi nhất ở đâu, ta có dữ liệu nào và những mẫu nào ta đang bỏ lỡ.</p>
+  <p>Tiếp theo là ghép vấn đề với năng lực. Sách liệt kê một "bộ công cụ" năm nhóm: phân loại, phân cụm, tạo sinh, gợi ý và phát hiện bất thường, cùng bảng tra nhanh (dự đoán thì dùng hồi quy hoặc chuỗi thời gian, nhóm dữ liệu giống nhau thì dùng phân cụm, hiểu ngôn ngữ thì dùng NLP). Sức mạnh thật nằm ở việc kết hợp. Tìm kiếm thông minh trong hệ thống quản lý tài liệu dùng NLP để hiểu ý định, gợi ý để đề xuất thêm tài liệu và phân loại chạy ngầm cho bộ lọc. Chatbot hỗ trợ khách hàng ghép NLP, phân loại, AI tạo sinh và phân tích cảm xúc để biết khi nào chuyển cho người. Bảng điều khiển marketing kết hợp dự đoán, phân cụm, phát hiện bất thường và AI tạo sinh để tóm tắt kết quả bằng ngôn ngữ tự nhiên.</p>
+  <p>Phần hành trình người dùng áp "ống kính AI" lên công việc quen thuộc của PM. Đầu tiên bạn vẽ hành trình qua ba bước (hình dung lộ trình, đánh dấu mọi điểm chạm, ghi mục tiêu của người dùng ở từng bước), rồi lập bảng điểm đau và cơ hội, và nối từng điểm đau với một năng lực AI. Ví dụ, ở bước đọc đánh giá sản phẩm, NLP phân tích cảm xúc rồi AI tạo sinh tóm tắt các đánh giá. Phần kế tiếp nói về việc nâng cấp tính năng có sẵn, vì đôi khi cách có tác động nhất không phải là xây mới mà là làm cho thứ đang có thông minh hơn. Bốn cách tìm cơ hội là phân tích phản hồi, xem dữ liệu sử dụng, so với đối thủ và đặt câu hỏi "nếu có thông tin hoàn hảo thì sao?". Phần chủ động hóa đi xa hơn: dự đoán và tự động hóa cho phép sản phẩm đi trước nhu cầu, như bảo trì dự đoán, lập lịch thông minh, giá trị mặc định thông minh và ngăn lỗi trước khi xảy ra.</p>
+  <p>Hai bộ lọc xuất hiện trước khi bắt tay làm. Về đạo đức, sách dùng một hệ gợi ý việc làm làm ví dụ xuyên suốt và đưa ra năm mối lo kèm câu hỏi cho PM: thiên kiến và công bằng, quyền riêng tư, minh bạch và khả năng giải thích, nguy cơ bị lạm dụng và trách nhiệm giải trình. Về khả thi, sách hỏi các câu như ta có dữ liệu đúng và đủ sạch không, dữ liệu có truy cập được không, ta có quyền pháp lý để dùng nó không, có đủ nhân lực và tài nguyên tính toán không, và có thể chia dự án thành các pha nhỏ để ra MVP trước không. Chương kết bằng năm kỹ thuật ý tưởng (xem ở dòng phương pháp) và năm thái độ của tư duy AI-first: thách thức các giả định, thích thử nghiệm, tập trung vào giá trị người dùng, cập nhật liên tục và cộng tác.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Cơ hội AI tốt bắt đầu từ vấn đề giàu dữ liệu trong hành trình người dùng, được ghép với đúng năng lực AI và chỉ đi tiếp khi qua được các câu hỏi về đạo đức và khả thi.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Năm kỹ thuật ý tưởng: (1) AI Feature Storming, tức liệt kê thật nhiều ý tưởng trong 15–30 phút bằng các câu gợi ý như "AI có thể tự động hóa việc này không?"; (2) AI Scenario Planning, tức mô tả 2–3 kịch bản theo cặp "trước AI / sau AI"; (3) Data Opportunity Mapping, tức kiểm kê dữ liệu rồi nối từng loại với ứng dụng AI và giá trị cho người dùng; (4) AI Capability Alignment, tức ghép từng vấn đề với năng lực AI phù hợp; (5) AI-Powered Feature Reverse Engineering, tức học từ tính năng AI của sản phẩm khác (ví dụ Smart Compose của Gmail) rồi suy ra cách áp dụng cho sản phẩm của bạn.</p>
+
+  <h2 class="chapter-break">Chương 09 — ROI Calculation for AI Projects: Measuring the Impact and Demonstrating Value (Tính ROI cho dự án AI: đo tác động và chứng minh giá trị)</h2>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Tính ROI cho AI là một quá trình nối hai tầng đo lường: chỉ số hiệu năng mô hình (nó có chính xác, nhanh không) và chỉ số kết quả kinh doanh (nó có giảm churn, tăng doanh thu không). PM là người bắc cầu giữa hai tầng.</li>
+    <li>Muốn chứng minh cải thiện thì phải có baseline trước khi làm AI, và phải chọn chỉ số theo cái giá của từng loại lỗi, không chỉ theo accuracy.</li>
+    <li>A/B test là "lưới an toàn và động cơ tối ưu" cho AI, vì mô hình mang tính xác suất và hiệu năng mô hình chưa chắc đồng nghĩa với trải nghiệm tốt hơn.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Tác giả mở chương bằng lời trấn an: đây không phải mô hình tài chính phức tạp, mà là một khung để định nghĩa chỉ số đúng và đặt baseline. Điểm xuất phát là baseline, tức "bức ảnh trước". Trước khi đưa AI vào, bạn đo cách sản phẩm đang chạy: tỷ lệ dương tính giả và âm tính giả của bộ lọc thư rác, thời gian tìm kiếm trung bình, hoặc chi phí và thời gian xử lý một ticket. Nguồn đo gồm nhật ký hệ thống, khảo sát, A/B test chưa có AI và theo dõi thủ công.</p>
+  <p>Phần tiếp theo quay lại ma trận nhầm lẫn và nhắc lại một cảnh báo cũ bằng ví dụ sắc nét: bộ lọc thư rác nơi 99% thư là hợp lệ, một mô hình luôn đoán "không phải thư rác" đạt 99% accuracy nhưng lọt mọi thư rác. Từ đó tác giả đưa một bảng chỉ số (accuracy, precision, recall, F1, latency, throughput, model drift, và MSE, RMSE, MAE cho bài toán hồi quy), mỗi chỉ số kèm công thức, lúc nên dùng và vì sao PM cần quan tâm. Để chọn chỉ số theo ngữ cảnh, sách đưa bốn bước: xác định mục tiêu kinh doanh và nối với nhu cầu người dùng (mục tiêu phải cụ thể, như "tăng tỷ lệ nhấp 15%"), cân nhắc loại bài toán (phân loại, hồi quy, gợi ý, NLP, phát hiện bất thường), đánh giá chi phí của lỗi, rồi chuyển chỉ số kỹ thuật thành tác động kinh doanh bằng ngôn ngữ người ra quyết định hiểu. Ví dụ cho bước ba là phát hiện gian lận (ưu tiên recall, chấp nhận chặn nhầm vài giao dịch) và kiểm duyệt nội dung (chi phí hai bên cân bằng nên dùng F1).</p>
+  <p>Ví dụ xuyên suốt là dự đoán churn cho một nền tảng học trực tuyến theo gói, đi qua chín bước. Mục tiêu là giảm churn. Giải pháp là mô hình phân loại dự đoán ai sắp hủy. Dữ liệu gồm nhân khẩu, hoạt động (tỷ lệ hoàn thành khóa học, tần suất đăng nhập, tương tác diễn đàn), lịch sử đăng ký và phản hồi, rồi được biến thành các đặc trưng như số ngày kể từ lần đăng nhập cuối. Vai trò của PM là đóng góp hiểu biết người dùng (giả thuyết như "người hoàn thành checklist onboarding ít hủy hơn"), bảo vệ chất lượng và đạo đức dữ liệu, rồi giúp ưu tiên đặc trưng nào thử trước. Sách phân tích chi phí của lỗi: dương tính giả chỉ tốn một ưu đãi không cần thiết, còn âm tính giả làm mất doanh thu, nên recall là chỉ số chính, còn precision, F1 và model drift là chỉ số phụ. Baseline là churn hằng tháng 20%, và quy tắc thủ công "30 ngày không đăng nhập" chỉ bắt được 30% người sẽ hủy. Mô hình đạt recall 85%, precision 60%, F1 70%. Trong A/B test, nhóm chứng giữ churn 20%, còn nhóm dùng AI cùng các can thiệp (email cá nhân hóa, ưu đãi, chăm sóc chủ động) giảm xuống 15%. Với 10.000 người dùng và phí 50 đô la mỗi tháng, sách tính ra giữ lại thêm 500 người, tương đương 25.000 đô la mỗi tháng và 300.000 đô la mỗi năm, kèm lưu ý rằng ROI đầy đủ phải trừ chi phí phát triển, triển khai và can thiệp. Bước cuối là theo dõi, huấn luyện lại, tinh chỉnh can thiệp và giữ vòng phản hồi.</p>
+  <p>Phần cuối chương giải thích vì sao A/B test đặc biệt cần cho AI. Mô hình mang tính xác suất nên luôn có lỗi, dữ liệu thực có thể khác dữ liệu huấn luyện, hiệu năng mô hình không đảm bảo trải nghiệm tốt hơn, và AI cần được tối ưu liên tục. Hướng dẫn tám bước đi từ giả thuyết cụ thể đến phân tích kết quả: nêu giả thuyết đo được, chọn chỉ số chính và chỉ số phụ, xác định cỡ mẫu (phụ thuộc baseline, MDE, power và alpha), chia ngẫu nhiên, triển khai chỉ thay một biến, chạy đủ lâu và đừng "nhìn lén" quá nhiều, phân tích bằng p-value và khoảng tin cậy rồi xem cả ý nghĩa thực tế, và hành động theo ba kết quả (dương, không có ý nghĩa thống kê, âm). Với AI còn thêm bốn lưu ý: quản lý phiên bản mô hình, theo dõi data drift, giữ trải nghiệm nhất quán giữa hai nhóm và không dùng A/B test để lừa người dùng.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Giá trị của một mô hình AI chỉ được thừa nhận khi PM nối chỉ số kỹ thuật với kết quả kinh doanh bằng baseline và một A/B test thiết kế đúng, chứ không dừng ở độ chính xác của mô hình.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Quy trình chín bước tính ROI qua ví dụ churn (mục tiêu kinh doanh → giải pháp AI → dữ liệu và đặc trưng → chỉ số → baseline → huấn luyện và đánh giá → A/B test → tính kết quả và ROI → giám sát và bảo trì) · Hướng dẫn A/B test tám bước (giả thuyết → chỉ số → cỡ mẫu → chia ngẫu nhiên → triển khai → chạy thử nghiệm → phân tích → kết luận và hành động) · Bốn bước chọn chỉ số theo ngữ cảnh.</p>
+
+  <h2 class="chapter-break">Chương 10 — Building and Deploying AI Solutions: From Lab to Live (Xây dựng và triển khai giải pháp AI: từ phòng thí nghiệm ra thực tế)</h2>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>MLOps (Machine Learning Operations) là bộ thực hành nối việc phát triển mô hình của data scientist với việc vận hành đáng tin cậy của kỹ sư. Nó cần thiết vì mô hình AI khác phần mềm truyền thống: hiệu năng phụ thuộc vào dữ liệu, mà dữ liệu thay đổi theo thời gian.</li>
+    <li>Sách ví MLOps như một dây chuyền sản xuất gồm sáu giai đoạn. PM không cần là chuyên gia MLOps nhưng có việc cụ thể ở mỗi giai đoạn: đặt câu hỏi, đặt tiêu chí chấp nhận, định nghĩa chỉ số giám sát và quyết định khi nào huấn luyện lại.</li>
+    <li>Triển khai không phải điểm kết thúc. CI/CD, IaC và sự cộng tác giữa các đội là ba trụ cột để vòng lặp giám sát và huấn luyện lại chạy trơn tru.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Chương bắt đầu bằng một nhắc nhở: đưa tính năng AI vào đời thực không phải là giao mô hình cho đội kỹ thuật rồi chờ. Tác giả ví việc phát triển mô hình như đầu bếp hoàn thiện công thức trong bếp thử, còn MLOps giống hệ thống vận hành cả nhà hàng phục vụ hàng trăm suất mỗi tối, đòi hỏi hiệu quả, nhất quán và khả năng xử lý bất ngờ. Khác với phần mềm tĩnh, mô hình học từ dữ liệu nên hiệu năng đổi theo khi dữ liệu đổi (data drift). MLOps giải quyết điều này bằng cách tự động hóa vòng đời ML, bảo đảm tái lập được (quản lý phiên bản cho cả mã, dữ liệu và mô hình), cho phép cải tiến liên tục qua CI/CD, mở rộng quy mô, tăng cộng tác và giảm rủi ro. PM không cần chuyên sâu, nhưng cần hiểu để hỏi đúng về kế hoạch triển khai, chiến lược giám sát, kế hoạch rollback và quy trình cập nhật, rồi tự đặt kỳ vọng thực tế về thời gian.</p>
+  <p>Dây chuyền AI có sáu giai đoạn. Ở giai đoạn kỹ thuật dữ liệu (nguyên liệu thô), nhóm thu thập, làm sạch, biến đổi dữ liệu và dựng pipeline tự động. PM bảo đảm dữ liệu liên quan và tuân thủ quy định về quyền riêng tư, bảo vệ chất lượng và giúp phát hiện khoảng trống dữ liệu sớm. Ở giai đoạn phát triển mô hình (nguyên mẫu), data scientist làm kỹ thuật đặc trưng, chọn thuật toán, tinh chỉnh hyperparameter và quản lý phiên bản. PM đưa bối cảnh người dùng vào việc chọn đặc trưng, cân nhắc đánh đổi giữa độ chính xác với khả năng giải thích, và nêu rõ chỉ số mục tiêu (như ưu tiên recall hơn precision). Giai đoạn kiểm định và kiểm thử là điểm kiểm soát chất lượng: đánh giá hiệu năng bằng cross-validation và tập kiểm tra, kiểm thử thiên kiến và công bằng, kiểm thử bảo mật và dựng A/B test. PM đặt tiêu chí chấp nhận cụ thể (ví dụ recall tối thiểu 85%, độ trễ tối đa 500 ms) và đưa ra quyết định đi hay dừng.</p>
+  <p>Giai đoạn triển khai chọn môi trường (đám mây, tại chỗ hay thiết bị biên), tạo API, đóng gói mô hình và thực hiện chiến lược ra mắt (canary, phát hành theo pha, ra mắt toàn bộ hay A/B test). PM làm chủ kế hoạch ra mắt và truyền thông với người dùng. Giám sát theo dõi các chỉ số chính, phát hiện model drift, đặt cảnh báo (ví dụ báo động nếu recall tụt dưới 80% trong 24 giờ) và theo dõi phản hồi người dùng. Cuối cùng là huấn luyện lại và cập nhật: xác định khi nào kích hoạt (dựa trên giám sát, lịch hoặc dữ liệu mới), dùng pipeline tự động, A/B test bản mới với bản đang chạy và luôn có kế hoạch rollback để quay lại phiên bản ổn định nếu bản cập nhật gây vấn đề.</p>
+  <p>Ba trụ cột đỡ cho dây chuyền này. CI/CD tự động hóa chuỗi xây, kiểm thử và triển khai. IaC (Infrastructure as Code) quản lý hạ tầng bằng mã để môi trường nhất quán và tái lập được. Cộng tác là sự phối hợp liên tục giữa khoa học dữ liệu, kỹ sư ML, kỹ sư phần mềm, DevOps và PM, cùng pháp lý và bảo mật khi cần. Chương có thêm bảng thuật ngữ MLOps gom theo vai trò và một số công cụ ví dụ như MLflow, DVC, Jenkins, Prometheus và Feast.</p>
+  <p>Cuối chương, tác giả quay lại ví dụ dự đoán churn ở chương 9 và đi qua các bước từ góc nhìn MLOps. Mỗi bước có phần "việc kỹ thuật" và phần "việc của PM kèm câu hỏi then chốt", và có một câu "vì sao điều này quan trọng". Ví dụ ở bước chuẩn bị dữ liệu, PM hỏi dữ liệu có liên quan đến dự đoán churn không, có tuân thủ quyền riêng tư không, có đáng tin không và có sẵn không. Ở bước kiểm thử, PM xác định ngưỡng chấp nhận theo chi phí của lỗi, rồi xem kết quả A/B test và công bằng giữa các nhóm người dùng để quyết định có triển khai hay không. Ở bước giám sát và huấn luyện lại, PM định nghĩa yêu cầu giám sát, hiểu các cảnh báo và phê duyệt bản cập nhật dựa trên kết quả A/B test.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Mô hình chỉ tạo giá trị khi nằm trong một hệ thống được vận hành liên tục, và PM là người giữ cho các đội cùng nhìn về một hướng ở mọi giai đoạn, từ dữ liệu đến giám sát và huấn luyện lại.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Dây chuyền MLOps sáu giai đoạn kèm việc của PM: (1) kỹ thuật dữ liệu → (2) phát triển mô hình → (3) kiểm định và kiểm thử → (4) triển khai → (5) giám sát → (6) huấn luyện lại và cập nhật, được đỡ bởi ba trụ cột CI/CD, IaC và cộng tác.</p>
+
+  <h2 class="chapter-break">Chương 11 — Responsible AI and Ethical Considerations: Building AI with Integrity (AI có trách nhiệm và các cân nhắc đạo đức: xây AI có chính trực)</h2>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Thiên kiến AI (AI bias) là rủi ro hệ thống chứ không chỉ vấn đề kỹ thuật: nó đi vào qua dữ liệu, thuật toán và lựa chọn của con người. Công bằng phải là yêu cầu cốt lõi của tính năng ngay từ đầu.</li>
+    <li>Với các nhóm được bảo vệ (protected classes), việc phân biệt đối xử có hậu quả pháp lý, uy tín và xã hội, nên PM cần kiểm toán dữ liệu, đo công bằng, giảm thiên kiến và giám sát liên tục.</li>
+    <li>PM là "người bảo vệ đạo đức" trong đội: dùng checklist trước phát triển, quản trị dữ liệu, khả năng giải thích, cơ chế phản hồi, tài liệu hóa và đánh giá tác động.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Tác giả mở chương bằng một nhận định: nếu dữ liệu huấn luyện phản ánh thiên kiến sẵn có của xã hội (về giới, chủng tộc, tuổi), mô hình sẽ học và lặp lại chúng. Ông cho rằng với PM, công bằng không chỉ là lý tưởng đạo đức mà còn là yêu cầu kinh doanh, vì bốn lý do: nghĩa vụ đạo đức, rủi ro pháp lý và quy định (như GDPR ở châu Âu), hiệu quả kinh doanh (mất lòng tin, tổn hại thương hiệu) và quy mô xã hội, vì AI có thể khuếch đại bất bình đẳng.</p>
+  <p>Sách chia nguồn thiên kiến thành năm loại, mỗi loại kèm ví dụ. Thiên kiến mẫu (sample bias) xuất hiện khi dữ liệu huấn luyện không đại diện, như hệ thống nhận diện khuôn mặt chủ yếu học từ ảnh người da sáng. Thiên kiến định kiến (prejudice bias) xảy ra khi dữ liệu mang sẵn định kiến lịch sử, như công cụ tuyển dụng học từ hai mươi năm tuyển dụng thiên về nam giới. Thiên kiến đo lường (measurement bias) đến từ công cụ thu thập dữ liệu bị lệch, như một camera nhà máy có cảm biến ngả vàng khiến mô hình gắn "lỗi" với màu vàng. Thiên kiến loại trừ (exclusion bias) là việc bỏ sót nhóm người khi làm sạch dữ liệu, như loại bỏ mọi hồ sơ không có lịch sử tín dụng, vô tình phạt người trẻ và người mới nhập cư. Thiên kiến thuật toán (algorithmic bias) nảy sinh từ chính mục tiêu tối ưu, như thuật toán gợi ý chỉ tối đa hóa mức tương tác nên đẩy nội dung ngày càng cực đoan.</p>
+  <p>Để giảm thiên kiến, sách đưa bảng bảy chiến lược cùng vai trò của PM: dữ liệu đa dạng và đại diện, tăng cường dữ liệu và dữ liệu tổng hợp, chọn thuật toán dễ giải thích, đánh giá bằng chỉ số công bằng (PM xác định chúng trước khi phát triển), giám sát của con người, theo dõi liên tục sau triển khai, và minh bạch với người dùng. Sách nhiều lần nhắc cần "chỉ số công bằng" nhưng trong phần mình đọc không liệt kê từng chỉ số cụ thể.</p>
+  <p>Phần nhóm được bảo vệ liệt kê các đặc điểm thường được luật bảo vệ (chủng tộc và sắc tộc, giới, tuổi, tôn giáo, quốc tịch gốc, khuyết tật và tùy nơi còn thêm các đặc điểm khác). Lý do tập trung là bốn mặt: tuân thủ pháp luật (nhất là tuyển dụng, tín dụng, nhà ở, giáo dục và tư pháp hình sự), trách nhiệm đạo đức, rủi ro danh tiếng và tác động xã hội. Cơ chế gây phân biệt có ba loại: mất cân bằng dữ liệu, đặc trưng đại diện (proxy features, như mã bưu điện có thể âm thầm đại diện cho chủng tộc dù đã bỏ cột chủng tộc), và thiên kiến thuật toán. Sáu hành động của PM gồm kiểm toán dữ liệu, đo công bằng giữa các nhóm, kỹ thuật giảm thiên kiến (lấy mẫu lại, đặt lại trọng số, adversarial debiasing), minh bạch và khả năng giải thích, giám sát sau triển khai và con người trong vòng lặp.</p>
+  <p>Phần cuối chuyển từ nguyên tắc sang thực hành. Sách nêu sáu nguyên tắc đạo đức (công bằng, minh bạch, trách nhiệm giải trình, quyền riêng tư, hướng thiện, tránh gây hại) và bức tranh pháp lý (GDPR, CCPA/CPRA, luật chống phân biệt, trách nhiệm sản phẩm, quy định theo ngành như HIPAA, và luật riêng cho AI như EU AI Act). Rồi đến danh sách mười việc cho PM: lập checklist đạo đức và pháp lý trước khi phát triển, xây khung quản trị dữ liệu (giới hạn mục đích, tối thiểu hóa dữ liệu, ẩn danh, an ninh, chính sách lưu trữ), xây khả năng giải thích (mô hình dễ hiểu, hoặc dùng kỹ thuật như phân tích tầm quan trọng của đặc trưng, LIME, SHAP), lập cơ chế phản hồi và khiếu nại, theo dõi quy định, dùng con người trong vòng lặp cho ứng dụng rủi ro cao, ghi chép tài liệu quá trình phát triển, lập hội đồng đạo đức AI, đào tạo thường xuyên và thực hiện đánh giá tác động. Chương kết bằng việc đối thoại với cộng đồng và các bên ngoài đội: công bố nguyên tắc AI, giải thích trong ứng dụng, nút "báo cáo vấn đề", diễn đàn người dùng, chuyên gia bên ngoài và hợp tác ngành.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Xây AI có trách nhiệm là việc phải làm từ đầu và làm liên tục, và PM giữ vai trò đặt câu hỏi khó để thiên kiến bị phát hiện ở dữ liệu, thuật toán lẫn thiết kế, trước khi người dùng gánh hậu quả.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Năm nguồn thiên kiến (mẫu, định kiến, đo lường, loại trừ, thuật toán) · Sáu hành động giảm thiên kiến cho nhóm được bảo vệ (kiểm toán dữ liệu, chỉ số công bằng, kỹ thuật giảm thiên kiến, giải thích được, giám sát, con người trong vòng lặp) · Danh sách mười bước để xây AI đúng đạo đức và pháp luật (checklist trước phát triển, quản trị dữ liệu, giải thích được, phản hồi và khiếu nại, theo dõi quy định, con người trong vòng lặp, tài liệu, hội đồng đạo đức, đào tạo, đánh giá tác động).</p>
+
+  <h2 class="chapter-break">Chương 12 — Conclusion: Paving Your Own Path to AI PM (Kết luận: mở lối riêng của bạn đến vai trò AI PM)</h2>
+  <p class="step">PHẦN III — Connecting the Dots Between AI/ML Knowledge and PM Craft</p>
+  <h3>Ý chính</h3>
+  <ul>
+    <li>Chương cuối biến toàn bộ kiến thức thành một lộ trình cá nhân để trở thành và phát triển như một AI PM, dù bạn đang là PM muốn chuyển hướng hay người mới vào nghề.</li>
+    <li>Sách đưa các việc cụ thể: học liên tục, giữ góc nhìn lấy người dùng làm trung tâm, đào sâu hợp tác liên chức năng, xây hồ sơ dự án riêng, định tầm nhìn nghề nghiệp và giữ sự bền bỉ cùng khả năng thích ứng.</li>
+    <li>Không có con đường "đúng" duy nhất hay chuyên môn duy nhất: điều không đổi là học hỏi, lấy người dùng làm trung tâm, cộng tác sâu và bền bỉ.</li>
+  </ul>
+  <h3>Bản đọc rút gọn</h3>
+  <p>Tác giả mở chương bằng việc nhắc lại hành trình: bạn đã đi qua các khái niệm AI/ML, các chuyên môn của AI PM và cách đưa đạo đức, người dùng và kinh doanh vào phát triển sản phẩm. Điều quan trọng nhất còn lại là vạch ra con đường riêng. Hình 12-1 của sách tóm tắt bảy bước thực tế, còn phần chữ mình đọc đi qua sáu nhóm việc rồi tới phần "Final Thoughts".</p>
+  <p>Nhóm đầu tiên là học liên tục. Tác giả cho rằng lĩnh vực AI, kể cả quản lý sản phẩm AI, không đứng yên, nên người thành công là người luôn cho rằng mình chưa "học xong". Ông gợi ý ba việc: theo dõi xu hướng (đọc lướt tiêu đề và tóm tắt các đột phá mới ít nhất mỗi tuần một lần), thử nghiệm (dành khoảng một giờ mỗi hai tuần để thử khung, công cụ hay mô hình mã nguồn mở trên một dự án phụ) và học có cấu trúc qua khóa học hoặc chương trình chứng chỉ. Hình ảnh ông dùng là hãy coi mình là phòng R&amp;D của chính mình.</p>
+  <p>Nhóm thứ hai là tư duy AI lấy người dùng làm trung tâm, vì tính năng AI cuối cùng được đánh giá bằng trải nghiệm. Việc nghiên cứu người dùng không dừng lại sau khi ra mắt, vì hệ thống AI thay đổi theo thời gian và làm đổi trải nghiệm theo những cách khó đoán. Sách cũng khuyên cân bằng giữa sự đơn giản và minh bạch (tooltip hoặc cửa sổ "tính năng này hoạt động thế nào" giúp tạo lòng tin) và tạo vòng phản hồi để người dùng sửa hoặc ghi đè AI, đặc biệt với công cụ AI tạo sinh, tính năng dự đoán và hệ gợi ý. Nhóm thứ ba là hợp tác liên chức năng: hiểu ngôn ngữ của data scientist (gắn nhãn dữ liệu, overfitting, tập kiểm định, khả năng giải thích), cùng UX biến đầu ra AI thành trải nghiệm trực quan, kể cả cách truyền đạt độ tin cậy hay độ không chắc chắn, và làm việc sớm với pháp lý và tuân thủ khi thiết kế tính năng liên quan đến dữ liệu, cá nhân hóa hay nội dung do AI tạo ra.</p>
+  <p>Nhóm thứ tư là xây hồ sơ riêng theo nguyên tắc "show, don't just tell". Có ba cách: làm dự án phụ hoặc ý tưởng hackathon với phạm vi thực tế (ví dụ một chatbot nhỏ cho tổ chức thiện nguyện), viết case study cho thấy cách bạn định nghĩa vấn đề, đặt chỉ số, làm việc với data scientist, xử lý rủi ro đạo đức và đo thành công, và đóng góp cho dự án mã nguồn mở hoặc nhóm dữ liệu địa phương. Nhóm thứ năm là tầm nhìn nghề nghiệp cá nhân: nhận ra thế mạnh riêng (như giải thích điều phức tạp cho mọi đối tượng hay chạy A/B test chặt chẽ), vạch mốc ngắn và dài hạn, và nghĩ xem bạn muốn đóng góp thế nào về mặt đạo đức. Nhóm thứ sáu là bền bỉ và thích ứng, vì mô hình chạy tốt khi thử có thể kém khi ra thực tế, quy định mới có thể làm đổi chiến lược dữ liệu, và bước nhảy của AI tạo sinh có thể đổi kỳ vọng người dùng chỉ sau một đêm. Các việc cụ thể gồm chia sáng kiến thành những cược nhỏ để thử và học nhanh, dựng phương án dự phòng (như hệ thống theo luật tiếp quản khi độ tin cậy của mô hình quá thấp) và ăn mừng từng bước tiến nhỏ.</p>
+  <p>Phần Final Thoughts kết lại bằng ý rằng bạn đang đứng ở giao điểm giữa lãnh đạo sản phẩm và AI tiên tiến, với bốn thứ kết hợp: hiểu biết kỹ thuật về năng lực AI, sự đồng cảm để thiết kế trải nghiệm hướng người dùng, tư duy chiến lược gắn với mục tiêu kinh doanh và nền tảng đạo đức để làm tất cả một cách có trách nhiệm. Con đường có thể gồm những bước nhỏ trong một chuyên môn hoặc một bước nhảy sang chuyên môn khác, dự án cá nhân hay chứng chỉ chính thức, và điều không đổi là phải tiếp tục học, giữ người dùng ở trung tâm, cộng tác sâu và bền bỉ.</p>
+  <p class="takeaway"><strong>Điều đọng lại:</strong> Trở thành AI PM là một lộ trình tự xây, dựa trên việc học liên tục, bằng chứng thực hành qua dự án của chính bạn và khả năng thích ứng với một lĩnh vực luôn đổi.</p>
+  <p class="method"><strong>Phương pháp trong chương:</strong> Lộ trình sự nghiệp AI PM theo các nhóm việc: học liên tục (theo dõi xu hướng, thử nghiệm, học có cấu trúc) → tư duy lấy người dùng làm trung tâm → hợp tác liên chức năng (data scientist, UX, pháp lý) → hồ sơ dự án (dự án phụ, case study, đóng góp mã nguồn mở) → tầm nhìn cá nhân (thế mạnh, mốc, tác động đạo đức) → bền bỉ và thích ứng (lặp nhanh, phương án dự phòng, ăn mừng tiến bộ nhỏ).</p>
+
+  <figure class="page-diagram">
+  <h2>Tóm tắt bằng hình</h2>
+  <svg viewBox="0 0 178 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tóm tắt bằng hình: The AI Product Playbook" style="font-family: var(--font)">
+  <text x="89" y="7" font-size="3.4" font-weight="700" text-anchor="middle" fill="#1d2433">The AI Product Playbook · Tóm tắt một trang</text>
+  <rect x="14" y="12" width="150" height="24" rx="2" fill="#1f5fbf" fill-opacity="0.1" stroke="#1f5fbf" stroke-width="0.7"/>
+  <text x="89" y="19.5" font-size="4.2" font-weight="700" text-anchor="middle" fill="#1d2433">PM giỏi thời AI = nghề PM + hiểu AI</text>
+  <text x="89" y="26" font-size="3.2" text-anchor="middle" fill="#1d2433">đủ sâu để dẫn dắt nhóm, không cần tự xây mô hình</text>
+  <text x="89" y="32" font-size="2.9" font-style="italic" text-anchor="middle" fill="#1d2433">Hình ảnh của sách: PM là nhạc trưởng của cả dàn nhạc</text>
+  <line x1="89" y1="36" x2="31" y2="44" stroke="#1d2433" stroke-width="0.5"/>
+  <rect x="4" y="44" width="54" height="14" rx="2" fill="#1f5fbf" fill-opacity="0.16" stroke="#1f5fbf" stroke-width="0.8"/>
+  <text x="7" y="50.2" font-size="3.4" font-weight="700" text-anchor="start" fill="#1f5fbf">Hiểu AI đủ để hợp tác</text>
+  <text x="7" y="55.6" font-size="2.8" text-anchor="start" fill="#1d2433">Chương 1–4</text>
+  <rect x="4" y="60" width="54" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="7" y="65.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#1f5fbf">Cơ chế</text>
+  <text x="7" y="69.39" font-size="3" text-anchor="start" fill="#1d2433">Mô hình học từ dữ liệu</text>
+  <text x="7" y="73.23" font-size="3" text-anchor="start" fill="#1d2433">và trả về xác suất</text>
+  <rect x="4" y="84" width="54" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="7" y="89.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#1f5fbf">Ví dụ</text>
+  <text x="7" y="93.39" font-size="3" text-anchor="start" fill="#1d2433">Zillow: sai số nhỏ</text>
+  <text x="7" y="97.23" font-size="3" text-anchor="start" fill="#1d2433">nhân lên cả nghìn ca</text>
+  <rect x="4" y="108" width="54" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="7" y="113.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#1f5fbf">Hệ quả</text>
+  <text x="7" y="117.39" font-size="3" text-anchor="start" fill="#1d2433">Chọn chỉ số theo cái</text>
+  <text x="7" y="121.23" font-size="3" text-anchor="start" fill="#1d2433">giá của từng loại lỗi</text>
+  <line x1="89" y1="36" x2="89" y2="44" stroke="#1d2433" stroke-width="0.5"/>
+  <rect x="62" y="44" width="54" height="14" rx="2" fill="#2e7d5b" fill-opacity="0.16" stroke="#2e7d5b" stroke-width="0.8"/>
+  <text x="65" y="50.2" font-size="3.4" font-weight="700" text-anchor="start" fill="#2e7d5b">Chọn vai trò AI PM</text>
+  <text x="65" y="55.6" font-size="2.8" text-anchor="start" fill="#1d2433">Chương 5–7</text>
+  <rect x="62" y="60" width="54" height="22" rx="2" fill="#2e7d5b" fill-opacity="0.08" stroke="#2e7d5b" stroke-width="0.5"/>
+  <text x="65" y="65.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#2e7d5b">Cơ chế</text>
+  <text x="65" y="69.39" font-size="3" text-anchor="start" fill="#1d2433">Ba trọng tâm khác nhau</text>
+  <text x="65" y="73.23" font-size="3" text-anchor="start" fill="#1d2433">trải nghiệm, nền tảng,</text>
+  <text x="65" y="77.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">dùng AI cho công việc</text>
+  <rect x="62" y="84" width="54" height="22" rx="2" fill="#2e7d5b" fill-opacity="0.08" stroke="#2e7d5b" stroke-width="0.5"/>
+  <text x="65" y="89.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#2e7d5b">Ví dụ</text>
+  <text x="65" y="93.39" font-size="3" text-anchor="start" fill="#1d2433">Smart Compose: số liệu</text>
+  <text x="65" y="97.23" font-size="3" text-anchor="start" fill="#1d2433">giảm → giả thuyết →</text>
+  <text x="65" y="101.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">A/B test</text>
+  <rect x="62" y="108" width="54" height="22" rx="2" fill="#2e7d5b" fill-opacity="0.08" stroke="#2e7d5b" stroke-width="0.5"/>
+  <text x="65" y="113.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#2e7d5b">Hệ quả</text>
+  <text x="65" y="117.39" font-size="3" text-anchor="start" fill="#1d2433">Đối chiếu kỹ năng với</text>
+  <text x="65" y="121.23" font-size="3" text-anchor="start" fill="#1d2433">thang ba mức để</text>
+  <text x="65" y="125.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">chọn hướng đi</text>
+  <line x1="89" y1="36" x2="147" y2="44" stroke="#1d2433" stroke-width="0.5"/>
+  <rect x="120" y="44" width="54" height="14" rx="2" fill="#b7791f" fill-opacity="0.16" stroke="#b7791f" stroke-width="0.8"/>
+  <text x="123" y="50.2" font-size="3.4" font-weight="700" text-anchor="start" fill="#b7791f">Biến AI thành giá trị</text>
+  <text x="123" y="55.6" font-size="2.8" text-anchor="start" fill="#1d2433">Chương 8–11</text>
+  <rect x="120" y="60" width="54" height="22" rx="2" fill="#b7791f" fill-opacity="0.08" stroke="#b7791f" stroke-width="0.5"/>
+  <text x="123" y="65.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#b7791f">Cơ chế</text>
+  <text x="123" y="69.39" font-size="3" text-anchor="start" fill="#1d2433">Vấn đề giàu dữ liệu →</text>
+  <text x="123" y="73.23" font-size="3" text-anchor="start" fill="#1d2433">năng lực AI → lọc</text>
+  <text x="123" y="77.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">đạo đức và khả thi</text>
+  <rect x="120" y="84" width="54" height="22" rx="2" fill="#b7791f" fill-opacity="0.08" stroke="#b7791f" stroke-width="0.5"/>
+  <text x="123" y="89.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#b7791f">Ví dụ</text>
+  <text x="123" y="93.39" font-size="3" text-anchor="start" fill="#1d2433">Churn 20% → 15%</text>
+  <text x="123" y="97.23" font-size="3" text-anchor="start" fill="#1d2433">ví dụ giả định, khoảng</text>
+  <text x="123" y="101.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">300.000 $ mỗi năm</text>
+  <rect x="120" y="108" width="54" height="22" rx="2" fill="#b7791f" fill-opacity="0.08" stroke="#b7791f" stroke-width="0.5"/>
+  <text x="123" y="113.34" font-size="2.6" font-weight="700" text-anchor="start" fill="#b7791f">Hệ quả</text>
+  <text x="123" y="117.39" font-size="3" text-anchor="start" fill="#1d2433">Đo bằng baseline, A/B</text>
+  <text x="123" y="121.23" font-size="3" text-anchor="start" fill="#1d2433">test; giám sát, huấn</text>
+  <text x="123" y="125.07000000000001" font-size="3" text-anchor="start" fill="#1d2433">luyện lại sau ra mắt</text>
+  <rect x="4" y="136" width="54" height="22" rx="2" fill="#1d2433" fill-opacity="0.05" stroke="#1d2433" stroke-width="0.6" stroke-dasharray="1.5 1"/>
+  <text x="7" y="141.4" font-size="3.3" font-weight="700" text-anchor="start" fill="#1d2433">Phương pháp, khung</text>
+  <text x="7" y="146.4" font-size="3" text-anchor="start" fill="#1d2433">Vòng đời AI: 8 bước</text>
+  <text x="7" y="150.20000000000002" font-size="3" text-anchor="start" fill="#1d2433">MLOps: 6 giai đoạn</text>
+  <text x="7" y="154.00000000000003" font-size="3" text-anchor="start" fill="#1d2433">A/B test: 8 bước</text>
+  <rect x="62" y="136" width="54" height="22" rx="2" fill="#1d2433" fill-opacity="0.05" stroke="#1d2433" stroke-width="0.6" stroke-dasharray="1.5 1"/>
+  <text x="65" y="141.4" font-size="3.3" font-weight="700" text-anchor="start" fill="#1d2433">Bằng chứng sách dùng</text>
+  <text x="65" y="146.4" font-size="3" text-anchor="start" fill="#1d2433">Ca thực: Zillow,</text>
+  <text x="65" y="150.20000000000002" font-size="3" text-anchor="start" fill="#1d2433">Spotify, Uber, Meta,</text>
+  <text x="65" y="154.00000000000003" font-size="3" text-anchor="start" fill="#1d2433">Duolingo (kể ngắn)</text>
+  <rect x="120" y="136" width="54" height="22" rx="2" fill="#1d2433" fill-opacity="0.05" stroke="#1d2433" stroke-width="0.6" stroke-dasharray="1.5 1"/>
+  <text x="123" y="141.4" font-size="3.3" font-weight="700" text-anchor="start" fill="#1d2433">Phê bình (diễn giải)</text>
+  <text x="123" y="146.4" font-size="3" text-anchor="start" fill="#1d2433">Churn chỉ là giả định</text>
+  <text x="123" y="150.20000000000002" font-size="3" text-anchor="start" fill="#1d2433">ca thực ít nguồn dẫn</text>
+  <text x="123" y="154.00000000000003" font-size="3" text-anchor="start" fill="#1d2433">danh sách công cụ dễ cũ</text>
+  <text x="4" y="165" font-size="3.4" font-weight="700" text-anchor="start" fill="#1f5fbf">Áp dụng</text>
+  <rect x="4" y="168" width="40" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="7" y="173.7" font-size="3" text-anchor="start" fill="#1d2433">Hỏi trước: AI có</text>
+  <text x="7" y="177.54" font-size="3" text-anchor="start" fill="#1d2433">thật sự là cách</text>
+  <text x="7" y="181.38" font-size="3" text-anchor="start" fill="#1d2433">tốt nhất không?</text>
+  <rect x="48" y="168" width="40" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="51" y="173.7" font-size="3" text-anchor="start" fill="#1d2433">Đặt baseline và</text>
+  <text x="51" y="177.54" font-size="3" text-anchor="start" fill="#1d2433">chỉ số theo giá</text>
+  <text x="51" y="181.38" font-size="3" text-anchor="start" fill="#1d2433">của lỗi từ đầu</text>
+  <rect x="92" y="168" width="40" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="95" y="173.7" font-size="3" text-anchor="start" fill="#1d2433">Lập kế hoạch</text>
+  <text x="95" y="177.54" font-size="3" text-anchor="start" fill="#1d2433">giám sát và</text>
+  <text x="95" y="181.38" font-size="3" text-anchor="start" fill="#1d2433">rollback</text>
+  <rect x="136" y="168" width="40" height="22" rx="2" fill="#1f5fbf" fill-opacity="0.08" stroke="#1f5fbf" stroke-width="0.5"/>
+  <text x="139" y="173.7" font-size="3" text-anchor="start" fill="#1d2433">Xây danh mục</text>
+  <text x="139" y="177.54" font-size="3" text-anchor="start" fill="#1d2433">dự án AI của</text>
+  <text x="139" y="181.38" font-size="3" text-anchor="start" fill="#1d2433">riêng bạn</text>
+  <rect x="4" y="198" width="170" height="26" rx="2" fill="#b7791f" fill-opacity="0.12" stroke="#b7791f" stroke-width="0.8"/>
+  <text x="8" y="204" font-size="2.8" font-weight="700" text-anchor="start" fill="#b7791f">Câu đáng nhớ</text>
+  <text x="89" y="211.5" font-size="3.8" font-weight="700" text-anchor="middle" fill="#1d2433">Mô hình chỉ có giá trị khi PM nối nó với người dùng,</text>
+  <text x="89" y="218" font-size="3.8" font-weight="700" text-anchor="middle" fill="#1d2433">đo được kết quả và giữ con người trong vòng lặp.</text>
+  <text x="89" y="234" font-size="2.4" text-anchor="middle" fill="#1d2433">Nguồn: Marily Nika và Diego Granados, The AI Product Playbook (2026) · Tier C</text>
+  </svg>
+  <figcaption>Sơ đồ kiểu sketchnote: ba ý cốt lõi theo ba Phần của sách, kèm khung, bằng chứng, phê bình, ứng dụng và câu đáng nhớ. Mục "Phê bình" là diễn giải của mình.</figcaption>
+  </figure>
+
+  <h2>Nối chéo và kiểm tra</h2>
+  <p><strong>Đã đào sâu trong lúc đọc:</strong> năm case study của chương 1; ma trận nhầm lẫn của chương 2; một ngày làm việc của AI-Experiences PM ở chương 5. Ba phần này nằm ngay dưới chương tương ứng ở trên.</p>
+  <p><strong>Nối chéo được gợi ý nhưng chưa khám phá</strong> (đều là cách đọc của mình, không phải khẳng định của tác giả):</p>
+  <ul>
+    <li>Chương 02 × Chương 01: ca Meta (bỏ sót nội dung hại hay gỡ nhầm nội dung tốt) chính là đánh đổi precision và recall.</li>
+    <li>Chương 03 × Chương 02: chương 3 nhắc lại việc tách dữ liệu, các chỉ số và overfitting, rồi thêm F1-score và regularization.</li>
+    <li>Chương 04 × Chương 01: nguyên tắc "nghĩ theo vòng đời" của chương 1 được triển khai thành tám giai đoạn cụ thể ở chương 4.</li>
+    <li>Chương 05 × Chương 04: kế hoạch dự phòng khi mô hình sai ở giai đoạn giám sát trở thành thiết kế xử lý lỗi trong trải nghiệm người dùng.</li>
+    <li>Chương 06 × Chương 05: sách gọi thẳng các AI-Experiences PM là "khách hàng" của AI-Builder PM, nên hai vai trò ghép thành một chuỗi cung cấp và sử dụng.</li>
+    <li>Chương 07 × Chương 03: việc PM phân cụm người dùng và dùng LLM để soạn PRD là ứng dụng của học không giám sát và LLM ở chương 3, và cảnh báo "phụ thuộc quá mức" khớp với các giới hạn của LLM nêu ở đó.</li>
+    <li>Chương 08 × Chương 01: nguyên tắc "bắt đầu từ vấn đề" và "đạo đức từ ngày đầu" của chương 1 trở thành bộ khung khám phá cơ hội và hai bộ lọc ở chương 8.</li>
+    <li>Chương 09 × Chương 04: cùng ví dụ churn, nhưng chương 4 đi qua tám giai đoạn của vòng đời còn chương 9 thêm baseline, A/B test và phép tính ROI.</li>
+    <li>Chương 10 × Chương 09: sách tự nói rõ đây là ví dụ churn của chương 9 được kể lại từ góc MLOps.</li>
+    <li>Chương 11 × Chương 08: năm mối lo đạo đức trong bảng của chương 8 được chương 11 mở rộng thành quy trình và checklist.</li>
+    <li>Chương 12 × Chương 05–07: câu "không có con đường duy nhất" khép lại ba vai trò AI PM của Phần II.</li>
+  </ul>
+  <p><strong>Kiểm chứng (Verify):</strong> chưa chạy. Những gì sách nói về các ca thực tế (Zillow, Spotify, Uber, Meta, Duolingo), các con số trong ví dụ, danh sách công cụ ở chương 7 và các luật ở chương 11 đều là lời của tác giả, chưa đối chiếu với nguồn ngoài. Các công cụ AI ở chương 7 đổi rất nhanh, nên danh sách đó có thể đã cũ.</p>
+</main>
+</body>
+</html>

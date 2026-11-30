@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Like a Rocket Scientist — bản ghi nhớ</title>
+<!-- Optional web font; remove these three lines for a fully offline file -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6578; --line:#d9dee8; --accent:#1f5fbf; --bg:#ffffff;
+          --font: "Be Vietnam Pro", "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 var(--font); }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1, h2, h3, h4 { line-height: 1.3; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { font-size: 1.05rem; color: var(--muted); margin: 16px 0 4px; }
+  h4 { font-size: 1rem; margin: 16px 0 2px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .step { color: var(--muted); font-style: italic; margin: 0; }
+  .note, .takeaway { border-left: 3px solid var(--accent); padding: 4px 12px; }
+  .note { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  figure { margin: 16px 0; }
+  svg { max-width: 100%; height: auto; }
+  svg text { font-family: var(--font); }
+  @media print {
+    @page { size: A4; margin: 16mm; }   /* print area: 178 × 265 mm */
+    /* Optional page numbers (Chrome and Edge only): add inside @page above
+       @bottom-center { content: counter(page); font: 9pt var(--font); color: #5b6578; } */
+    body { font-size: 11pt; line-height: 1.55; }
+    main { max-width: none; padding: 0; }
+    p { orphans: 3; widows: 3; }
+    h1, h2, h3, h4, .step { break-after: avoid; }
+    li, tr, figure, .takeaway, .note { break-inside: avoid; }
+    thead { display: table-header-group; }
+    table { font-size: 10pt; }
+    .takeaway, .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    svg { max-width: 100%; max-height: 240mm; height: auto; }
+    .page-diagram { break-before: page; break-after: page; }
+    .chapter-break { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Think Like a Rocket Scientist</h1>
+  <p class="meta">Ozan Varol · 2020 · Chế độ Đọc thong thả · Source tier C · 28/11/2026</p>
+  <p class="note">Tier C: bản ghi nhớ này dựa trên toàn văn file epub bạn cung cấp (Mở đầu, chín chương và Lời kết). Đây là bản đọc rút gọn bằng lời của mình, không trích nguyên văn sách, và các số liệu là số liệu tác giả dẫn, mình chưa kiểm chứng ngoài sách.</p>
+<h2>Cuốn sách trong một trang</h2>
+<p>Ozan Varol từng làm trong nhóm vận hành sứ mệnh Mars Exploration Rovers của NASA. Ông cho rằng việc đưa người lên Mặt Trăng không chỉ là thắng lợi của công nghệ mà còn là thắng lợi của một cách nghĩ: các nhà khoa học tên lửa chấp nhận không chắc chắn, nghi ngờ chính ý tưởng của mình, thử nghiệm trong điều kiện thật và coi thất bại là nguồn dữ liệu. Ông tin cách nghĩ này không cần bằng tiến sĩ vật lý, ai cũng học được và dùng được trong kinh doanh, sự nghiệp lẫn đời sống. Sách có chín nguyên tắc, chia thành ba giai đoạn như một tên lửa. Giai đoạn Launch nhóm bốn nguyên tắc để nảy ra ý tưởng đột phá. Giai đoạn Accelerate nhóm ba nguyên tắc để đặt câu hỏi, kiểm tra và thử nghiệm ý tưởng ấy. Giai đoạn Achieve nhóm hai nguyên tắc để biến thất bại thành bài học và không tự mãn khi thành công. Mỗi chương đều lấy câu chuyện từ ngành vũ trụ và đặt cạnh các ví dụ từ kinh doanh, lịch sử, luật và chính trị.</p>
+<h3>Ý chính của cả cuốn</h3>
+<ul>
+<li><strong>Chấp nhận sự không chắc chắn.</strong> Tác giả coi nghi ngờ là một thế mạnh. Người ta nên bắt đầu đi khi chưa thấy rõ đường, và dùng dự phòng cùng biên an toàn để đỡ rủi ro.</li>
+<li><strong>Reasoning from first principles (suy luận từ nguyên lý đầu tiên).</strong> Gạt bỏ những giả định “xưa nay vẫn làm thế” để quay về các sự thật nền tảng, rồi dựng lại giải pháp từ đó.</li>
+<li><strong>Tự tìm cách chứng minh mình sai.</strong> Tìm bằng chứng phản bác, đặt lại câu hỏi và lấy lập luận mạnh nhất của phía đối lập làm thước thử cho quan điểm của mình.</li>
+<li><strong>Thử nghiệm trong điều kiện thật.</strong> “Test as you fly, fly as you test”: kiểm tra trong đúng hoàn cảnh sẽ gặp khi ra mắt thật, bằng nhiều công cụ kiểm tra khác nhau.</li>
+<li><strong>Học từ cả thất bại lẫn thành công.</strong> Thất bại là thông tin cần học một cách có chủ ý, còn thành công liên tục có thể gieo sự chủ quan dẫn đến thảm họa.</li>
+</ul>
+
+<h2>Phương pháp và khung mà sách sử dụng</h2>
+<p class="note">Mục này lấy từ sổ công cụ mình ghi lại khi đọc từng chương, nên chỉ gồm những gì đã đọc ở Tier C trong phiên này. Nhãn nguồn: <em>tác giả đề xuất</em>, <em>tác giả mượn từ [nguồn]</em> hoặc <em>mình tổng hợp lại</em>.</p>
+
+<h3>Phương pháp và kỹ thuật</h3>
+
+<h4>Gọi tên nỗi sợ · ch. 01</h4>
+<p><em>Khi nào:</em> khi lo vì bất định trước một quyết định hoặc một bước đi.</p>
+<p><em>Cách làm:</em> viết ra giấy điều tệ nhất có thể xảy ra, khả năng xảy ra của nó, và điều tốt nhất có thể xảy ra.</p>
+<p><em>Ví dụ trong sách:</em> trò ú òa của trẻ sơ sinh và việc phi hành gia bình tĩnh nhờ biết rõ giới hạn của điều mình chưa biết. <em>Nguồn:</em> tác giả đề xuất · Tier C.</p>
+
+<h4>Dự phòng (redundancies) và biên an toàn (margins of safety) · ch. 01</h4>
+<p><em>Khi nào:</em> khi một điểm hỏng đơn lẻ có thể làm hỏng cả hệ thống, hoặc khi một quyết định khó quay lại.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Dựng các hệ thống thay thế độc lập để không có điểm hỏng duy nhất.</li>
+<li>Làm chắc hơn mức cần thiết, và tăng biên an toàn theo mức khó quay lại của quyết định.</li>
+<li>Dừng ở một mức nhất định, vì thêm dự phòng cũng làm tăng độ phức tạp.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> bốn máy tính trên tàu con thoi cùng một máy thứ năm chạy phần mềm khác; xe tự hành mang công cụ đa năng nên khi bánh hỏng vẫn cho xe chạy lùi; các phi hành gia Apollo 13 dùng ống vớ và băng keo để lắp bộ lọc. <em>Nguồn:</em> thực hành của NASA do tác giả mô tả · Tier C.</p>
+
+<h4>Suy luận từ nguyên lý đầu tiên (first principles) · ch. 02</h4>
+<p><em>Khi nào:</em> khi mọi người đều làm một việc theo một cách và chi phí hoặc giới hạn có vẻ không thể đổi.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Gạt bỏ các giả định cho đến khi chỉ còn những sự thật không thể nghi ngờ.</li>
+<li>Tách vấn đề thành các thành phần nền tảng và xét giá trị thật của từng phần.</li>
+<li>Dựng lại giải pháp từ đó.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Musk thấy chi phí vật liệu chỉ khoảng hai phần trăm giá bán tên lửa, nên SpaceX tự sản xuất khoảng tám mươi phần trăm linh kiện và xét lại giả định rằng tên lửa không thể tái sử dụng. <em>Nguồn:</em> tác giả mượn từ Aristotle và Descartes, minh họa bằng Musk · Tier C.</p>
+
+<h4>Một ngày hỏi “nếu điều này không đúng thì sao?” (săn quy tắc vô hình) · ch. 02</h4>
+<p><em>Khi nào:</em> khi nghi mình đang giữ những thói quen đã cứng thành luật.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Dành một ngày hỏi câu đó với từng cam kết của mình.</li>
+<li>Cảnh giác khi mình viện ra nhiều lý do để giữ một thứ.</li>
+<li>Đòi bằng chứng hiện tại thay vì lịch sử.</li>
+<li>Thử vi phạm quy tắc, chẳng hạn xin tăng lương hay ứng tuyển việc mình nghĩ không đạt.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> truyện ngụ ngôn con mèo bị buộc vào cột; xe bán đồ ăn, Netflix và Kickstarter. <em>Nguồn:</em> tác giả đề xuất · Tier C.</p>
+
+<h4>Kill-the-company exercise (bài tập “giết công ty”) · ch. 02</h4>
+<p><em>Khi nào:</em> khi không dám đập đi xây lại nhưng muốn tìm điểm yếu của chính mình.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Đóng vai đối thủ và nghĩ cách hạ gục mình.</li>
+<li>Đổi vai và tìm cách phòng thủ trước những cách đó.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Merck, quân đội Mỹ với red teaming và lớp học của tác giả; câu hỏi cá nhân như vì sao sếp có thể bỏ qua mình khi thăng chức. Chương 07 nhắc lại nó qua bài luyện “kill the astronaut”. <em>Nguồn:</em> tác giả mô tả cách các tổ chức dùng · Tier C.</p>
+
+<h4>Occam’s razor và câu hỏi “ta có thể bỏ gì?” · ch. 02</h4>
+<p><em>Khi nào:</em> khi có nhiều cách giải thích hoặc thiết kế cùng giải quyết được vấn đề.</p>
+<p><em>Cách làm:</em> chọn cách đơn giản hơn khi các cách như nhau, và tự hỏi có thể bỏ gì đi. Tác giả nhắc đây là nguyên tắc chọn, không phải quy luật rằng đáp án đơn giản luôn đúng, và đôi khi cách phức tạp cho kết quả tốt hơn.</p>
+<p><em>Ví dụ trong sách:</em> Falcon 9 dùng chung một loại động cơ, động cơ điện cỡ hộp bài của Accion, nhà hàng Alinea hỏi đầu bếp có thể bỏ gì. <em>Nguồn:</em> Occam’s razor là nguyên tắc có sẵn, tác giả diễn giải · Tier C.</p>
+
+<h4>Thí nghiệm tư duy (thought experiments) · ch. 03</h4>
+<p><em>Khi nào:</em> khi muốn thử một ý tưởng mà chưa thể thử bằng thiết bị hay số liệu.</p>
+<p><em>Cách làm:</em> dựng trong đầu một thế giới giả định rồi để mọi thứ chạy ở đó và quan sát. Để khởi động, hãy tưởng tượng mình là đứa trẻ bảy tuổi, điều mà một nghiên cứu cho thấy làm điểm sáng tạo tăng lên.</p>
+<p><em>Ví dụ trong sách:</em> Einstein tưởng tượng đuổi theo một tia sáng, Galileo tưởng tượng buộc hai viên đạn nặng nhẹ vào nhau, Tesla vận hành động cơ trong đầu trước khi vẽ. <em>Nguồn:</em> tác giả mượn từ các nhà khoa học nêu trên · Tier C.</p>
+
+<h4>Thời gian chán và trò chơi kết hợp (combinatory play) · ch. 03</h4>
+<p><em>Khi nào:</em> khi bí ý hoặc muốn có ý mới.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Dành thời gian cố định để chán: đi dạo, ngồi yên, không điện thoại.</li>
+<li>Sưu tầm nhiều “táo và cam”: đọc thứ mình không biết, gặp người ngành khác.</li>
+<li>Khi bí, hỏi ngành nào từng gặp vấn đề tương tự.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Archimedes trong bồn tắm, kỹ sư NASA và vòi sen kéo dài, đế giày waffle của Nike, mô hình phòng gym của Netflix, Darwin kết hợp Lyell với Malthus. <em>Nguồn:</em> tác giả mượn câu nói của Einstein · Tier C.</p>
+
+<h4>Luân phiên một mình và cộng tác, hỏi người ngoài · ch. 03</h4>
+<p><em>Khi nào:</em> khi làm việc sáng tạo hoặc cần phản hồi ban đầu về một ý tưởng.</p>
+<p><em>Cách làm:</em> luân phiên giữa làm một mình và trao đổi với người khác, và đưa ý tưởng cho người ngoài ngành hoặc đúng đối tượng sử dụng nghe thử, theo tinh thần beginner’s mind (tâm thế người mới học).</p>
+<p><em>Ví dụ trong sách:</em> nghiên cứu về nhóm luân phiên, Pasteur với tằm, Wegener là nhà khí tượng, cô bé tám tuổi đọc bản thảo Harry Potter. <em>Nguồn:</em> tác giả đề xuất, dựa trên các nghiên cứu ông dẫn · Tier C.</p>
+
+<h4>Tư duy phân kỳ rồi hội tụ (divergent, then convergent thinking) · ch. 04</h4>
+<p><em>Khi nào:</em> khi cần ý tưởng lớn và không muốn nó bị giết từ lúc mới sinh.</p>
+<p><em>Cách làm theo sách:</em> tạo thật nhiều ý tưởng trước, hỏi “có thể làm gì” thay vì “nên làm gì”, đặt câu hỏi kiểu khoa học viễn tưởng, làm bad-idea brainstorm (động não ý tưởng tồi); rồi mới đánh giá bằng rapid evaluation (đánh giá nhanh) và làm giảm rủi ro hoặc dừng trong khoảng một năm.</p>
+<p><em>Quy trình bốn bước (mình tổng hợp từ các mảnh trên, sách không viết thành bốn bước):</em> (1) viết lại câu hỏi thành “có thể làm thế nào để…”; (2) đặt giới hạn thời gian ngắn, ghi hết ý và cấm bình luận; (3) vay ý từ ngành khác; (4) chuyển sang hội tụ với tiêu chí chọn viết sẵn từ trước.</p>
+<p><em>Ví dụ trong sách:</em> con ong và con ruồi trong chai, Cirque du Soleil, Project Loon, ba cách hạ cánh xuống sao Hỏa, con nhện robot kiểu Minority Report. <em>Nguồn:</em> tác giả mượn từ nghiên cứu và thực hành của X · Tier C.</p>
+
+<h4>Backcasting (dự báo ngược) và thông cáo báo chí kiểu Amazon · ch. 04</h4>
+<p><em>Khi nào:</em> khi có tầm nhìn lớn nhưng chưa có kế hoạch.</p>
+<p><em>Cách làm:</em> đặt tầm nhìn trước rồi hỏi cần các bước nào để tới đó; hoặc viết trước thông cáo báo chí kèm danh sách câu hỏi khách hàng cho sản phẩm chưa có, kể cả câu “khách hàng sẽ thất vọng nhất điều gì ở phiên bản đầu”. Đừng coi bản thông cáo là kinh thánh.</p>
+<p><em>Ví dụ trong sách:</em> chương trình lên Mặt Trăng của NASA và quy trình của Amazon. <em>Nguồn:</em> tác giả mô tả cách NASA và Amazon dùng · Tier C.</p>
+
+<h4>Monkey first và kill metrics (tiêu chí dừng) · ch. 04</h4>
+<p><em>Khi nào:</em> khi bắt đầu một dự án có phần cực khó.</p>
+<p><em>Cách làm:</em> làm phần khó nhất trước, và đặt kill metrics ngay từ đầu để tránh sunk-cost fallacy (ngụy biện chi phí chìm).</p>
+<p><em>Ví dụ trong sách:</em> dạy khỉ đọc Shakespeare trước khi dựng bục; dự án Foghorn biến nước biển thành nhiên liệu bị dừng vì không đạt mức giá mục tiêu. <em>Nguồn:</em> “Monkey first” là cách nói của X do tác giả dẫn · Tier C.</p>
+
+<h4>Đặt lại câu hỏi · ch. 05</h4>
+<p><em>Khi nào:</em> khi vội đi tìm đáp án cho câu hỏi đầu tiên.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Tự hỏi chiến thuật này sinh ra để giải vấn đề gì (phân biệt chiến lược với chiến thuật), và nhờ người ngoài giúp nếu khó lùi lại.</li>
+<li>Bỏ nước đi quen thuộc ra khỏi tầm nhìn, như đổ đồ khỏi hộp.</li>
+<li>Mô tả đồ vật không theo công dụng để tránh functional fixedness (cố định về công dụng).</li>
+<li>Hỏi “nếu làm ngược lại thì sao”.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> túi khí hạ cánh của Adler, hai xe tự hành thay vì một, túi ngủ Embrace cho trẻ sinh non, bài toán cây nến của Duncker, GPS, Patagonia và Fosbury. <em>Nguồn:</em> tác giả mượn từ nhiều nghiên cứu và câu chuyện · Tier C.</p>
+
+<h4>Giả thuyết đang làm việc và săn bằng chứng phản bác · ch. 06</h4>
+<p><em>Khi nào:</em> khi đã gắn bó với một ý kiến hoặc muốn kiểm tra ý tưởng một cách khách quan.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Gọi ý kiến là giả thuyết đang làm việc và sinh ra một “gia đình” giả thuyết đối nghịch.</li>
+<li>Tự hỏi “cái gì còn thiếu” và “dữ kiện nào sẽ làm mình đổi ý”.</li>
+<li>Thử những trường hợp có thể bác bỏ giả thuyết, chứ không chỉ trường hợp khớp.</li>
+<li>Hỏi “ai sẽ không đồng ý với tôi”, nhờ cả người đồng tình phản biện.</li>
+<li>Dựng steel man (lập luận mạnh nhất của phía đối lập) thay vì straw man.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Mars Climate Orbiter, cảnh phim Contact, bài đố 2-4-6 của Wason, hộp ánh sáng của Bohr và Einstein. <em>Nguồn:</em> tác giả mượn Chamberlin, Popper và Munger · Tier C.</p>
+
+<h4>Test as you fly, fly as you test · ch. 07</h4>
+<p><em>Khi nào:</em> trước khi ra mắt sản phẩm, đi phỏng vấn, hay bất kỳ lần “bay” thật nào.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Thử trong điều kiện sát lúc dùng thật và cố làm hỏng nó để tìm điểm gãy.</li>
+<li>Thử cả hệ thống sau mỗi thay đổi, không chỉ từng bộ phận.</li>
+<li>Luyện bằng mô phỏng có sự cố, kể cả luyện với con người (tập phỏng vấn với người lạ và câu hỏi bất ngờ).</li>
+<li>Quan sát hành vi thật hơn hỏi ý kiến, dùng thử mù đôi khi có thể.</li>
+<li>Dùng nhiều công cụ đo và có mục tiêu hiệu chuẩn, như người cố vấn đáng tin.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> healthcare.gov, túi khí và hòn đá Black Rock, hiến pháp Weimar, đợt tập luyện của phi hành gia, John Roberts với thẻ câu hỏi, IDEO, Tim Ferriss, kính Hubble. <em>Nguồn:</em> nguyên tắc của NASA do tác giả diễn giải · Tier C.</p>
+
+<h4>Learn fast, not fail fast · ch. 08</h4>
+<p><em>Khi nào:</em> sau một thất bại hoặc khi xây môi trường làm việc muốn học từ sai sót.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Hỏi cả “điều gì sai” và “điều gì đã đúng”, đánh giá theo đầu vào chứ không chỉ kết quả.</li>
+<li>Ghi lại sự cố thành tài liệu dùng lại, như Flight Rules và hộp đen.</li>
+<li>Thưởng nhóm tự dừng dự án không khả thi; lãnh đạo công khai sai lầm của mình sau khi đã chứng tỏ năng lực.</li>
+<li>Thử ý tưởng trên quy mô nhỏ trước và tự hỏi mỗi tuần “mình đã thất bại ở điều gì”.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Squyres bị từ chối suốt mười năm, SpaceX với Falcon 1, Amazon Fire, Mike Nichols, Sara Blakely. <em>Nguồn:</em> tác giả đề xuất, dựa trên nghiên cứu của Sitkin và Edmondson · Tier C.</p>
+
+<h4>Premortem và phân tích cả khi thành công · ch. 09</h4>
+<p><em>Khi nào:</em> trước một dự án, buổi phỏng vấn hay vụ phóng; và sau cả thành công lẫn thất bại.</p>
+<p><em>Cách làm:</em></p>
+<ol>
+<li>Giả định dự án đã thất bại rồi hỏi “điều gì đã sai”, trước khi hành động; gán xác suất cho từng rủi ro và lưu ở nơi mọi người đọc được.</li>
+<li>Sau cả thành công, hỏi “điều gì đã sai trong thành công này” và vai trò của may mắn; ghi lại các lần suýt hỏng (near misses).</li>
+<li>Bảo vệ ý kiến bất đồng và tìm nguyên nhân bậc hai, bậc ba thay vì chỉ sửa cái bề mặt.</li>
+<li>Hành xử như thể lưới an toàn không tồn tại.</li>
+</ol>
+<p><em>Ví dụ trong sách:</em> Challenger, Columbia, Netflix, Tom Brady, tình huống Carter Racing, các premortem đăng ở X, taxi ABS ở Munich. <em>Nguồn:</em> tác giả mượn từ Munger, Vaughan và Wilde · Tier C.</p>
+
+<h3>Khung và mô hình mà sách dùng</h3>
+<table>
+<thead><tr><th>Tên</th><th>Nguồn</th><th>Cấu trúc</th></tr></thead>
+<tbody>
+<tr><td>Ba giai đoạn Launch, Accelerate, Achieve (cả cuốn)</td><td>Tác giả đề xuất</td><td>Chín nguyên tắc chia 4 + 3 + 2: nảy ý tưởng, thử và chỉnh ý tưởng, học từ thất bại và thành công.</td></tr>
+<tr><td>Unknown knowns (ch. 01)</td><td>Tác giả mượn phát biểu về known/unknown của Rumsfeld và thêm loại thứ tư</td><td>Những điều ta tưởng mình biết nhưng không biết, thường được lấp bằng câu chuyện nghe hợp lý.</td></tr>
+<tr><td>Path dependence (ch. 02)</td><td>Tác giả mượn từ kinh tế học</td><td>Thói quen quá khứ định hình bước đi tiếp theo, như độ rộng đường ray và bàn phím QWERTY.</td></tr>
+<tr><td>Ong và ruồi: tư duy hội tụ và phân kỳ (ch. 04)</td><td>Tác giả mượn thí nghiệm có sẵn</td><td>Ong lao vào chỗ sáng nên chết, ruồi bay loạn nên thoát; tạo ý trước, đánh giá sau.</td></tr>
+<tr><td>Einstellung effect và functional fixedness (ch. 05)</td><td>Tác giả mượn từ tâm lý học</td><td>Ta bám vào nước đi quen thuộc và vào công dụng quen thuộc của đồ vật.</td></tr>
+<tr><td>Chiến lược và chiến thuật (ch. 05)</td><td>Tác giả đề xuất</td><td>Chiến lược là mục tiêu cần đạt, chiến thuật là cách làm cụ thể; đổi chiến thuật khi nó không còn phục vụ chiến lược.</td></tr>
+<tr><td>Observer effect (ch. 07)</td><td>Tác giả mượn từ nghiên cứu hành vi</td><td>Người bị quan sát cư xử khác, và người hỏi có thể vô tình gợi ý câu trả lời.</td></tr>
+<tr><td>Thất bại thông minh và psychological safety (ch. 08)</td><td>Tác giả mượn Sitkin và Edmondson</td><td>Thất bại khi khám phá giới hạn là khoản đầu tư; người ta chỉ báo sai sót khi thấy an toàn để nói.</td></tr>
+<tr><td>Normalization of deviance (ch. 09)</td><td>Tác giả mượn Diane Vaughan</td><td>Sai lệch dần thành bình thường vì mọi người làm đúng theo quy trình và văn hóa tuân thủ.</td></tr>
+<tr><td>Nguyên nhân bậc một, hai, ba (ch. 09)</td><td>Tác giả đề xuất</td><td>Cái gây ra ngay (O-ring) khác cái khiến nó xảy ra (văn hóa phục tùng); sửa bậc một thôi thì bậc sâu vẫn còn.</td></tr>
+<tr><td>Risk homeostasis (ch. 09)</td><td>Tác giả mượn Gerald Wilde</td><td>Khi một biện pháp làm ta thấy an toàn hơn, ta tăng rủi ro ở chỗ khác, như tài xế taxi có ABS chạy ẩu hơn.</td></tr>
+</tbody>
+</table>
+<p class="note">Mình không vẽ riêng từng khung này thành sơ đồ vì chế độ Đọc thong thả không yêu cầu. Nếu bạn muốn có sơ đồ cho từng công cụ, chế độ Trích giải pháp làm việc đó.</p>
+
+<h2>Mở đầu — Introduction</h2>
+<p class="step">Mở đầu</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Việc đưa người lên Mặt Trăng, theo tác giả, là thắng lợi của một cách nghĩ chứ chưa hẳn của công nghệ, và cách nghĩ ấy học được mà không cần giỏi toán hay vật lý.</li>
+<li>Con người vốn ngại nghĩ lớn, ngại bất định và sợ thất bại, nên cần luyện lại những phản xạ đó để theo kịp một thế giới đổi rất nhanh.</li>
+<li>Sách chia chín nguyên tắc thành ba giai đoạn: Launch (nảy ra ý tưởng), Accelerate (tinh chỉnh và thử ý tưởng) và Achieve (học từ thất bại lẫn thành công).</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Sách mở đầu bằng lời hứa của Kennedy năm 1962 trước đám đông ở sân vận động Đại học Rice: đưa người lên Mặt Trăng và đưa họ về an toàn trước khi thập niên kết thúc. Khi ông nói câu đó, nhiều thứ cần cho chuyến đi vẫn chưa tồn tại. Chưa ai từng làm việc bên ngoài tàu vũ trụ, hai tàu chưa từng ghép nối trên quỹ đạo, và có những hợp kim cần cho tên lửa còn chưa được chế tạo. Việc nhắm vào Mặt Trăng chính xác được ví như ném phi tiêu vào một quả đào ở xa gần chín mét mà chỉ được sượt lớp lông tơ, trong khi quả đào đang chuyển động rất nhanh. Dù vậy, chưa đầy bảy năm sau, Neil Armstrong đã đặt chân lên đó. Tác giả nhắc rằng một đứa trẻ sáu tuổi vào lúc anh em nhà Wright bay chuyến đầu tiên, kéo dài mười hai giây, sẽ chỉ mới bảy mươi hai tuổi khi con người đặt chân lên Mặt Trăng.</p>
+<p>Từ đó, Ozan Varol lập luận rằng bước nhảy ấy ít nhờ công nghệ hơn nhờ một cách nghĩ, mà ông gọi là rocket-science thinking (tư duy khoa học tên lửa). Theo ông, người nghĩ như vậy tưởng tượng điều chưa ai tưởng tượng, xem trục trặc là câu đố có thể giải, và hành động từ sự nghi ngờ bản thân hơn là từ niềm tin mù quáng. Cái giá của sai sót trong ngành này rất cao: một lần phóng tên lửa là một vụ nổ có kiểm soát, và nhiều thứ có thể hỏng khi tàu đã ở ngoài tầm với của con người. Chính áp lực đó khiến những bài học ở đây rõ nét hơn nhiều lĩnh vực khác. Tác giả cũng nói thẳng rằng sách này không dạy vật lý hay cơ học quỹ đạo, và bạn sẽ không thành nhà khoa học tên lửa khi đọc xong, nhưng sẽ biết nghĩ như họ.</p>
+<p>Ông giải thích vì sao điều này cần thiết. Ông từng làm trong đội vận hành của dự án hai xe tự hành lên sao Hỏa năm 2003, và ông nhận thấy khoảng cách lớn giữa những gì các nhà khoa học đã nắm được và cách phần còn lại của xã hội làm việc. Con người vốn ngại nghĩ lớn, né bất định và sợ thất bại. Những phản xạ đó có ích khi tổ tiên phải tránh thức ăn độc và thú săn mồi, nhưng trong thời đại thông tin chúng thành lỗi. Doanh nghiệp chỉ nhìn vào gương chiếu hậu và lặp lại các chiêu cũ, còn người dân để người khác kết luận thay mình, khiến khả năng tự đánh giá thông tin yếu dần. Vì vậy ông viết cuốn sách này để ai cũng có sẵn một bộ công cụ thực dụng, dùng được ở phòng họp hay trong phòng khách.</p>
+<p>Sách đi theo ba giai đoạn như một tên lửa. Giai đoạn đầu, Launch, nói về cách đối diện bất định, suy luận từ nguyên lý đầu tiên, dùng thí nghiệm tư duy và nghĩ theo kiểu moonshot (mục tiêu tưởng chừng không thể). Giai đoạn hai, Accelerate, dạy cách đặt lại câu hỏi, tìm cách chứng minh mình sai và thử nghiệm ý tưởng trong điều kiện giống thật. Giai đoạn ba, Achieve, bàn về việc học từ thất bại và cảnh giác với chính thành công. Ông hứa rằng cuối cùng người đọc sẽ không chỉ nghĩ ngoài chiếc hộp mà còn biết uốn chiếc hộp theo ý mình.</p>
+<p>Phần tiếp theo là câu chuyện cá nhân, và tác giả cố ý kể nó không gọn gàng. Ông lớn lên ở Istanbul trong một nền giáo dục đề cao sự tuân thủ: học sinh bị gọi bằng số, mặc đồng phục và cắt tóc giống nhau, còn người tiến lên được là người làm vừa lòng thầy cô. Ông giữ trí tưởng tượng sống nhờ sách và loạt phim Cosmos của Carl Sagan, và nhớ những buổi mất điện, khi cha ông thắp nến và dùng quả bóng đá để mô phỏng Trái Đất quay quanh Mặt Trời. Năm mười bảy tuổi ông vào Đại học Cornell, gửi thư xin việc cho giáo sư Steve Squyres dù không có tin tuyển dụng nào, và được nhận vào đội dự án hai xe tự hành Spirit và Opportunity, nhờ lời dặn của cha rằng muốn trúng số thì phải mua vé. Sau đó ông nhận ra mình thích cách nghĩ của ngành này hơn phần toán và vật lý, nên chuyển sang luật, rồi dạy đại học và viết bài chia sẻ những gì đã học. Ông nhìn lại và thấy một mạch chung xuyên suốt, như thể cả đời ông đã chuẩn bị cho cuốn sách này.</p>
+<p>Phần cuối đổi giọng. Ông viết giữa lúc thế giới chia rẽ, và nhắc đến bức ảnh Pale Blue Dot, trong đó Trái Đất chỉ là một chấm nhỏ, theo Sagan là hạt bụi lơ lửng trong tia nắng. Từ góc nhìn của vũ trụ, những ranh giới trên mặt đất mờ đi, và điều còn lại là ta cùng đi trên một chuyến tàu. Ông kết bằng lời mời dùng quãng đời ngắn ngủi của mình cho có ý nghĩa, và rằng khi học nghĩ như một nhà khoa học tên lửa, bạn có thể thay đổi cả thế giới, không chỉ cách mình nhìn nó.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Điều đưa người lên Mặt Trăng là một cách nghĩ học được, gồm chấp nhận bất định, nghi ngờ chính mình và thử nghiệm kỹ, và cuốn sách này dạy cách nghĩ đó qua chín nguyên tắc.</p>
+
+<h2>Chương 01 — Flying in the Face of Uncertainty (Dám bay giữa bất định)</h2>
+<p class="step">Giai đoạn một: Launch</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Con người sợ bất định và đi tìm sự chắc chắn ở những chỗ không có, nên bỏ lỡ nhiều khám phá ở chỗ tối.</li>
+<li>Dân khoa học xem bất định là nơi tiến bộ xảy ra, và họ chú ý đến những điều bất thường thay vì gạt đi.</li>
+<li>Muốn sống chung với bất định thì phải gọi tên điều mình sợ, rồi dựng dự phòng và biên an toàn như các kỹ sư tên lửa.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở đầu bằng một tảng đá từ sao Hỏa rơi xuống Nam Cực, mang tên ALH 84001. Năm 1996, các nhà khoa học công bố tìm thấy trong đó dấu vết có thể là sự sống, và truyền thông loan tin như thể sự sống ngoài Trái Đất đã được xác nhận, đến mức tổng thống Mỹ phát biểu về chuyện này. Nhưng bài báo gốc chỉ nói bằng chứng phù hợp với giả thuyết đó, và hơn hai mươi năm sau tranh luận vẫn chưa ngã ngũ. Tác giả không đổ lỗi cho truyền thông mà chỉ ra một thói quen chung: khi điều chưa chắc chắn, ta vẫn cố làm cho nó có vẻ chắc chắn.</p>
+<p>Thói quen đó, ông gọi là cơn mê sự chắc chắn (certainty fetish), rất rõ trong phòng điều khiển của JPL mỗi lần tàu hạ cánh sao Hỏa. Tín hiệu từ sao Hỏa mất khoảng mười hai phút mới về tới Trái Đất, trong khi chặng hạ cánh chỉ kéo dài khoảng sáu phút, nên các kỹ sư thực chất chỉ ngồi xem một trận đấu đã kết thúc. Họ ăn đậu phộng và mặc quần jean may mắn để tạo cảm giác kiểm soát. Ngoài đời, ta cũng làm vậy bằng cách đi tìm công thức, mẹo vặt hay cách làm quen thuộc, giống người say tìm chìa khóa dưới ngọn đèn đường chỉ vì ở đó có ánh sáng. Tác giả cho rằng đột phá chỉ đến khi ta chịu rời khỏi vùng sáng ấy.</p>
+<p>Câu chuyện Andrew Wiles chứng minh định lý lớn Fermat minh họa điều này. Ông ví việc khám phá như mò mẫm trong một căn nhà tối: bạn vấp ngã hàng tháng trời, tìm được công tắc, rồi sang phòng tối kế tiếp, và lần công bố đầu của ông còn có lỗi phải sửa mất thêm một năm. Trường học lại dạy ngược lại, rằng có một đáp án đúng và các nhà khoa học đi thẳng đến đó. Tác giả cho rằng khi câu trả lời đã rẻ và tìm được trên mạng, giá trị nằm ở khả năng làm việc trong vùng chưa có đáp án.</p>
+<p>Điều nguy hiểm hơn là unknown knowns (những điều ta tưởng mình biết nhưng thật ra không biết). Ông mượn phát biểu nổi tiếng của Rumsfeld về known knowns và unknown unknowns, rồi chỉ ra ông ta bỏ sót loại này, và so sánh nó với chứng không nhận ra mình bị liệt. Khi có khoảng trống hiểu biết, ta lấp bằng những câu chuyện hợp lý, và chuyện luôn thắng số liệu, nên thông tin sai lan dễ. Ngược lại, Feynman tự coi mình là một con khỉ bối rối và thấy sống trong sự không biết thú vị hơn là có đáp án có thể sai. Những người như thế, ông gọi là connoisseurs of uncertainty (người sành sỏi về bất định). Steve Squyres, trưởng dự án hai xe tự hành, mê những vùng trống trên bản đồ, và đạo diễn Spielberg thấy lúc mới bắt đầu một cảnh phim là cảm giác tuyệt nhất. Ông cũng nhắc rằng nhiều cuộc thăm dò vào bóng tối là cửa hai chiều, tức quay lại được, như Richard Branson thương lượng để trả lại chiếc máy bay đầu tiên nếu hãng không cất cánh.</p>
+<p>Tác giả dùng Einstein làm ví dụ cho cả hai mặt. Về cuối đời, Einstein đi tìm một lý thuyết thống nhất để loại bỏ sự bất định của cơ học lượng tử, và theo ông, trong lúc đó chính sự tìm kiếm chắc chắn đã làm Einstein mất đi sự tò mò thời trẻ. Ông nhấn mạnh rằng khoa học thật chỉ nói về mức độ có khả năng đúng, chứ không có gì tuyệt đối chắc chắn. Tiến bộ thường bắt đầu từ một điều bất thường, như Herschel thấy một vật lạ và hóa ra là sao Thiên Vương, rồi quỹ đạo lạ của nó dẫn tới sao Hải Vương, và quỹ đạo lệch của sao Thủy đẩy Einstein tới thuyết tương đối. Nhưng ta quen xếp mọi thứ vào đúng hoặc sai nên dễ phớt lờ chúng, và câu mở đầu của khám phá thường là “thật lạ nhỉ”, chứ không phải “Eureka”. Chuyện sao Diêm Vương bị loại khỏi danh sách hành tinh cho thấy ta phản ứng dữ dội ra sao khi một điều tưởng cố định đổi chỗ.</p>
+<p>Phần cuối nói cách sống chung với bất định. Phi hành gia bình tĩnh nhờ có kiến thức, vì họ biết mình chưa biết gì và đặt ranh giới cho nó. Ông ví như trò ú òa, nơi trẻ sơ sinh vui vì biết ai sẽ hiện ra. Tác giả khuyên gọi tên nỗi sợ bằng cách viết ra giấy: điều tệ nhất là gì, khả năng bao nhiêu, và điều tốt nhất có thể xảy ra là gì. Rồi dùng hai công cụ của ngành tên lửa. Redundancies (dự phòng) là những hệ thống thay thế độc lập để không có một điểm hỏng duy nhất, như bốn máy tính trên tàu con thoi cùng một máy thứ năm chạy phần mềm khác, nhưng thêm dự phòng cũng có điểm dừng vì làm tăng độ phức tạp. Margins of safety (biên an toàn) là làm chắc hơn mức cần, và biên phải lớn hơn khi quyết định không quay lại được. Nhóm xe tự hành cũng mang theo nhiều công cụ đa năng, nên khi bánh xe hỏng họ cho xe chạy lùi, còn trên Apollo 13 các phi hành gia dùng ống vớ và băng keo để lắp bộ lọc. Tác giả kết bằng lời thúc giục bắt đầu bước đi trước khi thấy rõ đường.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Chắc chắn tuyệt đối là ảo tưởng, nên hãy gọi tên nỗi sợ, dựng dự phòng cùng biên an toàn rồi bắt đầu đi trước khi thấy rõ đường.</p>
+<p><strong>Phương pháp trong chương này:</strong> Gọi tên nỗi sợ bằng cách viết ra điều tệ nhất, khả năng xảy ra của nó và điều tốt nhất có thể xảy ra. Thêm dự phòng độc lập để một điểm hỏng không làm hỏng cả hệ thống, và tăng biên an toàn theo mức khó quay lại của quyết định.</p>
+
+<h2>Chương 02 — Reasoning from First Principles (Suy luận từ nguyên lý đầu tiên)</h2>
+<p class="step">Giai đoạn một: Launch</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Kiến thức và việc bắt chước người khác dễ nhốt ta vào lối cũ, nên đổi mới thật thường bắt đầu bằng việc quay về những sự thật nền tảng rồi dựng lại từ đó.</li>
+<li>Quy tắc vô hình, tức những thói quen đã cứng thành luật mà ta không nhận ra, là chướng ngại khó thấy nhất, và cách phát hiện là vi phạm thử chúng.</li>
+<li>Muốn dựng lại thì phải biết bỏ bớt, từ chính cái đang thành công, và ưu tiên giải pháp đơn giản.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở đầu bằng cú sốc giá của Elon Musk khi đi mua tên lửa để gửi tàu lên sao Hỏa. Ông chịu cảnh giá cao ở Mỹ lẫn Nga, và các nhà đầu tư không dám rót vốn vào ngành vũ trụ, nên ông gần như bỏ cuộc. Rồi ông nhận ra cách tiếp cận của mình có vấn đề, và quyết định quay về first principles (nguyên lý đầu tiên), tức là gạt bỏ mọi giả định cho đến khi chỉ còn lại những sự thật không thể nghi ngờ. Trước khi đến đó, tác giả chỉ ra hai thứ cản đường.</p>
+<p>Thứ nhất là câu “xưa nay vẫn làm thế”. Kiến thức giúp ta nhanh hơn nhưng cũng làm ta thành nô lệ của thông lệ, và thói quen quá khứ định hình bước đi tiếp theo, hiện tượng gọi là path dependence (sự lệ thuộc vào lối đi cũ). Ví dụ dễ nhớ là độ rộng của động cơ tàu con thoi, vốn xuất phát từ độ rộng đường ray, rồi từ đường xe do người La Mã làm cách đây hơn hai nghìn năm, và bàn phím QWERTY vốn được thiết kế để chặn tình trạng kẹt phím. Lợi ích riêng và quy trình rườm rà cũng giữ nguyên hiện trạng. Tác giả dẫn Bezos hỏi: ta làm chủ quy trình hay quy trình làm chủ ta? Thứ hai là câu “họ đang làm thế”. Ta bị lập trình để theo đám đông: trong một nghiên cứu, khoảng bảy mươi phần trăm người đổi câu trả lời đúng sang câu sai khi thấy người khác trả lời sai, và việc đi ngược số đông còn gây khó chịu thật sự về mặt thần kinh. Bắt chước giúp ta học, nhưng chép lối đi thành công của người khác thì không thành công theo.</p>
+<p>Quay về nguyên lý đầu tiên, tác giả ghi công Aristotle và Descartes, người coi đó là việc nghi ngờ mọi thứ có thể nghi ngờ, rồi ví nó như chuyển từ ban nhạc cover sang nghệ sĩ sáng tác. Musk hỏi một tên lửa làm bằng gì và vật liệu đó giá bao nhiêu ngoài thị trường, rồi thấy chi phí vật liệu chỉ khoảng hai phần trăm giá bán. Chênh lệch lớn đến từ chuỗi thuê ngoài nhiều tầng, nên SpaceX tự sản xuất khoảng tám mươi phần trăm linh kiện. Họ cũng dùng đồ rẻ nhưng đã kiểm định, như máy tính kiểu máy ATM và đai an toàn xe đua. Họ còn xét lại giả định rằng tên lửa không thể tái sử dụng: thất bại của tàu con thoi chỉ chứng minh một thiết kế cụ thể, chứ chưa chứng minh ý tưởng sai. Tháng 12 năm 2015, tầng đầu của Falcon 9 hạ cánh thẳng đứng, và Blue Origin cũng làm được tương tự.</p>
+<p>Phần tiếp theo trả lời câu hỏi mà hầu hết chúng ta gặp phải: ta không phải công ty mới, nên khó thoát khỏi giả định của chính mình. Tác giả gọi những giả định đó là invisible rules (quy tắc vô hình), qua truyện ngụ ngôn con mèo bị buộc vào cột trước giờ thiền, rồi khi mèo chết thì không ai dám thiền nữa. Xe bán đồ ăn, Netflix và Kickstarter ra đời từ việc đặt lại câu hỏi như thế. Ông khuyên dành một ngày hỏi “nếu điều này không đúng thì sao?” với từng cam kết, cảnh giác khi thấy mình viện ra nhiều lý do để giữ một thứ, đòi bằng chứng hiện tại thay vì lịch sử, và cách tốt nhất để lộ ra quy tắc vô hình là vi phạm nó, chẳng hạn xin tăng lương hay ứng tuyển việc mình nghĩ không đạt.</p>
+<p>Ông tiếp tục với việc dám mạo hiểm “tầm quan trọng” của chính mình, khi ta kể cho mình nghe một câu chuyện về việc mình là ai. Steve Martin bỏ câu chốt gây cười trong hài độc thoại, bị chê, rồi thành huyền thoại và sau đó bỏ luôn nghề. Steve Jobs bị đuổi khỏi Apple và nhờ vậy thấy mình như người mới bắt đầu. Nhà hàng Alinea, đang ở đỉnh cao, vẫn đóng cửa năm tháng để đập đi xây lại, nhưng đổi hình thức mà giữ cách nghĩ. Ai không dám đập thật có thể đập giả bằng kill-the-company exercise (bài tập “giết công ty”): đóng vai đối thủ nghĩ cách hạ gục mình, rồi đổi vai tìm cách phòng thủ. Merck, quân đội Mỹ với red teaming và cả lớp học của tác giả đều làm vậy, và ta có thể hỏi những câu như vì sao sếp có thể bỏ qua mình khi thăng chức.</p>
+<p>Chương khép lại bằng Occam’s razor (dao cạo Occam). Tác giả giải thích đây là nguyên tắc chọn cách đơn giản hơn khi các cách giải thích như nhau, chứ không phải quy luật rằng đáp án đơn giản luôn đúng. Đơn giản ít điểm hỏng hơn và rẻ hơn, như Falcon 9 dùng chung một loại động cơ, hay động cơ điện cỡ hộp bài của Accion. Nhưng đơn giản không có nghĩa là dễ làm, và nhà hàng Alinea giờ hỏi đầu bếp có thể bỏ gì đi chứ không còn hỏi thêm gì. Tác giả vẫn nhắc rằng cách phức tạp đôi khi cho kết quả tốt hơn, nên hãy tìm sự đơn giản nhưng đừng tin nó mù quáng.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Gạt giả định, đặc biệt quy tắc vô hình, quay về sự thật nền tảng và dựng lại đơn giản hơn, bằng cách bỏ bớt cả những thứ đang chạy tốt.</p>
+<p><strong>Phương pháp trong chương này:</strong> Suy luận từ nguyên lý đầu tiên: tách vấn đề thành các thành phần nền tảng, xét giá trị thật của từng phần rồi dựng lại. Kèm theo là bài tập một ngày hỏi “nếu điều này không đúng thì sao?”, bài tập kill-the-company (đóng vai đối thủ rồi phòng thủ) và hỏi “ta có thể bỏ gì?”.</p>
+
+<h2>Chương 03 — A Mind at Play (Một trí óc biết chơi)</h2>
+<p class="step">Giai đoạn một: Launch</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Thought experiments (thí nghiệm tư duy) cho phép dựng một thế giới giả định trong đầu để thử ý tưởng, nên có thể sinh ra đột phá mà không cần thiết bị hay số liệu.</li>
+<li>Sự tò mò, trí óc biết chơi, những quãng chán và việc nối các lĩnh vực khác nhau đều bị xã hội hiện đại bào mòn, nhưng chúng là nguyên liệu của sáng tạo.</li>
+<li>Sáng tạo hiếm khi đến từ một thiên tài đơn độc, mà từ việc luân phiên giữa làm một mình và trao đổi với người khác, kể cả người ngoài ngành.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở đầu bằng câu hỏi của Einstein thuở mười sáu tuổi: nếu mình đuổi theo một tia sáng thì sao? Câu hỏi này đưa ông đến thuyết tương đối hẹp sau hơn một thập kỷ. Về sau, khi ngồi mơ màng ở văn phòng bằng sáng chế, ông tự hỏi một người rơi tự do có cảm thấy trọng lượng của mình không, và đó là gốc của thuyết tương đối rộng. Tác giả cho rằng ông làm được vậy nhờ thought experiments (thí nghiệm tư duy), tức là dựng trong đầu một thế giới giả định rồi để mọi thứ chạy ở đó, như Tesla vận hành cả động cơ trong tưởng tượng trước khi vẽ ra giấy. Ông nhắc đến Galileo như một ví dụ: không phải leo tháp nghiêng Pisa, mà ông tưởng tượng buộc một viên đạn đại bác nặng với một viên đạn súng nhẹ và chỉ ra mâu thuẫn trong lập luận của Aristotle rằng vật nặng rơi nhanh hơn. Hơn ba thế kỷ sau, trên Mặt Trăng, phi hành gia Apollo 15 thả cái búa và chiếc lông chim, và cả hai rơi cùng lúc.</p>
+<p>Điều kiện đầu tiên là sự tò mò, thứ mà xã hội hay coi là tật xấu. Qua thí nghiệm con mèo của Schrödinger, tác giả chơi chữ rằng không phải chất độc mà chính hành động mở hộp ra xem đã giết con mèo. Người đi làm thì nói chuộng sự tò mò nhưng thực tế khó đặt câu hỏi, vì hỏi là thừa nhận mình chưa biết, lại tốn thời gian trong khi đáp án có vẻ hiệu quả hơn. Ta chỉ tò mò khi khủng hoảng ập đến. Tác giả khuyên đào giếng trước khi khát. Thí nghiệm tư duy lại không cần thiên tài: đứa con gái ba tuổi hỏi sao cha chưa thấy bức ảnh ngay, và câu hỏi ấy dẫn Edwin Land đến máy ảnh chụp lấy liền Polaroid. Trẻ con vốn làm giỏi việc này, và ông khuyên ta phục hồi nó, chẳng hạn bằng cách tưởng tượng mình là đứa trẻ bảy tuổi, điều mà một nghiên cứu cho thấy làm điểm sáng tạo tăng lên. Mục đích của thí nghiệm tư duy không phải tìm đáp án đúng ngay mà là khởi động quá trình suy nghĩ cởi mở.</p>
+<p>Điều kiện thứ hai là chán. Tác giả kể ông nhận ra mình không nhớ lần cuối mình thấy chán, vì điện thoại đã lấp đầy mọi khoảng trống. Trong một thí nghiệm, nhiều sinh viên thà tự gây cho mình điện giật còn hơn ngồi yên mười lăm phút với suy nghĩ của mình. Ông lập luận rằng khi chán, não chuyển từ chế độ tập trung sang chế độ lan tỏa, và tiềm thức tiếp tục nối kết ý. Vì vậy những khoảnh khắc “eureka” thường đến lúc rảnh: Einstein mơ màng, Archimedes tắm, một kỹ sư NASA thấy vòi sen kéo dài trong khách sạn và nghĩ ra cách sửa kính Hubble, và Wiles đi dạo bên hồ khi bí. Rowling nghĩ ra Harry Potter khi tàu trễ bốn giờ. Chính tác giả dành hai mươi phút mỗi lần trong phòng xông hơi chỉ với giấy bút.</p>
+<p>Điều kiện thứ ba là so táo với cam. Dựa vào câu nói của Einstein, ông gọi cách sáng tạo bằng việc nối những thứ khác nhau là combinatory play (trò chơi kết hợp). Lớp mỹ thuật làm sinh viên y quan sát bệnh tốt hơn. Darwin kết hợp địa chất của Lyell với kinh tế của Malthus. Bowerman nhìn máy làm bánh waffle mà ra đế giày Nike, Hastings lấy mô hình phòng gym cho dịch vụ thuê phim. Ông khuyên sưu tầm thật nhiều táo và cam, tức đọc thứ mình không biết, gặp người ngành khác, và khi bí thì hỏi ngành nào từng gặp vấn đề tương tự.</p>
+<p>Phần cuối nói về người cùng làm. Tác giả bác bỏ huyền thoại thiên tài đơn độc: nhóm xe tự hành pha trộn đến mức khó phân biệt nhà khoa học với kỹ sư, giống Medici effect (hiệu ứng Medici) ở Florence. Nhưng cộng tác liên tục cũng không tốt: trong một nghiên cứu, nhóm luân phiên giữa làm một mình và trao đổi giải bài toán tốt nhất. Ông cũng đề cao beginner’s mind (tâm thế người mới học): Pasteur bảo chưa làm việc với tằm thì Dumas đáp càng tốt, Wegener là nhà khí tượng nên mới nghĩ ra trôi dạt lục địa, và Einstein từng là nhân viên bằng sáng chế vô danh. Chủ nhà xuất bản đã mua bản thảo Harry Potter nhờ nghe con gái tám tuổi của mình, người đọc đúng đối tượng. Chuyên gia vẫn có giá trị, nhưng đừng làm việc hoàn toàn cô lập.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Trí óc cần tò mò, thời gian rảnh, sự pha trộn các lĩnh vực và góc nhìn người ngoài thì mới nghĩ ra điều mới, và thí nghiệm tư duy là cách thử ý tưởng trước khi tốn tiền thật.</p>
+<p><strong>Phương pháp trong chương này:</strong> Dành thời gian cố định để chán (đi dạo, ngồi yên, không điện thoại). Sưu tầm ý tưởng từ nhiều lĩnh vực rồi hỏi ngành khác đã giải vấn đề tương tự thế nào. Luân phiên làm một mình và trao đổi với người khác, và đưa ý tưởng cho người ngoài ngành hoặc đúng đối tượng sử dụng nghe thử.</p>
+
+<h2>Chương 04 — Moonshot Thinking (Tư duy moonshot)</h2>
+<p class="step">Giai đoạn một: Launch</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Moonshot là mục tiêu đủ lớn để ép ta bỏ cách làm cũ và suy luận từ nguyên lý đầu tiên, và rào cản thật nằm trong đầu ta nhiều hơn trong tiền bạc.</li>
+<li>Ý tưởng lớn cần đi qua hai pha theo đúng thứ tự: nghĩ phóng khoáng trước (divergent thinking), rồi mới đánh giá thực tế (convergent thinking).</li>
+<li>Để biến giấc mơ thành kế hoạch, hãy đi ngược từ đích về hiện tại (backcasting) và làm trước phần khó nhất (monkey first).</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở bằng Charles Nimmo, người nuôi cừu ở New Zealand, người đầu tiên thử Project Loon: ý tưởng dùng khinh khí cầu cỡ sân tennis bay ở tầng bình lưu để phát internet cho vùng không có mạng. Dự án thuộc X, bộ phận nghiên cứu bí mật của Google, và bắt đầu bằng một thí nghiệm tư duy nghe như chuyện điên rồ. Về sau Loon bay hàng chục triệu dặm và phát tín hiệu cho Peru sau lũ lụt và Puerto Rico sau bão. Tác giả dùng nó để mở ra khái niệm moonshot (mục tiêu táo bạo kiểu “bay lên Mặt Trăng”): công nghệ đột phá giải một vấn đề khổng lồ bằng cách rất khác.</p>
+<p>Ông lập luận rằng moonshot buộc ta suy luận từ nguyên lý đầu tiên. Nếu mục tiêu chỉ là cải thiện một phần trăm, ta làm trong hiện trạng; nếu muốn gấp mười lần thì hiện trạng phải bị bỏ đi. Muốn giảm tai nạn xe thì có thể cải tiến thiết kế, nhưng muốn xóa tai nạn thì phải nghĩ lại cả người cầm lái. Ông kể chuyện con sư tử chọn săn chuột hay săn linh dương: chuột dễ nhưng tốn sức hơn lợi ích, linh dương khó nhưng nuôi nó nhiều ngày, và phần lớn chúng ta đi săn chuột vì tưởng đó là chắc ăn. Ông bổ sung phần ít người biết của huyền thoại Icarus, trong đó Daedalus cũng dặn con đừng bay quá thấp vì hơi nước sẽ làm hỏng cánh. Moonshot còn thu hút nhà đầu tư và nhân tài, và rào cản chủ yếu không phải là tiền mà là niềm tin rằng mình không đủ khả năng. Ông dẫn Bezos nói nên nhận cược nếu có mười phần trăm cơ hội cho lợi nhuận gấp một trăm lần, miễn là danh mục đủ cân bằng để không cược cả công ty vào một ván.</p>
+<p>Cách nghĩ cần có là divergent thinking (tư duy phân kỳ). Ông kể thí nghiệm con ong và con ruồi trong chiếc chai thủy tinh quay đáy về phía ánh sáng: ong thông minh cứ lao vào chỗ sáng cho đến chết, còn ruồi bay loạn nên tìm thấy lối thoát. Ruồi tượng trưng cho tư duy phân kỳ, tức tạo thật nhiều ý tưởng mà chưa đánh giá, còn ong là tư duy hội tụ, nhắm thẳng vào lối đi hiển nhiên. Một nghiên cứu cho thấy hỏi “bạn có thể làm gì” ra nhiều hướng hơn hỏi “bạn nên làm gì”. Nhưng ông không bảo bỏ hẳn lý trí: hai pha phải đi lần lượt, như cách ông tách bản nháp thô khỏi giai đoạn biên tập khi viết sách, và một cuộc họp mở đầu bằng “chuyện này làm không được” là giết ý tưởng từ đầu. Chương này kể về cách các nhóm của NASA tìm ra ba cách hạ cánh khác hẳn nhau xuống sao Hỏa trong một thập kỷ, kể cả chiếc xe Curiosity hạ xuống bằng bộ đẩy phản lực gắn lưng.</p>
+<p>Để kích hoạt lối nghĩ đó, ông nói cần shocking the brain (gây sốc cho bộ não), giống Schwarzenegger cho cơ bắp những bài tập mới vì cơ bắp quen sẽ ngừng lớn. Feynman coi từ “bất khả thi” là lời khen, nghĩa là điều gì đó đáng tìm hiểu. Một cách là hỏi một giải pháp khoa học viễn tưởng sẽ thế nào, như một nhân viên hành chính gợi ý dùng con nhện robot như trong phim Minority Report, giúp công ty rút ngắn việc kiểm tra linh kiện máy bay tới tám mươi lăm phần trăm. Ông nhắc rằng người dám mơ lớn thường bị gọi là không biết điều, và Goddard từng bị báo New York Times chế giễu vì nói tên lửa chạy được trong chân không.</p>
+<p>Ý tưởng điên rồ cần thêm sự thực tế. Tại X, Obi Felten được thuê để lo các câu hỏi mà các kỹ sư chưa nghĩ tới, như luật pháp, quy định và kế hoạch kinh doanh. X khởi động bằng bad-idea brainstorm (buổi động não ý tưởng tồi), rồi qua rapid evaluation (đánh giá nhanh) để loại ý tưởng sớm, rồi trong khoảng một năm hoặc làm giảm rủi ro hoặc dừng. Ở SpaceX, Musk là người mơ còn Gwynne Shotwell biến giấc mơ thành hợp đồng. Công ty Boring Company hỏi liệu giao thông có cần giải pháp ba chiều, nhưng gặp ngay rào cản chi phí đào hầm, nên phải giảm giá thành xuống còn một phần mười, và phần đó là hội tụ.</p>
+<p>Hai công cụ cuối giúp đi từ giấc mơ đến việc làm. Backcasting (dự báo ngược) là đặt tầm nhìn trước rồi hỏi cần các bước nào để tới đó, thay vì dự đoán từ những gì ta đang có. NASA làm vậy với chuyến lên Mặt Trăng, và Amazon viết trước thông cáo báo chí cùng danh sách câu hỏi khách hàng cho sản phẩm chưa có, kể cả câu “khách hàng sẽ thất vọng nhất điều gì ở phiên bản đầu”. Ông nhắc đừng coi bản thông cáo là kinh thánh, và lưu ý rằng ta thường yêu đích đến mà ngại con đường. Monkey first (con khỉ trước) là làm phần khó nhất trước, ví dụ dạy khỉ đọc Shakespeare trước khi dựng bục. Ta hay dựng bục vì dễ, nhưng càng đầu tư vào đó càng khó bỏ cuộc vì sunk-cost fallacy (ngụy biện chi phí chìm). Vì vậy cần kill metrics (tiêu chí dừng) đặt ra từ đầu, như dự án Foghorn biến nước biển thành nhiên liệu phải dừng vì không đạt mức giá mục tiêu. Chương kết bằng ý: moonshot nào cũng bất khả thi cho đến khi ta quyết định đi, nhưng lạc quan phải kết hợp với kế hoạch từng bước.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Nhắm mục tiêu đủ lớn để buộc mình nghĩ lại từ đầu, nghĩ phóng khoáng trước rồi mới đánh giá, và làm phần khó nhất trước kèm tiêu chí dừng đặt sẵn.</p>
+<p><strong>Phương pháp trong chương này:</strong> Chia tư duy làm hai pha: tạo ý tưởng trước (hỏi “có thể làm gì”, đặt câu hỏi kiểu khoa học viễn tưởng, động não ý tưởng tồi) rồi mới đánh giá. Backcasting: đi ngược từ đích, hoặc viết trước thông cáo báo chí kèm câu hỏi khách hàng. Monkey first: làm phần khó nhất trước và đặt kill metrics ngay từ đầu.</p>
+
+<h2>Chương 05 — What If We Sent Two Rovers Instead of One? (Nếu ta gửi hai xe tự hành thay vì một thì sao?)</h2>
+<p class="step">Giai đoạn hai: Accelerate</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Câu hỏi đầu tiên thường không phải câu hỏi tốt nhất: ta vội đi tìm đáp án thay vì tìm đúng vấn đề, nên hay mắc phải Einstellung effect (hiệu ứng “bộ khung cố định”).</li>
+<li>Muốn nhìn ra vấn đề đúng thì phân biệt chiến lược (mục tiêu cần đạt) với chiến thuật (cách làm cụ thể), và tách chức năng khỏi hình dạng của công cụ.</li>
+<li>Một cách đặt lại câu hỏi hiệu quả là đảo ngược: hỏi nếu làm điều ngược lại thì sao.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở sang giai đoạn Accelerate bằng một sự cố. Năm 1999, tàu Mars Polar Lander rơi xuống sao Hỏa, có lẽ vì động cơ tắt sớm, và vì nhóm của tác giả đang định dùng đúng kiểu tàu ba chân đó nên dự án bị đình lại. Câu hỏi đầu tiên của họ là làm sao thiết kế tàu ba chân tốt hơn. Tác giả cho rằng đó chưa phải câu hỏi đúng, và cả chương nói về việc đi tìm vấn đề hơn là đi giải nó.</p>
+<p>Ông ví thói quen vội vàng với cảnh Nữ hoàng trong truyện Alice đòi tuyên án trước rồi mới xét xử. Khi quen với một vấn đề và nghĩ mình đã có đáp án, ta khó thấy lựa chọn khác, hiện tượng gọi là Einstellung effect. Nhà trường dạy ta giải các bài đã được đặt sẵn, còn ngoài đời vấn đề phải tự tìm và tự định nghĩa lại. Một khảo sát cho thấy phần lớn giám đốc cấp cao tự nhận công ty mình định nghĩa vấn đề kém, và một nghiên cứu khác cho thấy các nhà quản lý hiếm khi cân nhắc hơn một phương án. Trong thí nghiệm với các kỳ thủ, nhóm nhìn thấy nước đi quen thuộc (chiếu hết sau năm nước) thường không nhận ra nước đi tốt hơn (chiếu hết sau ba nước), còn nhóm không có nước quen thì đều tìm ra nước tốt. Vì vậy các nhà vô địch khuyên khi thấy nước đi hay, đừng đi ngay mà tìm nước tốt hơn.</p>
+<p>Mark Adler, kỹ sư ở JPL, đặt lại vấn đề: ông xem vấn đề thực sự là trọng lực chứ không phải cái tàu, và hỏi làm sao thắng trọng lực để hạ cánh an toàn. Từ đó ông đề xuất bọc xe trong túi khí khổng lồ, kiểu từng đưa tàu Pathfinder xuống sao Hỏa năm 1997, để nó nảy hàng chục lần cho đến khi dừng. Ý tưởng không ai ủng hộ ban đầu, nên ông tự làm người bảo trợ cho nó, và trong chưa đầy bốn tuần nhóm đã soạn xong một khái niệm sứ mệnh. Tác giả dẫn Christensen rằng mỗi câu trả lời đều có một câu hỏi gọi nó ra, và ví câu hỏi như ống kính máy ảnh quyết định ta thấy gì.</p>
+<p>Rồi đến câu hỏi thứ hai, từ phía NASA: “Anh có thể làm hai không?” Sau vụ tai nạn, mối rủi ro không chỉ nằm ở tàu hạ cánh mà ở cả hành trình gần bốn mươi triệu dặm. Ý tưởng là dùng lại redundancy (dự phòng) từ chương 01, và chi phí cho hai xe chỉ tăng khoảng năm mươi phần trăm so với một xe. Nó còn giúp nhóm chọn hai điểm hạ cánh khác nhau, một an toàn và một mạo hiểm hơn. Xe Spirit đáp xuống miệng hố Gusev và chỉ tìm ra bằng chứng nước sau khi leo lên đồi Columbia. Xe Opportunity thì đáp xuống một vùng có đá nền lộ thiên ngay trước mặt, khiến Squyres nghẹn lời, và các phát hiện lớn của nó đến trong sáu tuần đầu. Cả hai sống vượt xa thời hạn chín mươi ngày dự kiến: Spirit hơn sáu năm, Opportunity hơn mười bốn năm.</p>
+<p>Làm sao thấy vấn đề từ góc khác? Tác giả đề xuất phân biệt chiến lược với chiến thuật. Câu chuyện của nhóm sinh viên Stanford làm đồ ủ ấm cho trẻ sinh non cho thấy điều này: họ đến Nepal và thấy lồng ấp ở bệnh viện nằm phủ bụi, vì phần lớn trẻ sinh non ở nông thôn và không bao giờ tới bệnh viện. Họ nhận ra trẻ cần sự ấm áp chứ không cần lồng ấp, rồi làm túi ngủ Embrace giá khoảng hai mươi lăm đô la, dùng sáp đổi pha, đã giúp hàng trăm nghìn trẻ. Ông khuyên tự hỏi tactic này sinh ra để giải vấn đề gì, nhờ người ngoài giúp nếu khó lùi lại, và dẫn bác sĩ Peter Attia nói rằng người đi tìm “đáp án đúng” thường hỏi câu chiến thuật. Bài tập năm đô la của Tina Seelig cho thấy điều tương tự: nhóm kiếm nhiều nhất không dùng năm đô la mà bán ba phút thuyết trình trước lớp cho một công ty muốn tuyển sinh viên, thu sáu trăm năm mươi đô la.</p>
+<p>Tiếp theo là functional fixedness (sự cố định về công dụng), tức khó dùng một vật vào việc mới. Ví dụ là câu hỏi dùng phong vũ biểu đo chiều cao tòa nhà, và bài toán cây nến của Duncker, nơi người giải được là người nhìn cái hộp như một cái bệ chứ không phải đồ đựng. Khi dụng cụ được bỏ ra khỏi hộp thì tỷ lệ giải được tăng từ 41% lên 86%. Cách giảm là tách chức năng khỏi hình dạng: một nhóm được dạy mô tả đồ vật không theo công dụng, và giải được nhiều hơn 67% số bài. Amazon làm vậy khi coi hạ tầng máy chủ thành dịch vụ AWS và cửa hàng Whole Foods thành điểm giao hàng.</p>
+<p>Cách cuối là đảo ngược. Sau khi Sputnik phát tiếng bíp, hai nhà vật lý tính được quỹ đạo vệ tinh từ vị trí trên mặt đất, và McClure hỏi ngược lại: có thể tìm vị trí trên mặt đất từ vị trí vệ tinh không? Câu trả lời đã thành GPS. Faraday đảo thí nghiệm của Ørsted để tạo ra dòng điện, Patagonia đăng quảng cáo “Đừng mua chiếc áo này” vào ngày Black Friday, và Dick Fosbury nhảy cao quay lưng thay vì úp mặt, rồi đoạt huy chương vàng năm 1968. Tác giả kết bằng lời nhắc: đột phá không bắt đầu bằng câu trả lời thông minh mà bằng câu hỏi thông minh.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Trước khi tìm cách giải, hãy hỏi lại mình đang giải đúng vấn đề chưa, bằng cách xác định chiến lược, nhìn công cụ theo hình dạng thay vì công dụng và thử đảo ngược.</p>
+<p><strong>Phương pháp trong chương này:</strong> Tự hỏi “chiến thuật này sinh ra để giải vấn đề gì”. Bỏ nước đi quen thuộc ra khỏi tầm nhìn (như đổ đồ khỏi hộp). Mô tả đồ vật không theo công dụng. Hỏi “nếu làm ngược lại thì sao”, và mời người ngoài ngành đặt lại câu hỏi.</p>
+
+<h2>Chương 06 — The Power of Flip-Flopping (Sức mạnh của việc đổi ý)</h2>
+<p class="step">Giai đoạn hai: Accelerate</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Dữ kiện hiếm khi đổi được ý của ta vì confirmation bias (thiên kiến xác nhận), và ngay cả nhà khoa học tên lửa cũng bị, như vụ mất tàu Mars Climate Orbiter.</li>
+<li>Muốn kiểm tra ý tưởng, hãy biến quan điểm thành giả thuyết đang làm việc, sinh ra nhiều giả thuyết mâu thuẫn nhau, và tìm xem cái gì còn thiếu.</li>
+<li>Hãy cố chứng minh mình sai thay vì chứng minh mình đúng, và mời người bất đồng giúp việc đó.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở đầu bằng thảm họa của tàu Mars Climate Orbiter, chiếc tàu trị giá 193 triệu đô la lẽ ra đi vào quỹ đạo cao khoảng 150 km nhưng lại lao tới độ cao 57 km và bị mất. Nguyên nhân là hai nhóm dùng hai hệ đơn vị khác nhau, một bên theo hệ inch-pound và một bên theo hệ mét, nên số liệu lực đẩy lệch hơn bốn lần. Trong đội điều hướng có người nhận thấy tàu cứ tụt dần so với dự kiến, và khi Mark Adler hỏi thăm, họ trả lời rằng có điều gì đó lạ nhưng mọi chuyện sẽ tự ổn. Họ từ chối thêm lần chỉnh quỹ đạo thứ năm. Tác giả dẫn lời quan chức NASA rằng lỗi con người là chuyện thường, vấn đề là hệ thống kiểm tra không phát hiện ra nó. Họ nhìn thấy điều họ muốn thấy chứ không phải điều đang có trước mắt.</p>
+<p>Ông dẫn ra một nghịch lý: dữ kiện hiếm khi đổi được ý ta. Confirmation bias khiến ta coi nhẹ bằng chứng trái ý và trọng bằng chứng hợp ý. Trong một nghiên cứu, khoảng hai phần ba người từ chối cơ hội nhận thêm tiền nếu phải nghe lập luận của phía đối lập. Trong một nghiên cứu khác, các chiến dịch tiêm chủng phản bác thông tin sai không giúp gì, thậm chí làm nhóm phụ huynh nghi ngại nhất tiêm ít hơn. Ông trích Feynman: nguyên tắc đầu tiên là đừng tự lừa mình, và bạn là người dễ bị lừa nhất. Các nhà khoa học vì vậy xây dựng công cụ để chống lại điều đó, và ta cũng có thể dùng.</p>
+<p>Công cụ đầu tiên rút ra từ cảnh trong phim Contact. Nhân vật Arroway nghe thấy tín hiệu lạ nhưng không vội kết luận mà đi loại trừ các nguồn khác, rồi nhờ đồng nghiệp ở Úc xác nhận độc lập, và còn nhờ đồng nghiệp chứng minh mình sai. Từ đó tác giả phân biệt opinion (ý kiến) với working hypothesis (giả thuyết đang làm việc). Ý kiến dính vào bản sắc nên ta bảo vệ nó, còn giả thuyết thì được thử nghiệm, và chính ông đổi cách nói trong các buổi thuyết trình từ “tôi lập luận” sang “bài này đặt giả thuyết” để bớt phòng thủ.</p>
+<p>Nhưng một giả thuyết cũng có thể thành “đứa con cưng”. Khi tàu Mars Polar Lander im tiếng, một đài thiên văn ở Stanford bắt được tín hiệu giống như tàu còn sống, nhưng các đài khác không lặp lại được, vì họ đã tìm đúng thứ họ mong thấy. Theo T. C. Chamberlin, giải pháp là sinh ra một “gia đình giả thuyết”, tốt nhất là những giả thuyết đối nghịch nhau, để không gắn bó quá mức với một cái nào, rồi để chúng va chạm nhau và sinh ra ý mới. Ông dẫn câu của F. Scott Fitzgerald về khả năng giữ hai ý đối lập trong đầu mà vẫn hành động được.</p>
+<p>Cách tạo ra giả thuyết đối lập là hỏi cái gì còn thiếu. Spielberg bỏ con cá mập máy hỏng trong Jaws và làm khán giả sợ hơn bằng cách không cho thấy nó. Ta quen chú ý thứ hiện diện hơn thứ vắng mặt, như thí nghiệm chú khỉ đột mà một nửa số người không thấy khi đang đếm số lần chuyền bóng. Tác giả nhắc đến con chó không sủa trong truyện Sherlock Holmes: điều thiếu chính là manh mối. Ông khuyên mỗi lần sắp kết luận thì hỏi “mình đang không thấy gì” và “còn gì nữa”.</p>
+<p>Rồi đến việc giết những “đứa con cưng” của trí tuệ. Trong bài đố ba số 2, 4, 6 của Peter Wason, chỉ khoảng một phần năm người tìm ra quy tắc (chỉ cần dãy tăng dần) ngay lần đầu. Người sai cứ thử thêm số khớp với giả thuyết của mình, còn người đúng thử những dãy có thể làm giả thuyết sai. Mỗi chữ “không” cho nhiều thông tin hơn một chữ “có”. Ông nối ý này với tiêu chí falsifiability (khả năng bị bác bỏ) của Popper: giả thuyết không thể bị chứng minh sai thì vô giá trị khoa học. Ông khuyên hỏi “mình sai ở bao nhiêu điều” và “dữ kiện nào sẽ làm mình đổi ý”, ghi lại ngay dữ kiện trái ý như Darwin, và giữ khoảng cách với bản nháp của mình như Stephen King để đọc nó như của người khác. Chính trị thường chê người đổi ý là “đổi chiều”, trong khi thẩm phán Harlan nói thà đúng còn hơn nhất quán.</p>
+<p>Phần cuối nói về người khác. Hộp ánh sáng của Bohr, thứ Einstein đã dùng để thử thách ông, là hình ảnh cho việc mời đối thủ thử thách mình, vì không ai tự vạch ra được danh sách những điều không bao giờ nghĩ tới. Ông gợi ý hỏi “ai sẽ không đồng ý với tôi”, nhờ cả người thường đồng tình nói điều mình sai, và nếu không có ai thì dựng một đối thủ trong đầu như Andreessen. Ông cũng nhắc rằng phải dùng steel man (lập luận mạnh nhất của phía đối lập) thay vì straw man (bóp méo cho dễ đánh), theo lời Munger rằng bạn chưa có quyền giữ quan điểm nếu chưa lập luận chống lại nó tốt hơn người thông minh nhất đứng ở phía kia.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Đừng cố đúng mà hãy tìm điều đúng: biến ý kiến thành giả thuyết, tìm cái còn thiếu, cố làm sai chính mình và mời người bất đồng giúp ta.</p>
+<p><strong>Phương pháp trong chương này:</strong> Gọi ý kiến là giả thuyết đang làm việc và sinh ra nhiều giả thuyết đối nghịch. Tự hỏi “cái gì còn thiếu” và “dữ kiện nào làm tôi đổi ý”. Thử những trường hợp có thể bác bỏ giả thuyết, chứ không chỉ trường hợp khớp. Hỏi “ai sẽ không đồng ý với tôi”, nhờ người đồng tình phản biện, và dựng steel man của phía đối lập.</p>
+
+<h2>Chương 07 — Test as You Fly, Fly as You Test (Thử như khi bay, bay như khi thử)</h2>
+<p class="step">Giai đoạn hai: Accelerate</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Nguyên tắc “test as you fly” yêu cầu thử trong điều kiện giống hệt lúc thật sự dùng, và mục tiêu của thử nghiệm là tìm điểm gãy chứ không phải xác nhận điều ta tin.</li>
+<li>Phải thử cả hệ thống, kể cả con người, vì các bộ phận tốt riêng lẻ vẫn có thể hỏng khi ghép lại.</li>
+<li>Nên quan sát hành vi thật thay vì hỏi ý kiến, tính đến observer effect (hiệu ứng người quan sát), và đừng chỉ dựa vào một công cụ đo.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở đầu bằng một vụ phóng thất bại, nhưng không phải tên lửa mà là trang web healthcare.gov của chương trình bảo hiểm y tế Mỹ. Trang này tốn gần hai tỷ đô la, bị cảnh báo là chưa sẵn sàng và có lỗi lộ ra từ ngày trước khi ra mắt, nhưng vẫn được phóng đi vì áp lực hạn chót. Ngày đầu chỉ sáu người đăng ký được. Tác giả dùng nó để giới thiệu nguyên tắc cốt lõi: thử nghiệm trên mặt đất phải bắt chước điều kiện bay càng sát càng tốt, và khi bay phải đúng điều kiện đã thử.</p>
+<p>Trước hết, ông chỉ ra hai vấn đề của các bài thử thông thường. Một là ta tự lừa mình: trong khảo sát ba mươi hai công ty bán lẻ, nhiều công ty thử sản phẩm trong cửa hàng nhưng nếu kết quả xấu thì đổ lỗi cho thời tiết hay chọn sai điểm thử, nghĩa là họ chỉnh bài thử cho khớp với kỳ vọng. Hai là điều kiện thử xa với thực tế, như nhóm khảo sát bị hỏi những câu họ chưa từng gặp ngoài đời. Ông nhấn mạnh rằng mục tiêu không phải khám phá mọi điều có thể đúng mà là tìm mọi điều có thể sai, tức breaking point (điểm gãy). Đội túi khí của tác giả đưa mô hình xuống buồng chân không lớn nhất thế giới ở Sandusky để thử với đá giả sao Hỏa, và một hòn đá tên Black Rock xé toạc túi khí. Thay vì coi nó là ngoại lệ, họ nhân bản nó và tăng độ khắc nghiệt, rồi sửa bằng hai lớp túi, mượn ý từ lốp xe đạp có săm bên trong. Ông thêm khái niệm calibration (hiệu chuẩn): xe tự hành mang theo đồng hồ mặt trời có các ô màu đã biết để kiểm tra camera, còn ta thì cần những “mục tiêu hiệu chuẩn”, tức người cố vấn đáng tin, để biết cách mình đọc sự việc có bị lệch không.</p>
+<p>Phần tiếp theo là Frankenstein’s monster (con quái vật Frankenstein): các bộ phận tốt riêng lẻ vẫn có thể gây hại khi ghép lại. Ông kể hiến pháp Weimar có hai điều khoản vô hại, một cho phép tổng thống tuyên bố tình trạng khẩn cấp và một cho phép giải tán quốc hội, và khi kết hợp chúng, năm 1932 mở đường cho Hitler mà không vi phạm điều nào. Tàu Mars Polar Lander cũng có thể chết vì một lỗi tương tự: cú giật khi chân bung ra có thể bị hiểu nhầm là đã chạm đất nên động cơ tắt sớm, và nhóm đã bỏ qua bước thử việc bung chân khi chạy lại bài thử vì trễ lịch. Bài học là phải thử cả hệ thống, nhất là sau thay đổi phút chót.</p>
+<p>Hệ thống khó đoán nhất là con người. Tác giả kể NASA từng dùng tình nguyện viên không quân chịu lực g rất lớn trên xe trượt, và cho tinh tinh Ham bay trước phi hành gia. Ngày nay, phi hành gia mất phần lớn thời gian để luyện tập, như Chris Hadfield cần 250 giờ trong bể nước để chuẩn bị cho một chuyến đi bộ ngoài không gian dài 6 giờ. Mô phỏng của họ cố ý gây hỏng hóc, với khoảng 6.800 tình huống sự cố cho chương trình tàu con thoi, gần giống kill-the-company ở chương 02. Kết quả là khi bình oxy Apollo 13 nổ, cảnh thực tế bình tĩnh hơn phim, vì dù chưa ai mô phỏng đúng sự cố đó, họ đã mô phỏng loại áp lực đó. Ngoài đời, John Roberts, trước khi làm chánh án, soạn hàng trăm câu hỏi có thể gặp ở Tòa án Tối cao rồi viết lên thẻ, xáo trộn và tự thử. Amelia Boone tập chạy trong nước lạnh vì cuộc đua thật diễn ra như vậy. Tác giả đề nghị ta tập diễn thuyết ở nơi lạ, khi hơi mệt, và phỏng vấn thử với người lạ hay hỏi những câu bất ngờ.</p>
+<p>Về cách thăm dò ý kiến, ông cho rằng điều khách nói không giống điều họ làm. Khảo sát trước khi iPhone ra mắt cho thấy chỉ khoảng ba mươi phần trăm thích có một thiết bị chung, nhưng đó là sự thờ ơ với món họ chưa thấy. George Gallup tìm cách khách quan hơn bằng việc cử người đến nhà xem người ta đọc báo, vì người đọc nói đọc hết trang nhất nhưng thực ra nhảy sang thể thao. Danh hài như Chris Rock thử tiết mục ở các câu lạc bộ nhỏ, còn IDEO nhìn trẻ em đánh răng và phát hiện trẻ cầm cả bàn chải bằng nắm tay, nên cần bàn chải to chứ không phải nhỏ. IDEO cũng quay sáu phút trần phòng bệnh viện để cho thấy trải nghiệm nằm viện.</p>
+<p>Nhưng quan sát cũng làm hành vi đổi. Đó là observer effect: khi biết đang bị theo dõi người ta cư xử khác, và nhiều khi người hỏi vô tình gợi ý, như con ngựa Clever Hans “biết làm toán” nhờ nhìn nét mặt người hỏi. Seinfeld thất bại trước nhóm thử vì khán giả quen công thức sitcom có ôm nhau và rút bài học, nhưng sau đó lại thành hiện tượng. Cách giảm là thí nghiệm mù đôi, hay thử trong tình huống thật như Tim Ferriss, người mua tên miền và chạy quảng cáo Google để xem tên sách nào được nhấp nhiều nhất, rồi bọc bìa mới vào sách trong hiệu sách để xem khách có lấy lên không.</p>
+<p>Phần cuối nhắc rằng chính công cụ đo cũng cần được thử. Gương chính của kính Hubble bị mài sai hình vì một thấu kính trong thiết bị kiểm tra lệch 1,3 mm, và chỉ dùng một công cụ đo duy nhất. Facebook cũng từng thiết kế lại giao diện thành công khi thử trên máy mạnh trong văn phòng, rồi người dùng có máy cũ thì dùng ít đi. Lời khuyên là đa dạng hóa công cụ đo như đa dạng hóa đầu tư, và hỏi nhiều người khi cân nhắc một lời mời làm việc.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Hãy thử trong đúng điều kiện sẽ gặp, tìm cho ra điểm gãy, thử cả hệ thống và con người, và dùng nhiều cách đo thay vì chỉ một.</p>
+<p><strong>Phương pháp trong chương này:</strong> Thử theo điều kiện thật, cố làm hỏng nó để tìm điểm gãy và thử cả hệ thống sau mỗi thay đổi. Luyện bằng mô phỏng có sự cố (như tập phỏng vấn với người lạ và câu hỏi bất ngờ). Quan sát hành vi thật hơn hỏi ý kiến, dùng thử mù đôi khi có thể, và dùng nhiều công cụ hay người đo để kiểm tra chéo.</p>
+
+<h2>Chương 08 — Nothing Succeeds Like Failure (Không gì thành công bằng thất bại)</h2>
+<p class="step">Giai đoạn ba: Achieve</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Thất bại là một lựa chọn phải chấp nhận khi làm điều chưa ai làm, nhưng không nên tôn vinh nó, vì mục tiêu không phải thất bại nhanh mà là học nhanh.</li>
+<li>Hãy đánh giá theo đầu vào (quyết định và cách làm) thay vì chỉ theo kết quả, và nhìn thất bại bằng sự tò mò.</li>
+<li>Tổ chức muốn học từ thất bại cần psychological safety (sự an toàn tâm lý), tức là người ta dám nói ra sai sót mà không bị trừng phạt, và lãnh đạo phải làm gương.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở sang giai đoạn Achieve bằng chuyến bay Gemini 8, khi tàu quay hơn một vòng mỗi giây và Armstrong phải bình tĩnh chuyển sang điều khiển tay để chống lại. Tác giả dùng cảnh ấy để nói rằng trong ngành vũ trụ thất bại có thể làm mất mạng người và hàng trăm triệu đô la, nên họ không tung hô nó. Ông đối chiếu với khẩu hiệu fail fast, fail often của Thung lũng Silicon, nơi có cả hội nghị và đêm tiệc để mừng thất bại, và cho rằng cả việc tôn vinh lẫn việc ghét bỏ thất bại đều nguy hiểm. Rocket scientist không mừng nó, cũng không để nó cản đường.</p>
+<p>Ông giải thích vì sao ta sợ thất bại: nó gắn với hình phạt từ nhỏ và để lại cảm giác đau kéo dài, nên ta tránh xa các rủi ro lành mạnh. Câu thoại trong phim Apollo 13 rằng thất bại không phải là một lựa chọn nghe có lý khi có mạng người, nhưng là mô tả sai cách ngành này vận hành. Không có lần phóng nào không rủi ro, và Musk nói ở SpaceX thất bại là một lựa chọn vì nếu không có gì hỏng thì chưa đủ đổi mới. Dyson mất mười lăm năm và 5.126 mẫu thử mới làm xong máy hút bụi không túi, và ngành dược thất bại hơn chín mươi phần trăm. X kết thúc hơn một trăm ý tưởng mỗi năm như việc thường, và Amazon thua 170 triệu đô la với điện thoại Fire. Ông dẫn Adam Grant rằng số lượng ý tưởng là đường chắc chắn nhất dẫn đến chất lượng, và ta nhớ đỉnh cao của Shakespeare hay Picasso chứ không nhớ những tác phẩm hỏng.</p>
+<p>Nhưng ông cũng phản đối fail fast. Khi mải mừng thất bại, ta không còn nghe phản hồi từ nó. Một nghiên cứu hơn chín nghìn doanh nhân cho thấy người từng thất bại có tỷ lệ thành công gần bằng người mới, và các bác sĩ phẫu thuật tim sau một ca hỏng còn làm kém hơn ở các ca sau. Lý do là ta thường che giấu, bóp méo hoặc đổ lỗi cho hoàn cảnh bên ngoài, nên không rút ra gì. Vì vậy mục tiêu là learn fast, not fail fast (học nhanh chứ không thất bại nhanh), và đáng mừng là bài học chứ không phải thất bại.</p>
+<p>Ví dụ đầu tiên là Squyres: ông viết đề xuất dự án sao Hỏa từ 1987, bị từ chối suốt mười năm, và không đổ lỗi cho NASA mà nhận rằng các bản đầu chưa đủ tốt, nên mỗi bản sau tốt hơn. Rồi khi chuẩn bị phóng, dù mỗi tháng có một trục trặc, từ dù bị “squidding” đến lớp cách nhiệt bằng nút chai bong ra mà họ dán bằng keo mua ở Home Depot, mỗi sự cố đều chỉ ra một lỗi cần sửa. Tác giả dùng khái niệm intelligent failures (thất bại thông minh) của Sim Sitkin cho những thất bại khi ta khám phá giới hạn, và gợi ý coi chúng là khoản đầu tư chứ không phải mất mát. Ví dụ thứ hai là SpaceX: hai lần phóng Falcon 1 đầu tiên thất bại, lần ba thất bại vì tầng một va vào tầng hai khi tách tầng, một lỗi lọt qua vì họ đã không thử trong điều kiện như khi bay (như chương 07). Musk khi đó nói với nhân viên rằng họ đã đưa tên lửa lên đến không gian và sẽ học từ lần này, rồi công bố có thêm vốn cho hai lần nữa. Giữa lần ba và lần bốn họ chỉ đổi một con số, và lần thứ tư thành công, rồi NASA ký hợp đồng 1,6 tỷ đô la. Ông kết luận rằng một thất bại chưa phải thất bại cuối cùng, và khởi đầu không cần đẹp miễn là phần kết đẹp.</p>
+<p>Từ đó tác giả bàn về cách nhìn thất bại. Ông nói nhiều thứ trong đời là “tích cực bậc một, tiêu cực bậc hai”: dễ chịu ngay nhưng hại về lâu dài, và người tiến xa là người chịu làm điều ngược lại. Ông cũng nhắc đến lỗi resulting (đánh giá quyết định qua kết quả): quyết định tốt vẫn có thể ra kết quả xấu, và ngược lại. Vì vậy cần hỏi cả “điều gì sai” và “điều gì đã đúng” trong thất bại, tập trung vào đầu vào như Amazon xem xét dự án Fire. Khi nhìn theo đầu vào ta cũng dễ đổi hướng: Google Glass thất bại với người tiêu dùng nhưng được dùng ở công ty và bệnh viện, còn thuốc sildenafil thử cho bệnh tim mà thành Viagra. Để giảm cảm giác đau, ông kể Mike Nichols ngồi xem lại các phim thất bại của mình bằng sự tò mò, và gợi ý nói “Thật thú vị” mỗi khi hỏng việc.</p>
+<p>Phần sau nói về tổ chức. Phần lớn công ty thưởng thành công và phạt thất bại, nên nhân viên giấu lỗi. Máy bay có hộp đen để học từ tai nạn, còn tàu Mars Polar Lander lại không có cách liên lạc khi hạ cánh vì thiếu tiền, nên không ai biết chắc nguyên nhân. NASA ghi lại sự cố trong tài liệu Flight Rules, và các bác sĩ học được từ lỗi của đồng nghiệp. Ông phân biệt thất bại thông minh với thất bại cẩu thả: người ta nên chịu trách nhiệm vì không học từ thất bại chứ không phải vì thất bại. Nghiên cứu của Amy Edmondson cho thấy các nhóm bệnh viện tốt hơn báo cáo nhiều lỗi hơn vì họ có psychological safety. X thưởng cả nhóm khi tự dừng dự án như Foghorn, và Amazon xếp lại vị trí tốt cho người có dự án hỏng nhưng đầu vào tốt. Lãnh đạo cũng cần công khai sai lầm của mình, sau khi đã chứng tỏ năng lực, và lặp lại điều đó nhiều lần như các bác sĩ phẫu thuật dẫn đầu những nhóm học nhanh. Cuối cùng, để thất bại nhẹ nhàng hơn, ông khuyên thử trên quy mô nhỏ (như W Hotels thử ý tưởng trước khi mở rộng) và tập thất bại đều đặn như tiêm vắc-xin, như cha của Sara Blakely hỏi con mỗi tuần “con đã thất bại ở điều gì”.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Hãy xem thất bại là dữ liệu phải học một cách có chủ ý, đánh giá theo đầu vào, và tạo môi trường nơi người ta dám nói ra sai sót mà không bị phạt.</p>
+<p><strong>Phương pháp trong chương này:</strong> Hỏi cả “điều gì sai” và “điều gì đã đúng” trong thất bại, tập trung vào đầu vào. Ghi lại sự cố thành tài liệu dùng lại (kiểu Flight Rules, hộp đen). Thưởng nhóm tự dừng dự án không khả thi, lãnh đạo công khai sai lầm của mình. Thử ý tưởng trên quy mô nhỏ trước, và tự hỏi mỗi tuần “mình đã thất bại ở điều gì”.</p>
+
+<h2>Chương 09 — Nothing Fails Like Success (Không gì thất bại bằng thành công)</h2>
+<p class="step">Giai đoạn ba: Achieve</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Thành công liên tục là một người thầy tồi: nó che đi những sai sót nhỏ, khiến rủi ro không chấp nhận được dần thành chuyện bình thường.</li>
+<li>Cần giữ tâm thế mình luôn là sản phẩm đang hoàn thiện, chú ý những lần suýt hỏng (near misses), và phân tích kỹ cả khi thành công lẫn khi thất bại.</li>
+<li>Premortem (phân tích trước khi chết) và việc bảo vệ ý kiến bất đồng giúp phát hiện vấn đề sớm, còn muốn khắc phục thật thì phải tìm nguyên nhân sâu hơn, không chỉ nguyên nhân bề mặt.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Chương mở bằng kỹ sư Roger Boisjoly, người đã viết thư cảnh báo về các vòng đệm O-ring của tàu con thoi sáu tháng trước. Đêm trước ngày phóng tàu Challenger, trời lạnh dưới mức đóng băng, ông và đồng nghiệp lập luận rằng cao su sẽ cứng lại ở nhiệt độ thấp, nhưng ban quản lý của Thiokol và NASA bác bỏ. Tàu nổ tung sau khoảng một phút, cả bảy phi hành gia thiệt mạng. Ủy ban điều tra thấy lỗi O-ring đã được ghi trong tài liệu NASA như một “rủi ro chấp nhận được”. Mỗi chuyến bay thành công dù O-ring hỏng một phần lại củng cố niềm tin rằng vấn đề này không nghiêm trọng, nên thứ bất thường đã trở thành bình thường.</p>
+<p>Mười bảy năm sau, tàu Columbia tan rã khi quay về vì một mảng xốp cách nhiệt bong ra và đâm vào cánh khi phóng. NASA cũng gọi hiện tượng bong xốp là “trong phạm vi quen thuộc”, dù họ không hiểu nó. Kỹ sư Rodney Rocha hoảng khi thấy video, xin dùng ảnh vệ tinh để kiểm tra nhưng bị từ chối, bị gọi là “foamologists” (những người chuyên chuyện xốp), và quản lý nói rằng sau 112 chuyến không có vấn đề an toàn. Tác giả rút ra bài học: thành công như con sói đội lốt cừu, che đi khoảng cách giữa vẻ ngoài và thực tế. Bill Gates gọi nó là một người thầy tồi, và một nghiên cứu cho thấy các nhà phân tích dự đoán giỏi bốn quý liền trở nên tự tin quá mức rồi dự đoán kém đi. Ông cũng nhắc rằng ta có thể làm sai nhiều thứ mà vẫn thành công nhờ may mắn, và thành công che đi điều đó.</p>
+<p>Cách đối phó thứ nhất là xem mình luôn là permanent work in progress (sản phẩm luôn đang hoàn thiện). Khi NASA còn non trẻ, họ luôn nhờ người khác soi xét. Sau Apollo, chương trình tàu con thoi được coi là “thường nhật” và an toàn, nhân sự bảo đảm chất lượng bị cắt hơn hai phần ba, quản lý xa rời kỹ sư, và tuân thủ quy trình quan trọng hơn đóng góp. Vì vậy ông khuyên bỏ chữ “thường nhật” khỏi từ vựng. Ông dẫn những vận động viên như Maurice Greene tập như thể mình xếp thứ hai, và nghiên cứu cho thấy đội hơi thua ở giờ nghỉ giữa trận lại có khả năng thắng cao hơn. Ông gợi ý hãy coi mình hơi bị dẫn sau và coi mình chưa hoàn thiện, như khi giao sản phẩm thì nói luôn phiên bản sau sẽ cải thiện gì.</p>
+<p>Cách thứ hai là chủ động làm gián đoạn thành công. Netflix tự tái tạo hai lần, từ DVD sang chiếu trực tuyến rồi sang sản xuất nội dung, và Hastings còn nói tỷ lệ phim hit của họ quá cao, họ nên hủy nhiều hơn. Sim Sitkin cho rằng thành công không gián đoạn là dấu hiệu yếu. SpaceX cũng vậy: sau nhiều năm thành công, một tên lửa Falcon 9 nổ năm 2015, và Musk thừa nhận công ty đã hơi chủ quan.</p>
+<p>Cách thứ ba là để ý near misses, những lần suýt xảy ra tai nạn. Chúng trông giống thành công nên ta bỏ qua, và nghiên cứu cho thấy người biết về các lần suýt hỏng lại chấp nhận rủi ro cao hơn. NASA coi mỗi lần suýt hỏng là bằng chứng rằng vấn đề không nghiêm trọng, nên các kỹ sư báo động bị coi là “kêu sói đến”. Ông cho rằng chữ postmortem hàm ý phải có thứ chết rồi mới điều tra, và vì vậy phân tích cần được làm sau cả thất bại lẫn thành công. Ví dụ là Tom Brady được chọn ở vòng sáu của kỳ tuyển cầu thủ: người ta khen đó là món hời, nhưng nó cũng có thể là một lần suýt hỏng, và đội Patriots coi đó là một sai sót trong tuyển chọn. Để tránh bị kết quả làm lệch phán đoán, ông kể tình huống nghiên cứu Carter Racing, trong đó khoảng chín mươi phần trăm sinh viên chọn đua rồi mới được nói là họ vừa quyết định phóng Challenger.</p>
+<p>Kỹ thuật tiếp theo là premortem: tưởng tượng dự án đã thất bại rồi hỏi điều gì đã sai, trước khi hành động. Nghiên cứu cho thấy nó tăng khoảng ba mươi phần trăm khả năng nhận ra đúng nguyên nhân tương lai. Ông khuyên gán xác suất cho từng rủi ro và lưu ở nơi mọi người đọc được, như X làm. Ông cũng kể Rocha soạn một email cảnh báo nhưng không bao giờ gửi vì không muốn vượt cấp, và Boisjoly bị đồng nghiệp xa lánh sau khi làm chứng. Theo ông, đảng thiểu số quan trọng không phải vì đúng mà vì kích thích tư duy khác, và premortem giúp ý kiến bất đồng lộ ra mà người nói vẫn an toàn.</p>
+<p>Phần cuối nói về nguyên nhân sâu. Ủy ban Rogers chỉ ra O-ring và các quyết định của nhân viên NASA, tức nguyên nhân bậc một. Diane Vaughan chỉ ra nguyên nhân sâu hơn là normalization of deviance (bình thường hóa sai lệch): quản lý làm theo quy trình, không vi phạm, và chính sự tuân thủ đã gây ra thảm họa. Nếu chỉ sửa nguyên nhân bậc một, như thêm vòng O-ring thứ ba, ta chơi trò đập chuột chũi. Sally Ride, người tham gia điều tra cả hai vụ, nghe thấy tiếng vọng của Challenger trong Columbia. Chương kết bằng risk homeostasis (cân bằng lại rủi ro): khi một biện pháp an toàn làm ta thấy an toàn hơn, ta tăng rủi ro ở chỗ khác, như các tài xế taxi Munich có phanh ABS chạy ẩu hơn và tỷ lệ tai nạn không giảm, hay các quản lý NASA tin rằng O-ring thứ hai sẽ đỡ cho O-ring thứ nhất. Lời khuyên của ông là hãy làm như thể lưới an toàn không tồn tại.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Thành công che đi những sai sót nhỏ, nên hãy coi mình luôn là sản phẩm đang hoàn thiện, theo dõi những lần suýt hỏng, làm premortem và truy tìm nguyên nhân sâu thay vì chỉ sửa cái bề mặt.</p>
+<p><strong>Phương pháp trong chương này:</strong> Phân tích sau cả thành công lẫn thất bại, hỏi “điều gì đã sai trong thành công này” và vai trò của may mắn. Ghi lại các lần suýt hỏng. Làm premortem: giả định dự án đã thất bại, liệt kê lý do, gán xác suất và lưu ở chỗ mọi người đọc được. Bảo vệ ý kiến bất đồng, tìm nguyên nhân bậc hai và bậc ba, và hành xử như thể lưới an toàn không tồn tại.</p>
+
+<h2>Lời kết — The New World (Thế giới mới)</h2>
+<p class="step">Lời kết</p>
+<h3>Ý chính</h3>
+<ul>
+<li>Sau Apollo, con người gần như ngừng hướng lên bầu trời, và NASA từ chỗ là chuẩn mực của tư duy khoa học tên lửa đã trao dần vai trò cho các công ty tư nhân.</li>
+<li>Mặc định của con người là thụt lùi chứ không phải tiến lên, nên không thể dừng lại sau khi đã đạt mục tiêu.</li>
+<li>Muốn giữ tâm thế đó phải luôn ở “Ngày thứ nhất” và lặp lại các nguyên tắc của sách.</li>
+</ul>
+<h3>Bản đọc rút gọn</h3>
+<p>Lời kết mở bằng một cảnh trong phim hoạt hình The Simpsons, nơi Homer chuyển kênh vì thấy một vụ phóng tàu con thoi quá nhàm chán. Tác giả dùng nó để nói về cảm giác chung sau Apollo: con người mất sáu thập kỷ rưỡi từ chuyến bay đầu tiên của anh em nhà Wright đến khi đặt chân lên Mặt Trăng, nhưng năm thập kỷ sau đó chỉ đưa người lên quỹ đạo thấp bay đi bay lại quanh trạm vũ trụ, điều mà ông ví như xem Columbus dong thuyền đến Ibiza. Chính trị biến vũ trụ thành công cụ, chương trình được một chính quyền công bố rồi chính quyền sau hủy, và ngân sách lên xuống theo gió. Sau khi tàu con thoi nghỉ hưu năm 2011, phi hành gia Mỹ phải đi nhờ tên lửa Nga với giá vé hàng chục triệu đô la, và nhiều cơ sở vật chất của NASA bị cho thuê hoặc bỏ không.</p>
+<p>Tác giả viết rằng NASA từng là lý do ông yêu ngành vũ trụ, và nó từng là chuẩn mực của cách nghĩ trong sách. Nhưng sau khi tìm ra “Tân Thế giới”, NASA phần lớn trao dần cây gậy chuyển tiếp cho người khác. SpaceShipOne của Burt Rutan là phương tiện được tài trợ tư nhân đầu tiên lên tới vũ trụ, rồi NASA giao SpaceX và Boeing chế tạo tên lửa đưa phi hành gia đến trạm vũ trụ, và SpaceX còn chuyển vào bệ phóng 39A của thời Apollo. Blue Origin cũng đang làm tên lửa và tàu đổ bộ lên Mặt Trăng, còn hệ thống SLS của NASA thiếu vốn và trễ hạn, bị chỉ trích là “tên lửa đi đến hư không”.</p>
+<p>Từ đó ông rút ra điều cốt lõi. Ông dùng hình ảnh Dorothy bước ra khỏi nhà trong phim Phù thủy xứ Oz, thấy thế giới có màu lần đầu rồi không thể quay lại đen trắng. Nhưng ngoài đời không như vậy: mặc định của ta là thụt lùi, nên cơ quan vũ trụ suy tàn, nhà văn cạn ý, và những công ty trẻ năng động hóa thành bộ máy quan liêu mà họ từng muốn thay thế. Hành trình không kết thúc khi nhiệm vụ hoàn tất, và đó mới là lúc công việc thật bắt đầu. Ông trích câu Bezos viết trong mỗi thư gửi cổ đông Amazon rằng vẫn là “Ngày thứ nhất” (Day 1), vì Ngày thứ hai là trì trệ, rồi mất ý nghĩa, rồi suy tàn đau đớn, rồi chết.</p>
+<p>Phần kết là lời mời hành động. Sống theo tư duy này nghĩa là liên tục dùng lại các công cụ của sách: nghĩ bằng thí nghiệm tư duy, nhắm moonshot, cố chứng minh mình sai, sống chung với bất định, đặt lại vấn đề, thử như khi bay và quay lại nguyên lý đầu tiên. Ông dẫn thơ Walt Whitman rằng dù nơi trú có êm đến đâu cũng không nên neo lại. Ông nói không có cuốn sách bí mật hay công thức ẩn, và sức mạnh đó nằm sẵn trong tay người đọc. Cuốn sách kết bằng một lời mời: vở kịch vẫn tiếp diễn và bạn có thể viết thêm một đoạn, thậm chí cả một câu chuyện mới của riêng mình.</p>
+<p class="takeaway"><strong>Điều đọng lại:</strong> Mặc định của ta là thụt lùi, nên muốn giữ tư duy của nhà khoa học tên lửa thì phải luôn ở “Ngày thứ nhất” và tiếp tục khám phá thay vì dừng lại sau khi thành công.</p>
+
+<h2>Các hướng đã đào sâu và nối chéo</h2>
+<p class="note">Hai phần dưới đây là những gì bạn đã chọn khám phá thêm khi đọc. Chúng được giữ nguyên như đã viết trong phiên.</p>
+
+<h3>Đào sâu ở chương 04: kỹ thuật divergent thinking, kèm ví dụ CX, IT, UX</h3>
+<p class="note">Phần đầu là điều tác giả nói. Ba ví dụ CX, IT và UX là cách mình áp dụng, sách không có.</p>
+<h4>Kỹ thuật này gồm những gì trong sách</h4>
+<p>Divergent thinking (tư duy phân kỳ) là tạo ra thật nhiều hướng đi mà chưa chấm điểm, chưa quan tâm ràng buộc, ngân sách hay khả thi. Tác giả đưa ra bốn mảnh bằng chứng.</p>
+<ol>
+<li><strong>Ong và ruồi trong chai.</strong> Con ong thông minh cứ lao vào phía có ánh sáng nên chết, còn con ruồi bay loạn nên tìm thấy lối thoát ở đầu kia. Bài học là cách đi “hợp lý nhất” có thể chính là cái bẫy.</li>
+<li><strong>“Nên” và “có thể”.</strong> Trong thí nghiệm của ba giáo sư Harvard Business School, nhóm hỏi “bạn nên làm gì” bám vào giải pháp hiển nhiên, còn nhóm hỏi “bạn có thể làm gì” ra nhiều hướng hơn. Một nghiên cứu khác cho thấy chỉ cần nói “vật này có thể là đồ chơi cho chó” thay vì “là đồ chơi cho chó” cũng làm ý tưởng đa dạng hơn.</li>
+<li><strong>Cirque du Soleil.</strong> Trong nghiên cứu của Justin Berg, các nhà quản lý, vốn nghiêng về tư duy hội tụ, đoán rất kém tiết mục mới nào sẽ thành công. Những người sáng tạo đánh giá tiết mục của đồng nghiệp chính xác hơn, dù họ đánh giá quá cao ý tưởng của chính mình.</li>
+<li><strong>Hai khu vực não.</strong> Tác giả dẫn một giả thuyết cho rằng tạo ý tưởng và đánh giá ý tưởng nằm ở các vùng não khác nhau, và người sáng tạo hơn có hoạt động thấp hơn ở vùng đánh giá. Ông nói thẳng là ta còn biết rất ít về cách não hoạt động.</li>
+</ol>
+<p>Từ đó ra quy tắc về thứ tự: tạo ý tưởng trước, đánh giá sau, và đừng để tiếng “làm không được” chen vào pha đầu. Ông cũng cảnh báo đây không phải phép màu: sau pha phân kỳ phải có pha hội tụ. Ở X, đó là bad-idea brainstorm (động não ý tưởng tồi) để làm nóng, rồi rapid evaluation (đánh giá nhanh) với câu hỏi ý tưởng có khả thi bằng công nghệ gần đây và có đúng vào phần cốt lõi của vấn đề thật không. Ngay cả Project Loon, một kỹ sư thử chứng minh nó bất khả thi nhưng thất bại.</p>
+<h4>Quy trình rút ra (mình tổng hợp từ các mảnh trên)</h4>
+<ol>
+<li>Viết lại câu hỏi theo dạng “có thể làm thế nào để…”.</li>
+<li>Đặt giới hạn thời gian ngắn, ghi hết ý, kể cả ý tồi, và cấm bình luận.</li>
+<li>Thêm một vòng vay ý từ ngành khác (combinatory play ở chương 03).</li>
+<li>Rồi mới chuyển sang hội tụ, với tiêu chí chọn đã viết sẵn trước khi ngồi nhìn các ý (cùng tinh thần với kill metrics).</li>
+</ol>
+<h4>Ví dụ minh họa</h4>
+<p>Cả ba chỉ là tình huống giả định để thấy cách làm, không phải số liệu thật.</p>
+<p><strong>CX.</strong> Vấn đề: khách chờ hotline quá lâu. Phản xạ hội tụ là tăng số nhân viên hoặc thêm menu IVR. Phân kỳ thì hỏi “làm thế nào để khách không cần gọi?”, ra những hướng như công ty chủ động báo trước khi sự cố xảy ra, trang trạng thái đơn hàng tự cập nhật, hay hẹn giờ gọi lại. Vay từ ngành khác thì có thể hỏi phòng cấp cứu bệnh viện xếp thứ tự ưu tiên thế nào. Khi hội tụ, so các hướng theo mức giảm số cuộc gọi, chi phí và thời gian làm.</p>
+<p><strong>IT.</strong> Vấn đề: hàng tồn ticket hỗ trợ ngày càng dài. Thay vì hỏi “nên tuyển thêm ai”, hãy hỏi “có thể làm gì để ticket loại này không bao giờ phát sinh?”. Một ý tồi như “tắt luôn hệ thống cũ vào thứ Sáu” có thể dẫn đến ý tốt hơn gần nó, như chuyển dần từng nhóm người dùng kèm cờ bật tắt tính năng. Khi hội tụ, chấm theo rủi ro nếu hỏng và khả năng quay lại. Điều này cũng nối với chương 01, nơi cửa hai chiều đáng chọn hơn cửa một chiều.</p>
+<p><strong>UX.</strong> Vấn đề: người dùng bỏ ngang ở màn hình đăng ký. Hỏi “luồng onboarding nên thế nào” dễ cho ra bản đẹp hơn của luồng cũ. Hỏi “có thể” thì ra những hướng như để người dùng dùng thử khi chưa đăng ký, hiện kết quả ngay ở màn hình đầu, hay mượn cách hướng dẫn trong game. Khi hội tụ, thử nhanh trên bản mẫu thô trước, giống tinh thần “monkey first”: kiểm tra phần rủi ro nhất trước khi đầu tư vào giao diện đẹp.</p>
+<h4>Điều kiện và giới hạn</h4>
+<p>Theo nghiên cứu Cirque du Soleil, người chọn ý tưởng nên khác người đẻ ra nó, hoặc ít nhất có thêm người ngoài chấm. Pha phân kỳ cũng cần bị khống chế thời gian, nếu không sẽ trôi thành họp vô hạn. Và phân kỳ không thay thế được dữ liệu, vì nó chỉ mở rộng danh sách ứng viên và việc kiểm chứng vẫn ở pha sau.</p>
+
+<h3>Nối chéo: Chương 06 và Chương 01 (so sánh)</h3>
+<p class="note">Tác giả không tự nối hai chương này. Đây là cách mình đặt chúng cạnh nhau, và mình xếp nó là diễn giải của mình.</p>
+<p><strong>Điểm nối.</strong> Chương 01 nói rằng khám phá thường bắt đầu từ một điều bất thường, và câu mở đầu của nó là “thật lạ nhỉ”. Chương 06 kể một nhóm điều hướng cũng nói “có gì đó lạ” về quỹ đạo của tàu Mars Climate Orbiter, nhưng không làm gì cả.</p>
+<p><strong>Chương 01 nói gì.</strong> Chương này kể Herschel, Le Verrier và Einstein chú ý đến những điều lệch khỏi dự đoán, như quỹ đạo lạ của sao Thiên Vương và sao Thủy, rồi từ đó mở ra hiểu biết mới. Tác giả cũng giải thích vì sao ta hay bỏ qua điều bất thường: ta quen xếp mọi thứ vào đúng hoặc sai, và để cuộc sống bớt khó chịu ta tự thuyết phục rằng bất thường chỉ là ngoại lệ hoặc lỗi đo đạc, rồi giả vờ nó không tồn tại.</p>
+<p><strong>Chương 06 nói gì.</strong> Dữ liệu sau lần chỉnh quỹ đạo thứ tư cho thấy tàu tụt thấp dần, có dự đoán lệch tới bảy mươi km, nhưng các nhà điều hướng vẫn hành động như thể sai số chỉ mười km. Họ cho rằng lỗi nằm ở phần mềm điều hướng chứ không ở quỹ đạo thật, và từ chối lần chỉnh thứ năm. Tác giả lý giải bằng confirmation bias (thiên kiến xác nhận) và dẫn lời quan chức NASA rằng vấn đề là hệ thống kiểm tra không phát hiện được sai sót.</p>
+<p><strong>Chỗ khớp nhau.</strong> Hai chương cùng nói rằng điều bất thường là thông tin quý, và cùng chỉ ra cơ chế bỏ qua nó. Cái mà chương 01 mô tả chung chung, rằng ta cho bất thường là lỗi đo, chính là điều đội điều hướng đã làm khi đổ lỗi cho phần mềm. Vì vậy chương 06 gần như là một ca cụ thể của điều đã nói ở chương 01, và nó cho thấy cái giá khi bỏ qua là mất một con tàu.</p>
+<p><strong>Chỗ khác nhau.</strong> Hai chương khác ở kết cục, và theo mình có hai cách giải thích. Thứ nhất là mức độ gắn bó với niềm tin. Ở chương 01, Herschel là người nghiệp dư, còn Einstein khi đó là người ngoài giới vật lý, nên họ ít bị trói bởi lý thuyết đang có, và chương 03 cũng nói người ngoài thấy điều người trong cuộc bỏ qua. Ở chương 06, đội điều hướng là người sở hữu quỹ đạo, nên thừa nhận sai là thừa nhận lỗi của chính mình, giống nhóm Stanford khi họ muốn tin tàu Mars Polar Lander còn sống. Thứ hai là cách chương 06 bổ sung thứ chương 01 chưa có: chương 01 chỉ khuyên chú ý đến bất thường, còn chương 06 đưa ra quy trình, như hỏi “cái gì còn thiếu”, sinh nhiều giả thuyết và nhờ người ngoài phản biện, để không phụ thuộc vào việc ai đó tự nguyện nhận ra.</p>
+<p><strong>Điều chưa giải quyết.</strong> Sách không nói rõ khi nào một điều bất thường đáng dừng cả sứ mệnh để điều tra, và khi nào nên coi là nhiễu. Chương 01 coi bất thường là cơ hội, còn chương 06 coi đó là cảnh báo, và việc phân biệt thế nào vẫn để người đọc tự quyết. Tác giả cũng không giải thích vì sao đội điều hướng bỏ qua dù đã có người hỏi thăm từ bên ngoài như Adler.</p>
+
+<h3>Các nối chéo khác được nêu nhưng chưa mở rộng</h3>
+<ul>
+<li>Mở đầu × Chương 01 (diễn giải của mình): câu chuyện đời tác giả, nói mình không biết mình đi đâu cho đến khi tới nơi, gần với lời khuyên bắt đầu bước đi khi chưa thấy đường.</li>
+<li>Chương 02 × Chương 01 (diễn giải của mình): unknown knowns và quy tắc vô hình đều là giả định ta không thấy mình đang mang.</li>
+<li>Chương 03 × Chương 01: Wiles, người đi dạo bên hồ khi bí, cũng là người mò trong căn nhà tối ở chương 01 (tác giả tự nhắc lại, “như ta đã thấy”).</li>
+<li>Chương 04 × Chương 03: việc luân phiên giữa tư duy con ruồi và con ong cũng như vòng lặp làm một mình rồi cộng tác ở chương 03 (tác giả tự nối: “một ý tương tự”).</li>
+<li>Chương 05 × Chương 01: hai xe tự hành chính là dự phòng, nhưng ở đây còn cho thêm nhiều khoa học, không chỉ để đề phòng (tác giả nhắc lại chiến lược “đã gặp trước đó”).</li>
+<li>Chương 07 × Chương 02: “kill the astronaut” là phiên bản kill-the-company cho phi hành gia (tác giả tự nối: “bài tập ta đã gặp trước đó”).</li>
+<li>Chương 08 × Chương 04: dự án Foghorn dừng vì không đạt tiêu chí dừng đặt từ đầu, nay được thưởng cả nhóm (tác giả tự nhắc lại, “như đã nói ở chương trước”).</li>
+<li>Chương 09 × Chương 01: ở chương 01 tác giả hẹn sẽ nói sau rằng dự phòng có thể khiến người ta quyết định cẩu thả, và chương này trả lời qua O-ring thứ hai và phanh ABS.</li>
+</ul>
+<p><strong>Kiểm chứng ngoài sách (Verify):</strong> chưa chạy trong phiên này. Các số liệu và nghiên cứu ở trên là những gì tác giả dẫn trong sách, mình chưa đối chiếu với nguồn bên ngoài.</p>
+
+
+  <figure class="page-diagram">
+  <h2>Sơ đồ tóm tắt một trang</h2>
+<svg viewBox="0 0 712 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Think Like a Rocket Scientist: tóm tắt bằng hình</title>
+<desc id="d">Sơ đồ một trang: luận điểm trung tâm, ba giai đoạn với chín nguyên tắc, công cụ, ví dụ, lưu ý của tác giả và các ứng dụng.</desc>
+<rect width="712" height="960" fill="#ffffff"/>
+<text x="356" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#1d2433">Think Like a Rocket Scientist</text>
+<text x="356" y="58" text-anchor="middle" font-size="12.5" fill="#5b6578">Ozan Varol, 2020. Tóm tắt bằng hình</text>
+<rect x="96" y="76" width="520" height="92" rx="12" fill="#1d2433"/>
+<text x="356" text-anchor="middle" font-size="16" fill="#ffffff"><tspan x="356" y="106">Đột phá đến từ một cách nghĩ học được:</tspan><tspan x="356" y="128">chấp nhận bất định, nghi ngờ chính mình,</tspan><tspan x="356" y="150">thử trong điều kiện thật, học từ mọi kết quả</tspan></text>
+<path d="M356 168 C356 184 128 178 128 196" fill="none" stroke="#1f5fbf" stroke-width="2"/>
+<rect x="24" y="196" width="208" height="48" rx="8" fill="#1f5fbf"/>
+<text x="128" text-anchor="middle" font-size="13.5" fill="#fff"><tspan x="128" y="216" font-weight="700">Giai đoạn 1: Launch</tspan><tspan x="128" y="234">Nảy ra ý tưởng lớn</tspan></text>
+<path d="M356 168 C356 184 356 178 356 196" fill="none" stroke="#0f766e" stroke-width="2"/>
+<rect x="252" y="196" width="208" height="48" rx="8" fill="#0f766e"/>
+<text x="356" text-anchor="middle" font-size="13.5" fill="#fff"><tspan x="356" y="216" font-weight="700">Giai đoạn 2: Accelerate</tspan><tspan x="356" y="234">Thử và chỉnh ý tưởng</tspan></text>
+<path d="M356 168 C356 184 584 178 584 196" fill="none" stroke="#b45309" stroke-width="2"/>
+<rect x="480" y="196" width="208" height="48" rx="8" fill="#b45309"/>
+<text x="584" text-anchor="middle" font-size="13.5" fill="#fff"><tspan x="584" y="216" font-weight="700">Giai đoạn 3: Achieve</tspan><tspan x="584" y="234">Học từ thất bại, thành công</tspan></text>
+<rect x="24" y="252" width="208" height="66" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="38" font-size="12.5" fill="#1d2433"><tspan x="38" y="281.0"><tspan font-weight="700" fill="#1f5fbf">01</tspan> Chấp nhận bất định:</tspan><tspan x="38" y="298.0">dự phòng, biên an toàn</tspan></text>
+<rect x="24" y="326" width="208" height="66" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="38" font-size="12.5" fill="#1d2433"><tspan x="38" y="355.0"><tspan font-weight="700" fill="#1f5fbf">02</tspan> Nguyên lý đầu tiên:</tspan><tspan x="38" y="372.0">bỏ giả định, dựng lại</tspan></text>
+<rect x="24" y="400" width="208" height="66" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="38" font-size="12.5" fill="#1d2433"><tspan x="38" y="429.0"><tspan font-weight="700" fill="#1f5fbf">03</tspan> Trí óc biết chơi:</tspan><tspan x="38" y="446.0">tò mò, chán, người ngoài</tspan></text>
+<rect x="24" y="474" width="208" height="66" rx="8" fill="#fff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="38" font-size="12.5" fill="#1d2433"><tspan x="38" y="503.0"><tspan font-weight="700" fill="#1f5fbf">04</tspan> Moonshot: ý lớn trước,</tspan><tspan x="38" y="520.0">rồi làm phần khó nhất</tspan></text>
+<rect x="252" y="252" width="208" height="92" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="266" font-size="12.5" fill="#1d2433"><tspan x="266" y="285.5"><tspan font-weight="700" fill="#0f766e">05</tspan> Đặt lại câu hỏi:</tspan><tspan x="266" y="302.5">hỏi chiến lược, không</tspan><tspan x="266" y="319.5">chỉ hỏi chiến thuật</tspan></text>
+<rect x="252" y="352" width="208" height="92" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="266" font-size="12.5" fill="#1d2433"><tspan x="266" y="385.5"><tspan font-weight="700" fill="#0f766e">06</tspan> Tìm cách làm mình sai:</tspan><tspan x="266" y="402.5">giả thuyết, steel man,</tspan><tspan x="266" y="419.5">người bất đồng</tspan></text>
+<rect x="252" y="452" width="208" height="92" rx="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="266" font-size="12.5" fill="#1d2433"><tspan x="266" y="485.5"><tspan font-weight="700" fill="#0f766e">07</tspan> Thử như khi bay:</tspan><tspan x="266" y="502.5">mô phỏng thật, tìm</tspan><tspan x="266" y="519.5">điểm gãy của hệ thống</tspan></text>
+<rect x="480" y="252" width="208" height="140" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<text x="494" font-size="12.5" fill="#1d2433"><tspan x="494" y="301.0"><tspan font-weight="700" fill="#b45309">08</tspan> Học nhanh, không chỉ</tspan><tspan x="494" y="318.0">thất bại nhanh: đánh giá</tspan><tspan x="494" y="335.0">theo đầu vào, hỏi điều gì</tspan><tspan x="494" y="352.0">sai và điều gì đúng</tspan></text>
+<rect x="480" y="400" width="208" height="140" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<text x="494" font-size="12.5" fill="#1d2433"><tspan x="494" y="449.0"><tspan font-weight="700" fill="#b45309">09</tspan> Thành công che lỗi:</tspan><tspan x="494" y="466.0">premortem, ghi lại near</tspan><tspan x="494" y="483.0">miss, tìm nguyên nhân</tspan><tspan x="494" y="500.0">sâu thay vì bề mặt</tspan></text>
+<rect x="24" y="572" width="208" height="170" rx="8" fill="#f4f6fa" stroke="#1d2433" stroke-width="1.5"/>
+<text x="38" y="596" font-size="13.5" font-weight="700" fill="#1d2433">Công cụ cần nhớ</text>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="620">Premortem (ch. 09)</tspan></text>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="644">Backcasting (ch. 04)</tspan></text>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="668">Steel man (ch. 06)</tspan></text>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="692">Kill-the-company (ch. 02)</tspan></text>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="716">Test as you fly (ch. 07)</tspan></text>
+<rect x="252" y="572" width="208" height="170" rx="8" fill="#f4f6fa" stroke="#1d2433" stroke-width="1.5"/>
+<text x="266" y="596" font-size="13.5" font-weight="700" fill="#1d2433">Chuyện tiêu biểu</text>
+<text x="266" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="266" y="620">Falcon 1 hỏng ba lần,</tspan><tspan x="266" y="636">lần bốn đạt (ch. 08)</tspan></text>
+<text x="266" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="266" y="660">Challenger, Columbia:</tspan><tspan x="266" y="676">rủi ro thành quen (ch. 09)</tspan></text>
+<text x="266" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="266" y="700">Hai xe tự hành thay vì</tspan><tspan x="266" y="716">một chiếc (ch. 05)</tspan></text>
+<rect x="480" y="572" width="208" height="170" rx="8" fill="#f4f6fa" stroke="#1d2433" stroke-width="1.5"/>
+<text x="494" y="596" font-size="13.5" font-weight="700" fill="#1d2433">Lưu ý của chính tác giả</text>
+<text x="494" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="494" y="620">Occam không phải luật</tspan><tspan x="494" y="636">đúng mọi lúc (ch. 02)</tspan></text>
+<text x="494" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="494" y="660">Đừng tôn vinh thất bại</tspan><tspan x="494" y="676">bằng khẩu hiệu (ch. 08)</tspan></text>
+<text x="494" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="494" y="700">An toàn thêm có thể</tspan><tspan x="494" y="716">khiến ta liều hơn (ch. 09)</tspan></text>
+<text x="24" y="774" font-size="13.5" font-weight="700" fill="#1d2433">Dùng ngay</text>
+<rect x="24" y="784" width="160" height="62" rx="8" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+<text x="38" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="38" y="811">Viết premortem</tspan><tspan x="38" y="828">trước khi ra mắt</tspan></text>
+<rect x="192" y="784" width="160" height="62" rx="8" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+<text x="206" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="206" y="811">Hỏi: ai sẽ không</tspan><tspan x="206" y="828">đồng ý với tôi?</tspan></text>
+<rect x="360" y="784" width="160" height="62" rx="8" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+<text x="374" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="374" y="811">Tập phỏng vấn thử</tspan><tspan x="374" y="828">với người lạ</tspan></text>
+<rect x="528" y="784" width="160" height="62" rx="8" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+<text x="542" text-anchor="start" font-size="12.5" fill="#1d2433"><tspan x="542" y="811">Mỗi tuần hỏi: mình</tspan><tspan x="542" y="828">đã thất bại ở đâu?</tspan></text>
+<rect x="24" y="868" width="664" height="56" rx="10" fill="#fff" stroke="#1d2433" stroke-width="2.5"/>
+<text x="356" y="902" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">Thành công không phải đích đến: hãy luôn ở Ngày thứ nhất.</text>
+<text x="356" y="948" text-anchor="middle" font-size="11" fill="#5b6578">Nguồn: toàn văn bản epub (Tier C). Chỉ gồm những gì đã đọc trong phiên này.</text>
+</svg>
+    <figcaption>Sơ đồ một trang, dạng sketchnote sạch. Chỉ gồm những gì đã đọc trong phiên này.</figcaption>
+  </figure>
+</main>
+</body>
+</html>
