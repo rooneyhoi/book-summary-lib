@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI-Driven Leader — bản ghi nhớ (Trích giải pháp)</title>
+<!-- Optional web font; remove these three lines for a fully offline file -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6578; --line:#d9dee8; --accent:#1f5fbf; --bg:#ffffff;
+          --font: "Be Vietnam Pro", "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 var(--font); }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1, h2, h3, h4 { line-height: 1.3; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { font-size: 1.05rem; color: var(--muted); margin: 16px 0 4px; }
+  h4 { font-size: 1rem; margin: 14px 0 2px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .step { color: var(--muted); font-style: italic; margin: 0; }
+  .note, .takeaway { border-left: 3px solid var(--accent); padding: 4px 12px; }
+  .note { color: var(--muted); }
+  .takeaway { background:#f4f6fa; }
+  .entry { margin: 0 0 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background:#f4f6fa; }
+  figure { margin: 16px 0; }
+  svg { max-width: 100%; height: auto; }
+  figcaption { color: var(--muted); font-size: .9rem; }
+  .flow { margin: 4px 0; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  .cs { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .88rem; line-height: 1.55; }
+  .cs .t { font-weight: 600; margin-bottom: 4px; }
+  .cs .f { color: var(--ink); }
+  .cs .w { color: var(--muted); margin-top: 4px; }
+  .cs.i .t { color: #0f6e56; }
+  .cs.o .t { color: #534ab7; }
+  .zone { font-weight: 600; margin: 14px 0 6px; }
+  .tn { fill:#e1f5ee; stroke:#0f6e56; stroke-width:.8; }
+  .pu { fill:#eeedfe; stroke:#534ab7; stroke-width:.8; }
+  .gy { fill:#f1efe8; stroke:#5f5e5a; stroke-width:.8; }
+  .zc { fill:none; stroke:#8a93a5; stroke-width:.8; stroke-dasharray:4 4; }
+  .sv-th { font: 600 13px var(--font); fill:#1d2433; }
+  .sv-ts { font: 400 11.5px var(--font); fill:#5b6578; }
+  .sv-tt { font: 600 13px var(--font); fill:#085041; }
+  .sv-tu { font: 400 11.5px var(--font); fill:#0f6e56; }
+  .sv-pt { font: 600 13px var(--font); fill:#3c3489; }
+  .sv-pu { font: 400 11.5px var(--font); fill:#534ab7; }
+  .sv-g { font: 400 11.5px var(--font); fill:#2c2c2a; }
+  .arr { stroke:#5b6578; stroke-width:1.2; fill:none; }
+  @media print {
+    @page { size: A4; margin: 16mm; }   /* print area: 178 × 265 mm */
+    /* Optional page numbers (Chrome and Edge only): add inside @page above
+       @bottom-center { content: counter(page); font: 9pt var(--font); color: #5b6578; } */
+    body { font-size: 11pt; line-height: 1.55; }
+    main { max-width: none; padding: 0; }
+    p { orphans: 3; widows: 3; }        /* no lone lines; do NOT set break-inside:avoid on long paragraphs */
+    h1, h2, h3, h4, .step { break-after: avoid; }
+    li, tr, figure, .takeaway, .note, .cs { break-inside: avoid; }
+    thead { display: table-header-group; }   /* repeat table header on the next page */
+    table { font-size: 10pt; }
+    .takeaway, .note, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    svg { max-width: 100%; max-height: 240mm; height: auto; }
+    .page-diagram { break-before: page; break-after: page; }   /* one-page sketchnote */
+    .chapter-break { break-before: page; }   /* optional: put on an h2 that should start a new page */
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>The AI-Driven Leader: Harnessing AI to Make Faster, Smarter Decisions</h1>
+  <p class="meta">Geoff Woods · 2024 · Trích giải pháp (Solution Extract) · Source tier C · 03/12/2026</p>
+  <p class="note">Tier C: dựng từ toàn văn EPUB. Các khung và phương pháp được vẽ lại theo cách trình bày riêng, bám nội dung của sách. Các chỗ ghi “mình suy ra” là cách đọc của người phân tích, không phải lời của tác giả.</p>
+
+  <h2>Cuốn sách trong một trang</h2>
+  <p>The AI-Driven Leader là sách thực hành về lãnh đạo. Tác giả lập luận rằng nên dùng AI như một đối tác tư duy (Thought Partner) giúp lãnh đạo ra quyết định chiến lược nhanh và tốt hơn, còn lãnh đạo giữ vai người dẫn dắt tư duy (Thought Leader), tức là người đưa bối cảnh và phán đoán. Sách đi qua ba Phần: đổi cách nhìn về lãnh đạo trong thời AI, trở thành người lãnh đạo dùng AI, và xây một tổ chức dùng AI.</p>
+  <p>Giá trị lớn nhất nằm ở các công cụ dùng được ngay: quy trình ra quyết định 7 bước, bảy thành phần của một lời nhắc tốt, ba persona (Interviewer, Communicator, Challenger), đường cong và vòng quay trao quyền AI, rà soát chiến lược theo quý, và năm bước thu hút ủng hộ cho sáng kiến AI. Mình kiểm kê được 18 giải pháp và 4 phần dùng chung.</p>
+  <p>Hai điều nên nhớ khi đọc. Sách dẫn người đọc nhiều lần tới sản phẩm của chính tác giả, nên phần nào mang tính giới thiệu phương pháp. Và hầu hết bằng chứng là lời kể về từng ca, không phải nghiên cứu đối chứng.</p>
+
+  <h2>Khung và phương pháp</h2>
+  <p class="note">Bản rút gọn từ các thẻ ở Phần 2. Mọi mục đều ở Tier C. Nguồn gốc: “của tác giả” nếu sách trình bày như ý của ông; “mượn” kèm tên nguồn nếu sách nêu rõ.</p>
+
+  <h3>Phương pháp và kỹ thuật</h3>
+
+  <h4>Quy trình ra quyết định chiến lược 7 bước · ch. 9 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> một quyết định quan trọng. <em>Cách làm:</em> (1) làm rõ mục tiêu, (2) lập bản đồ người liên quan, (3) thu thập và phân tích thông tin, (4) tìm giải pháp và phương án khác, (5) đánh giá rủi ro, (6) quyết định và lập kế hoạch, (7) triển khai, đánh giá, điều chỉnh. <em>Ví dụ trong sách:</em> ở bước 2, tác giả nhờ AI hỏi từng câu để xác định người duyệt, người tác động và người dùng sớm khi ra một quyết định ở Jindal Steel &amp; Power.</p>
+
+  <h4>Bảy thành phần của một lời nhắc tốt · ch. 4 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi kết quả AI nhạt. <em>Cách làm:</em> mô tả nhiệm vụ; đưa bối cảnh; gán persona; nêu yêu cầu; đặt giới hạn; hỏi vì sao; nhờ AI phỏng vấn từng câu một. Nâng cao: đưa mẫu hoặc ví dụ; viết thành đoạn có tiêu đề. <em>Ví dụ trong sách:</em> Florian Zernstein, CFO Bayer Indonesia, quyết định cách soạn chương trình đào tạo nội bộ trong chưa đầy ba mươi phút.</p>
+
+  <h4>Ba persona: Interviewer, Communicator, Challenger · ch. 5 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi bí ý, chuẩn bị bài trình bày, hoặc duyệt kế hoạch trước khi trình. <em>Cách làm:</em> Interviewer hỏi để rút ý ra; Communicator gói ý thành thông điệp; Challenger chất vấn giả định. <em>Ví dụ trong sách:</em> Adria Campbell, giám đốc doanh thu MALK Organics, dùng Interviewer rồi Communicator để soạn bài đánh giá nhân viên.</p>
+
+  <h4>Khung 3 bước đi từ 0 đến 1 · ch. 14 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi gặp việc mới, chưa biết dùng AI thế nào. <em>Cách làm:</em> nhờ AI phỏng vấn để tìm một việc tuần này; nhờ AI tạo lời nhắc tốt và giải thích; bảo AI chạy lời nhắc đó. <em>Ví dụ trong sách:</em> ba câu lệnh mẫu, không có ca cụ thể.</p>
+
+  <h4>Rà soát chiến lược theo quý · ch. 10 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> mỗi quý. <em>Cách làm:</em> trả lời bằng giấy bút theo bốn động lực (chiến lược, thực thi, con người, công nghệ), nhờ AI phỏng vấn từng câu, rồi nhờ AI nhận xét và nêu việc nên tập trung trong 90 ngày tới. <em>Ví dụ trong sách:</em> một nhóm lãnh đạo dán đầy tường ưu tiên nhưng không ai nói được việc nào quan trọng nhất cho mục tiêu năm.</p>
+
+  <h4>Bốn nền tảng thực thi · ch. 11 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> sau mỗi buổi rà soát, khi kế hoạch không thành việc. <em>Cách làm:</em> đặt mốc 30 ngày; chặn lịch cho các việc đó; dùng ngôn ngữ chung về ưu tiên (khi giao việc hỏi “bạn sẽ nói không với việc gì để nói có việc này?”); làm buổi một-một có cấu trúc. <em>Ví dụ trong sách:</em> Tanner Luster, CEO Primally Pure, rà từng dòng kế hoạch mỗi tháng cùng đội lãnh đạo.</p>
+
+  <h4>Năm bước thu hút sự ủng hộ cho một sáng kiến AI · ch. 13 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi cần được duyệt hoặc được tài trợ. <em>Cách làm:</em> xác định vấn đề; chọn tình huống dùng; lập bản đồ người liên quan; cùng viết giải pháp; dẫn dắt thực thi. <em>Ví dụ trong sách:</em> ba câu hỏi để xác nhận mối lo của người khác (được gì, mặt trái là gì, đi tiếp hay tạm dừng).</p>
+
+  <h4>Quy tắc 20% ưu tiên của vai trò · ch. 12 · của tác giả, mượn ý từ Dan Sullivan và Benjamin Hardy</h4>
+  <p class="entry"><em>Khi nào:</em> khi tuyển người, viết mô tả công việc, giao việc. <em>Cách làm:</em> xác định 20% việc tạo ra 80% kết quả; dùng để kiểm tra ứng viên; lập kế hoạch 90 ngày cho đúng phần đó; mỗi việc giao ra hỏi “ưu tiên hay phân tâm?”. <em>Ví dụ trong sách:</em> VP Vận hành có ba ưu tiên do tác giả định ra.</p>
+
+  <h4>Năm bước cải tiến quy trình của Musk · ch. 12 · mượn từ Elon Musk, qua tiểu sử của Walter Isaacson</h4>
+  <p class="entry"><em>Khi nào:</em> với việc lặp lại và thủ tục thừa, trước khi tự động hóa. <em>Cách làm:</em> hỏi lại mọi yêu cầu; bỏ phần có thể bỏ; đơn giản hóa và tối ưu; tăng tốc; tự động hóa. <em>Ví dụ trong sách:</em> chiếc Tesla Model 3 tác giả thuê, không có nút khởi động và tự giảm tốc khi nhả ga.</p>
+
+  <h4>Ba cách tăng “thinking leverage” · ch. 12 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi nhân viên đẩy việc nghĩ lên sếp. <em>Cách làm:</em> hỏi lại họ trước; đưa đáp án thì nói thêm vì sao; nêu hậu quả khi chuẩn không đạt. <em>Ví dụ trong sách:</em> trợ lý mới được hỏi “bạn nghĩ nên làm gì?” rồi tự nêu hướng giải quyết.</p>
+
+  <h4>Kỹ thuật dùng AI để chất vấn giả định · ch. 6, 8 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi đã có phương án và sắp chốt. <em>Cách làm:</em> phân tích dữ liệu, mô phỏng tình huống, Devil’s Advocate, premortem và postmortem; nhờ AI đề xuất phương án khác thay vì cải thiện ý cũ. <em>Ví dụ trong sách:</em> nhà cung cấp chuẩn bị gặp CEO Whole Foods, nhờ AI đóng vai ông để duyệt bài thuyết trình.</p>
+
+  <h4>Quy tắc mục tiêu: kế hoạch vừa khít mục tiêu là kế hoạch thất bại · ch. 10 · của tác giả</h4>
+  <p class="entry"><em>Khi nào:</em> khi lập kế hoạch năm. <em>Cách làm:</em> nếu mọi mục cộng lại vừa đúng mục tiêu thì nâng lên và thêm đệm; hỏi năm câu về điều phải đúng, nguồn lực, đội, công nghệ và việc phải nói không. <em>Ví dụ trong sách:</em> công ty điện lực từ mục tiêu 725 triệu lên 1 tỷ đô la dòng tiền tự do, cuối năm đạt 828 triệu.</p>
+
+  <h3>Khung và mô hình</h3>
+
+  <h4>Đường cong trao quyền AI (AI Empowerment Curve) · của tác giả</h4>
+  <p class="entry"><em>Cấu trúc (thang bậc):</em> khoảnh khắc bóng đèn → kiểm tra thực tế → có đà → tăng tốc → mở rộng khả năng.</p>
+
+  <h4>Vòng quay trao quyền AI (AI Empowerment Flywheel) · của tác giả</h4>
+  <p class="entry"><em>Cấu trúc (vòng):</em> hỏi “How might AI help me do this?” → nhận ra tình huống dùng → thử với AI → chất lượng lời nhắc quyết định kết quả → quay lại câu hỏi.</p>
+
+  <h4>Đường cong chấp nhận (adoption curve) · mượn từ lý thuyết lan tỏa</h4>
+  <p class="entry"><em>Cấu trúc (bảng):</em> người đổi mới 2,5%; người theo sớm 13,5%; đa số sớm 34%; đa số muộn 34%; người cản trở 16%.</p>
+
+  <h4>Bảng đánh giá mức sẵn sàng AI, kèm ba nguồn giá trị · Phụ lục · của tác giả</h4>
+  <p class="entry"><em>Cấu trúc (bảng):</em> chấm 7 chủ đề từ 1 đến 3; 7–11 điểm: tăng năng suất nhân viên; 12–18: thêm hiệu quả vận hành; 19–21: cân bằng giải pháp cho khách hàng và cho nhân viên. Ba nguồn giá trị: năng suất nhân viên, hiệu quả vận hành, sản phẩm và dịch vụ mới.</p>
+
+  <h4>Bảy rủi ro của AI · ch. 4 · của tác giả</h4>
+  <p class="entry"><em>Cấu trúc (bảng):</em> mất việc, thiên kiến, ảo giác, quyền riêng tư, quan hệ với máy so với với người, từ bỏ vai người dẫn dắt, “ngày tận thế”; mỗi rủi ro có cách quản lý đi kèm.</p>
+
+  <h4>Năm tình huống dùng AI · ch. 5 · của tác giả</h4>
+  <p class="entry"><em>Cấu trúc (bảng):</em> tư duy chiến lược, ra quyết định, soạn nội dung, tạo ý tưởng, phân tích.</p>
+
+  <h4>Bốn phần dùng chung · của tác giả</h4>
+  <p class="entry">Thought Leader – Thought Partner (xuyên suốt); bản đồ người liên quan: người duyệt, người tác động, người bảo trợ, người dùng sớm (ch. 9, 13); bốn động lực tăng trưởng: chiến lược, thực thi, con người, công nghệ (ch. 8, 10); mẫu lời nhắc “phỏng vấn tôi, mỗi lần một câu”.</p>
+
+  <h2 class="chapter-break">Phần 1 — Kiểm kê</h2>
+  <p class="step">BƯỚC 1/5 — Kiểm kê (FIND)</p>
+  <p>Nguồn: Tier C, từ toàn văn EPUB. Sách có <strong>18 giải pháp riêng</strong> và <strong>4 phần dùng chung</strong> ở nhiều chương. Hai giải pháp được tách riêng khi chúng giải quyết vấn đề khác nhau hoặc dẫn tới hành động khác nhau; các biến thể của cùng một việc được gộp. Thứ tự xếp theo mức giải thích được cả cuốn sách và mức được dùng lại ở nhiều chương.</p>
+
+  <h3>Bốn phần dùng chung</h3>
+  <table>
+    <thead><tr><th>Phần chung</th><th>Nội dung</th><th>Chương</th><th>Nguồn gốc</th></tr></thead>
+    <tbody>
+      <tr><td>Thought Leader – Thought Partner (người dẫn dắt tư duy – đối tác tư duy)</td><td>Bạn cung cấp bối cảnh và phán đoán, AI đóng vai đối tác tư duy, quyết định cuối thuộc về bạn</td><td>1 trở đi, lặp ở hầu hết chương</td><td>của tác giả</td></tr>
+      <tr><td>Bản đồ người liên quan</td><td>Bốn nhóm: người duyệt (Decision-Makers), người tác động (Influencers), người bảo trợ (Champions), người dùng sớm (Early Adopters)</td><td>9, dùng lại ở 13</td><td>của tác giả</td></tr>
+      <tr><td>Bốn động lực tăng trưởng</td><td>Chiến lược, thực thi, con người, công nghệ</td><td>8, dùng lại ở 10</td><td>của tác giả</td></tr>
+      <tr><td>Mẫu lời nhắc “phỏng vấn tôi, mỗi lần một câu”</td><td>Nhờ AI hỏi mình từng câu một rồi mới làm việc; cũng là một trong bảy thành phần của lời nhắc tốt</td><td>3, 4, 5 và nhiều chương sau</td><td>của tác giả</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Mười tám giải pháp</h3>
+  <table>
+    <thead><tr><th>#</th><th>Giải pháp</th><th>Nguồn gốc</th><th>Vấn đề nó giải quyết</th><th>Chương</th><th>Dạng hình</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Quy trình ra quyết định chiến lược 7 bước</td><td>của tác giả</td><td>Quyết định dựa vào trực giác hoặc quyền lực, bỏ sót người liên quan và rủi ro</td><td>9</td><td>Lưu đồ</td></tr>
+      <tr><td>2</td><td>Bảy thành phần của một lời nhắc (prompt) tốt, kèm hai thành phần nâng cao</td><td>của tác giả</td><td>Kết quả AI nhạt vì cách nói chuyện với AI còn mơ hồ</td><td>4</td><td>Danh sách kiểm</td></tr>
+      <tr><td>3</td><td>Ba persona: Interviewer, Communicator, Challenger (gộp cả các vai mô phỏng như thành viên hội đồng, khách hàng, huấn luyện viên điều hành)</td><td>của tác giả</td><td>Không biết nhờ AI việc gì khi suy nghĩ chiến lược</td><td>5 (và 6, 8)</td><td>Bảng “nếu–thì”</td></tr>
+      <tr><td>4</td><td>Đường cong trao quyền AI (AI Empowerment Curve), 5 giai đoạn</td><td>của tác giả</td><td>Bỏ cuộc ở giai đoạn thất vọng, không biết mình đang ở đâu</td><td>3 (dùng lại ở 12)</td><td>Thang bậc</td></tr>
+      <tr><td>5</td><td>Vòng quay trao quyền AI (AI Empowerment Flywheel)</td><td>của tác giả</td><td>Không biết tạo đà để đi từ 0 đến 1</td><td>14</td><td>Sơ đồ vòng</td></tr>
+      <tr><td>6</td><td>Khung 3 bước đi từ 0 đến 1 trong mọi tình huống</td><td>của tác giả</td><td>Không biết dùng AI cho việc cụ thể của tuần này</td><td>14</td><td>Lưu đồ</td></tr>
+      <tr><td>7</td><td>Rà soát chiến lược theo quý</td><td>của tác giả</td><td>Mải việc tác nghiệp, mất thấy mục tiêu lớn</td><td>10</td><td>Bảng</td></tr>
+      <tr><td>8</td><td>Bốn nền tảng thực thi</td><td>của tác giả</td><td>Kế hoạch hay nhưng không thành việc làm</td><td>11</td><td>Bảng (nền tảng và lỗi thường gặp)</td></tr>
+      <tr><td>9</td><td>Năm bước thu hút sự ủng hộ cho một sáng kiến AI</td><td>của tác giả</td><td>Ý tưởng dùng AI không được duyệt hoặc không ai dùng</td><td>13</td><td>Lưu đồ</td></tr>
+      <tr><td>10</td><td>Đường cong chấp nhận (adoption curve), 5 nhóm người</td><td>mượn từ lý thuyết lan tỏa (diffusion theory)</td><td>Triển khai AI cho cả tổ chức cùng lúc</td><td>3 (nhắc lại ở 13)</td><td>Bảng</td></tr>
+      <tr><td>11</td><td>Bảng đánh giá mức sẵn sàng AI, kèm ba nguồn giá trị của AI</td><td>của tác giả</td><td>Không biết tổ chức nên bắt đầu từ đâu</td><td>Phụ lục (và 4)</td><td>Bảng và cây quyết định</td></tr>
+      <tr><td>12</td><td>Quy tắc 20% ưu tiên của vai trò</td><td>của tác giả, mượn ý từ Dan Sullivan và Benjamin Hardy</td><td>Giao việc dàn trải, người giỏi bị lãng phí</td><td>12</td><td>Quy tắc “nếu–thì”</td></tr>
+      <tr><td>13</td><td>Năm bước cải tiến quy trình của Musk</td><td>mượn từ Elon Musk (qua tiểu sử do Walter Isaacson viết)</td><td>Tự động hóa những việc đáng ra không nên tồn tại</td><td>12</td><td>Lưu đồ</td></tr>
+      <tr><td>14</td><td>Ba cách tăng “thinking leverage” của đội</td><td>của tác giả</td><td>Nhân viên đẩy việc suy nghĩ lên sếp</td><td>12</td><td>Quy tắc “nếu–thì”</td></tr>
+      <tr><td>15</td><td>Kỹ thuật dùng AI để chất vấn giả định (bốn kỹ thuật, quy tắc rút từ ca EMC, tiêu chí câu hỏi hay)</td><td>của tác giả; tên các thiên kiến là kiến thức chung</td><td>Thiên kiến làm hỏng quyết định, AI lại khuếch đại thiên kiến</td><td>6 (và 8)</td><td>Bảng</td></tr>
+      <tr><td>16</td><td>Bảy rủi ro của AI và cách quản lý</td><td>của tác giả</td><td>Dùng AI mà không kiểm soát được sai lệch, ảo giác, quyền riêng tư</td><td>4</td><td>Bảng</td></tr>
+      <tr><td>17</td><td>Quy tắc mục tiêu: kế hoạch vừa khít mục tiêu là kế hoạch thất bại</td><td>của tác giả</td><td>Đặt mục tiêu theo những gì tưởng mình làm được</td><td>10</td><td>Quy tắc “nếu–thì”</td></tr>
+      <tr><td>18</td><td>Năm tình huống dùng AI ngay hôm nay</td><td>của tác giả</td><td>Không biết dùng AI vào việc nào trước</td><td>5</td><td>Bảng</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Phần không đưa vào</h3>
+  <ul>
+    <li>Các biến thể mô phỏng (Devil’s Advocate ở chương 6, thành viên hội đồng ở chương 8) được gộp vào thẻ 3 và 15 vì cùng một việc. Đây là cách đọc của người phân tích.</li>
+    <li>Hệ thống thưởng ở Jindal Steel và năm đặc điểm của tư duy chiến lược (chương 8) là ví dụ và mô tả, không có bước làm.</li>
+    <li>AI Thought Partner™ và AI-Driven Leadership Collective™ là sản phẩm của tác giả, không phải công cụ trong sách.</li>
+  </ul>
+
+  <style>h3.card{color:var(--ink);font-size:1.1rem;margin:24px 0 2px}</style>
+  <h2 class="chapter-break">Phần 2 — Thẻ giải pháp</h2>
+  <p class="step">BƯỚC 2/5 — Thẻ giải pháp (DRAW)</p>
+  <p class="note">Các thẻ trỏ về phần dùng chung ở Phần 1 (Thought Leader – Thought Partner, bản đồ người liên quan, bốn động lực, mẫu “phỏng vấn tôi, mỗi lần một câu”) thay vì nhắc lại.</p>
+
+  <h3 class="card">Thẻ 1. Quy trình ra quyết định chiến lược 7 bước — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> giúp bạn ra một quyết định quan trọng mà không bỏ sót vấn đề thật, người liên quan và rủi ro.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> mỗi bước chặn một lỗi quen thuộc: nhầm triệu chứng với vấn đề, chỉ hỏi người mình cần xin duyệt, ôm lấy ý tưởng đầu tiên, quá lạc quan, và gắn cái tôi với quyết định thay vì kết quả.</p>
+  <p class="flow"><strong>Cấu trúc:</strong> Làm rõ mục tiêu → Lập bản đồ người liên quan → Thu thập và phân tích thông tin → Tìm giải pháp và phương án khác → Đánh giá rủi ro → Quyết định và lập kế hoạch → Giao kết quả</p>
+  <p class="entry"><strong>Các bước:</strong></p>
+  <ol>
+    <li>Làm rõ mục tiêu: đó là vấn đề gốc, và khớp với mục tiêu của bạn.</li>
+    <li>Lập bản đồ người liên quan, kể cả người tác động và người dùng sớm.</li>
+    <li>Thu thập và phân tích thông tin từ các nguồn tách rời nhau.</li>
+    <li>Tìm thêm phương án, nhất là phương án không hiển nhiên.</li>
+    <li>Đánh giá rủi ro, gồm hệ quả bậc hai.</li>
+    <li>Quyết định và lập kế hoạch triển khai.</li>
+    <li>Triển khai, đánh giá, điều chỉnh để ra kết quả.</li>
+  </ol>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng cho quyết định quan trọng. Với việc nhỏ, dễ đảo ngược thì bảy bước là quá nặng (mình suy ra, sách không nói).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> chỉ hỏi vài lãnh đạo cần phê duyệt mà bỏ người dùng sớm; coi một giải pháp là <em>giải pháp</em>; coi quyết định là thành tích thay vì một giả thuyết cần kiểm chứng.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách đưa ra khung và lời nhắc cho từng bước, nhưng chưa có bằng chứng so sánh kết quả khi dùng và không dùng khung.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> ở bước 2, tác giả dùng lời nhắc nhờ AI hỏi từng câu để xác định người duyệt, người tác động và người dùng sớm khi ra một quyết định ở Jindal Steel &amp; Power, trình bày kết quả dạng bảng.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> quyết định là một giả thuyết, kết quả mới cho biết nó đúng hay sai.</p>
+
+  <h3 class="card">Thẻ 2. Bảy thành phần của một lời nhắc tốt — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> viết lời nhắc để AI cho kết quả dùng được ngay từ đầu.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> AI không có bối cảnh của bạn, và chất lượng lời nhắc quyết định chất lượng kết quả, giống như giao việc cho người khác. Tác giả ví lời nhắc như công thức nấu ăn.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> danh sách kiểm 7 thành phần, thêm 2 thành phần nâng cao.</p>
+  <ol>
+    <li>Mô tả nhiệm vụ rõ như khi giao việc cho nhân viên.</li>
+    <li>Đưa bối cảnh, càng nhiều càng tốt.</li>
+    <li>Gán một persona để có góc nhìn từ ngoài vào.</li>
+    <li>Nêu yêu cầu: giọng điệu, độ dài, định dạng, thứ tự ưu tiên.</li>
+    <li>Đặt giới hạn: điều AI không được làm.</li>
+    <li>Hỏi vì sao, để hiểu lý do của lời khuyên.</li>
+    <li>Nhờ AI phỏng vấn bạn, từng câu một.</li>
+  </ol>
+  <p class="entry"><em>Nâng cao:</em> đưa mẫu hoặc ví dụ có sẵn; viết thành đoạn, có tiêu đề như #YOUR TASK#.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi kết quả nhạt hoặc kém hơn tự làm. Không phải lời nhắc nào cũng cần đủ bảy (mình suy ra).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> viết một khối chữ dài; mong AI dẫn dắt rồi dán nguyên kết quả.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> danh sách đến từ thực hành của tác giả, chưa có thử nghiệm đối chứng.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> Florian Zernstein, CFO Bayer Indonesia, cân nhắc dùng AI soạn chương trình đào tạo nội bộ. Lời nhắc có bối cảnh và vai trò cho AI, rồi một lượt Challenger, giúp ông quyết định trong chưa đầy ba mươi phút thay vì nhiều tuần.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> bạn nói rõ đến đâu thì AI giúp được đến đó.</p>
+
+  <h3 class="card">Thẻ 3. Ba persona: Interviewer, Communicator, Challenger — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biết nhờ AI việc gì khi suy nghĩ chiến lược.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả cho rằng ta khó thấy giới hạn của mình khi đang ở trong chiếc hộp. Mỗi persona kéo ra một việc mà người suy nghĩ một mình hay làm dở: nói ra ý, gói ý lại, thử ý.</p>
+  <table>
+    <thead><tr><th>Persona</th><th>Việc</th><th>Dùng cho</th></tr></thead>
+    <tbody>
+      <tr><td>Interviewer (người phỏng vấn)</td><td>Hỏi từng câu để rút ý bạn chưa biết mình có</td><td>Lên ý tưởng, chuẩn bị tuyển dụng</td></tr>
+      <tr><td>Communicator (người truyền đạt)</td><td>Biến ý phức tạp thành thông điệp ngắn, rõ</td><td>Bài thuyết trình, thông điệp khủng hoảng, đánh giá nhân viên</td></tr>
+      <tr><td>Challenger (người thử thách)</td><td>Chất vấn giả định, soi điểm mù</td><td>Duyệt kế hoạch trước khi trình hội đồng</td></tr>
+    </tbody>
+  </table>
+  <p class="entry">Các vai mô phỏng (thành viên hội đồng, khách hàng, huấn luyện viên) cùng một cách làm.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng trước khi trình bày hay quyết định. Challenger là công cụ, không phải người quyết định.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> AI thường chỉ đạt khoảng 50–60% chất lượng cần; đừng nhường vai Thought Leader.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> các ví dụ là lời kể của người dùng; con số AI đoán đúng 91% câu hỏi của hội đồng là một ca do Greg Shove kể lại.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> Adria Campbell, giám đốc doanh thu MALK Organics, để AI phỏng vấn mình khoảng năm phút rồi soạn bài đánh giá nhân viên và email. Kết quả đạt khoảng 90%, cô chỉ chỉnh vài chỗ.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> phỏng vấn để lấy ý ra, truyền đạt để gói ý lại, thử thách để kiểm ý.</p>
+
+  <h3 class="card">Thẻ 4. Đường cong trao quyền AI (AI Empowerment Curve) — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> cho bạn biết mình đang ở đâu trên hành trình dùng AI và cần làm gì để lên bậc tiếp theo.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả cho rằng cảm giác thất vọng ở giữa đường là chuyện bình thường. Nó không báo hiệu AI vô dụng, mà báo hiệu bạn chưa học cách nói chuyện với AI.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> điểm xuất phát, rồi năm bậc.</p>
+  <ol>
+    <li><strong>Khoảnh khắc bóng đèn (lightbulb moment):</strong> AI biến một việc quen thuộc thành trải nghiệm đáng ngạc nhiên. Cách tạo: chọn một việc tuần này cần Thought Partner, nhờ AI phỏng vấn bạn.</li>
+    <li><strong>Kiểm tra thực tế (reality check):</strong> kết quả nhạt, bạn muốn quay về cách cũ. Cách qua: học viết lời nhắc tốt hơn; tác giả tự cam kết dùng AI mười giờ trong một tháng.</li>
+    <li><strong>Có đà (building momentum):</strong> mở rộng sang nhiều việc, tò mò hơn là kỳ vọng.</li>
+    <li><strong>Tăng tốc (accelerating progress):</strong> dành giờ cố định cho việc cần suy nghĩ kỹ nhất, thử dùng AI cho quyết định chiến lược.</li>
+    <li><strong>Mở rộng khả năng (expanding what’s possible):</strong> giúp người khác và quy trình trở nên dùng AI.</li>
+  </ol>
+  <p class="entry">Từ bậc 3, bạn kéo thêm người khác cùng đi.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng để tự định vị và để dẫn đội. Không dùng làm thước đo đánh giá nhân viên (mình suy ra).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> dừng lại ở bậc 2 và kết luận AI không hợp với mình.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> năm giai đoạn đến từ kinh nghiệm của tác giả, không kèm số liệu.</p>
+  <p class="entry"><strong>Ví dụ trong sách (chương 12):</strong> một giám đốc có nhân viên giỏi nhưng gây hại văn hóa. AI hỏi một câu: “Bạn dường như đã biết mình nên làm gì, bạn đang sợ điều gì?” Trong chưa đầy năm phút bà tự quyết định, và đó là khoảnh khắc bóng đèn của bà.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> thất vọng ở bậc 2 là điều kiện của bậc 3.</p>
+
+  <h3 class="card">Thẻ 5. Vòng quay trao quyền AI (AI Empowerment Flywheel) — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> cho bạn một thói quen đơn giản để tạo đà từ 0 đến 1.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> thói quen hỏi tạo ra nhận thức về chỗ có thể dùng AI, nhận thức dẫn tới hành động, và chất lượng lời nhắc quyết định kết quả. Kết quả tốt thúc bạn hỏi lần nữa, nên vòng quay nhanh dần. Tác giả nói ông phỏng vấn hơn 200 lãnh đạo: tất cả tin AI là tương lai, nhưng chưa tới 5% đã làm gì.</p>
+  <p class="flow"><strong>Cấu trúc (vòng):</strong> Hỏi “How might AI help me do this?” → nhận ra tình huống dùng → thử với AI → chất lượng lời nhắc quyết định chất lượng kết quả → quay lại câu hỏi</p>
+  <p class="entry"><strong>Các bước:</strong> mỗi vòng chỉ đổi hai thứ: dùng cho việc nào, và nói với AI tốt đến đâu.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng ngay từ ngày đầu. Sách nhấn mạnh đơn giản không có nghĩa là dễ, nhất là khi kéo cả tổ chức đi.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> tưởng một lần thử kém là hết; lời nhắc nghèo thì kết quả nghèo.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> con số 200 người và 5% do tác giả nêu, không có phương pháp khảo sát.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> sách đi qua từng vòng: lần đầu có bóng đèn, lần hai gặp kiểm tra thực tế vì chưa biết nói với AI, lần ba dùng thành phần tốt nên có đà, về sau mở rộng sang quyết định, nội dung, phân tích.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> cứ hỏi lại câu hỏi đó, vòng quay sẽ lo phần còn lại.</p>
+
+  <h3 class="card">Thẻ 6. Khung 3 bước đi từ 0 đến 1 trong mọi tình huống — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> dùng AI cho một việc mới mà chưa biết bắt đầu từ đâu.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> thay vì tự nghĩ ra lời nhắc, bạn nhờ AI tìm chỗ nó giúp được, viết lời nhắc cho bạn rồi giải thích cách viết, nên vừa có kết quả vừa học được.</p>
+  <p class="flow"><strong>Cấu trúc:</strong> Nhờ AI phỏng vấn bạn → nhờ AI viết lời nhắc tốt và giải thích → bảo AI chạy lời nhắc đó</p>
+  <ol>
+    <li>Nhờ AI phỏng vấn từng câu để tìm một việc của tuần này mà nó giúp được.</li>
+    <li>Nhờ AI tạo lời nhắc chất lượng cho việc đó, kèm lý do cấu trúc như vậy.</li>
+    <li>Bảo AI thực hiện lời nhắc, rồi nhận xét điều thích và không thích để nó chỉnh.</li>
+  </ol>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng ở giai đoạn đầu và khi sang việc lạ. Khi đã quen, tự viết lời nhắc theo thẻ 2 có thể nhanh hơn (mình suy ra).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> coi lượt trả lời đầu là bản cuối; sách nói kết quả đầu có thể đúng hướng nhưng chưa đủ.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách không kể ca cụ thể nào cho khung này, chỉ đưa ba câu lệnh mẫu.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> ba câu lệnh mẫu, theo thứ tự: phỏng vấn để tìm việc, tạo lời nhắc kèm giải thích, thực hiện lời nhắc.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> bạn không cần biết viết lời nhắc trước, AI có thể dạy bạn ngay trong lúc làm.</p>
+
+  <h3 class="card">Thẻ 7. Rà soát chiến lược theo quý — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> ngồi lại mỗi quý để thấy kế hoạch của mình có còn đúng hướng không và quý tới nên tập trung vào đâu.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> khi mải việc tác nghiệp, ta không còn phân biệt được đâu là ưu tiên, đâu là phân tâm. Rà soát buộc bạn nhìn lại cả bốn động lực cùng lúc, nên bạn chỉnh được kế hoạch khi thị trường và ưu tiên đổi.</p>
+  <table>
+    <thead><tr><th>Động lực</th><th>Câu hỏi chính</th></tr></thead>
+    <tbody>
+      <tr><td>Chiến lược</td><td>Lợi thế cạnh tranh dài hạn đang xây là gì? Thị trường đổi gì từ lần rà soát trước?</td></tr>
+      <tr><td>Thực thi</td><td>Mục tiêu so với thực tế ra sao? Thêm việc mới thì bỏ việc nào?</td></tr>
+      <tr><td>Con người</td><td>Đúng người, đúng vị trí, đúng việc, đang lớn đúng hướng chưa? Mục tiêu phát triển 90 ngày tới là gì?</td></tr>
+      <tr><td>Công nghệ</td><td>Công nghệ nào giải phóng người của mình? Điểm nghẽn nào nếu gỡ sẽ tăng hiệu quả?</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Các bước:</strong> trả lời bằng giấy bút trước, rồi nhờ AI phỏng vấn từng câu theo bốn động lực, cuối cùng nhờ AI nhận xét chỗ bạn nghĩ chắc và chỗ còn hở, kèm những việc nên tập trung trong 90 ngày tới.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng mỗi quý. Đây không phải cuộc họp tác nghiệp.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> làm hết mọi câu hỏi; tác giả khuyên chọn vài câu, nghĩ sâu, rồi chỉ chốt những việc quan trọng nhất.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> ông nói ít việc trong lịch tuần này đem lại giá trị bằng buổi rà soát, đó là nhận định cá nhân.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> tại một buổi họp ngoài văn phòng, nhóm lãnh đạo dán đầy tường ưu tiên. Khi được hỏi việc nào quan trọng nhất cho mục tiêu năm, không ai trả lời. Hóa ra sản phẩm chủ lực, nơi đem lại phần lớn tăng trưởng, gần như không được lãnh đạo chú ý.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> mỗi quý hãy hỏi “việc nào trên tường này giúp ta đạt mục tiêu năm?”</p>
+
+  <h3 class="card">Thẻ 8. Bốn nền tảng thực thi — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biến kế hoạch chiến lược thành việc làm từng tháng, từng tuần.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả cho rằng kế hoạch giống bản đồ, còn thực thi là lên xe và lái. Mỗi nền tảng chặn một chỗ kế hoạch hay trượt: khởi đầu chậm, lịch không có chỗ cho ưu tiên, ưu tiên đổi mà không ai nói rõ việc nào bị bỏ, và các buổi một-một chỉ để báo cáo.</p>
+  <table>
+    <thead><tr><th>Nền tảng</th><th>Lỗi nó chặn</th><th>Cách làm</th></tr></thead>
+    <tbody>
+      <tr><td>Mốc 30 ngày</td><td>Khởi đầu chậm, tưởng còn nhiều thời gian</td><td>Sau mỗi buổi rà soát, ghi rõ tiến độ cần có trong 30 ngày tới</td></tr>
+      <tr><td>Chặn thời gian</td><td>Cam kết chỉ nằm trên giấy</td><td>Xếp lịch cho các việc đó, cân nhắc xem việc nào đã có trên lịch phải nhường chỗ</td></tr>
+      <tr><td>Ngôn ngữ chung về ưu tiên</td><td>Việc mới được thêm vào mà không có việc nào bị bỏ</td><td>Khi giao việc hỏi “bạn sẽ xếp việc này ở đâu so với những việc khác?” hoặc “bạn sẽ nói không với việc gì để nói có việc này?”</td></tr>
+      <tr><td>Buổi một-một có cấu trúc</td><td>Chỉ cập nhật dự án</td><td>Hỏi về trọng tâm tuần này, thách thức và cách hỗ trợ</td></tr>
+    </tbody>
+  </table>
+  <p class="entry">Với sếp giao việc cho bạn: nhận việc, nêu thời điểm giao được, rồi nếu sếp cần nhanh hơn thì nói rõ bạn sẽ hoãn việc nào.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng sau mỗi lần rà soát chiến lược.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> chỉ tìm khoảng trống trên lịch để chèn việc, vì như vậy mọi cuộc hẹn cũ được coi là quan trọng hơn ưu tiên mới.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách nêu tăng trưởng doanh thu của Primally Pure từ 7 lên khoảng 50 triệu đô la trong bốn năm; đó là lời kể của CEO, không có số liệu độc lập.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> Tanner Luster mỗi tháng cùng đội lãnh đạo rà từng dòng kế hoạch, xem tháng trước đã làm gì và tháng tới phải làm gì. Ông nói văn hóa chuyển từ “tử tế với người giỏi” sang đội biết giữ nhau chịu trách nhiệm.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> muốn biết một người có cam kết thật không, hãy xem lịch của họ.</p>
+
+  <h3 class="card">Thẻ 9. Năm bước thu hút sự ủng hộ cho một sáng kiến AI — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> đưa một ý tưởng dùng AI từ cá nhân thành thứ được duyệt, được tài trợ và được dùng.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> AI là công cụ, nên ý tưởng chỉ được duyệt khi gắn với vấn đề kinh doanh. Tác giả tin rằng người đồng tác giả giải pháp sẽ thấy mình có phần, vì “tác giả là chủ sở hữu”.</p>
+  <p class="flow"><strong>Cấu trúc:</strong> Xác định vấn đề → Chọn tình huống dùng → Lập bản đồ người liên quan → Cùng viết giải pháp → Dẫn dắt thực thi</p>
+  <ol>
+    <li>Xác định vấn đề: mục tiêu của tổ chức, điều đang cản trở, và người quyết định quan tâm gì.</li>
+    <li>Chọn tình huống dùng: có tạo tác động không, có chắc thắng nhanh không, tốc độ ra giá trị, rủi ro nếu thất bại.</li>
+    <li>Lập bản đồ người liên quan: bạn không cần đường dây trực tiếp tới người quyết định, chỉ cần một người bảo trợ có đường dây đó.</li>
+    <li>Cùng viết giải pháp: tới một người trước, nêu vấn đề và cách AI có thể giúp, mời họ cùng viết.</li>
+    <li>Dẫn dắt thực thi: ai có ý tưởng thì giữ vai người cầm lái.</li>
+  </ol>
+  <p class="entry">Đi kèm: tạo từng khoảnh khắc bóng đèn cho người khác, xác nhận mối lo của họ trước khi trả lời.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi cần ngân sách hoặc sự cho phép. Không cần làm đủ năm bước cho thử nghiệm cá nhân (mình suy ra).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> tranh cãi với người lo lắng thay vì ghi nhận mối lo; bỏ qua nhóm chiếm tới khoảng 84% nhân sự chưa hào hứng ban đầu.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> tác giả không kể một ca trọn vẹn cho khung này, chủ yếu đưa câu hỏi mẫu. Con số 84% là phép cộng từ thẻ 10.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> ba câu hỏi để xác nhận mối lo: bạn có thể được gì, mặt trái là gì, và nên đi tiếp để đánh giá hay tạm dừng.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> bắt đầu từ vấn đề, mời người cần ủng hộ cùng viết, rồi mới nói đến công cụ.</p>
+
+  <h3 class="card">Thẻ 10. Đường cong chấp nhận (adoption curve) — mượn từ lý thuyết lan tỏa (diffusion theory) · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biết trong tổ chức ai sẽ dùng AI trước, ai sau, và nên làm gì với từng nhóm.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả nhắc rằng không ai chấp nhận thay đổi cùng một tốc độ, nên mục tiêu không phải kéo mọi người cùng lúc mà là đi từng nhóm một, bắt đầu từ nhóm sẵn sàng nhất.</p>
+  <table>
+    <thead><tr><th>Nhóm</th><th>Tỷ lệ</th><th>Đặc điểm</th><th>Việc của lãnh đạo</th></tr></thead>
+    <tbody>
+      <tr><td>Innovators (người đổi mới)</td><td>2,5%</td><td>Hào hứng, chịu được giai đoạn đầu</td><td>Để họ đặt nền cho cách làm tốt</td></tr>
+      <tr><td>Early Adopters (người theo sớm)</td><td>13,5%</td><td>Nối nhóm đầu với số đông, tạo năng lượng</td><td>Cùng họ chia sẻ cách làm và ăn mừng thành quả</td></tr>
+      <tr><td>Early Majority (đa số sớm)</td><td>34%</td><td>Hợp lý, cần bằng chứng AI có giá trị</td><td>Cho họ thấy bằng chứng; có nhóm này là đạt “khối lượng tới hạn”</td></tr>
+      <tr><td>Late Majority (đa số muộn)</td><td>34%</td><td>Hoài nghi, chỉ theo khi AI thành cách làm quen thuộc</td><td>Chọn: coi AI là chuẩn mực hay chỉ là gợi ý</td></tr>
+      <tr><td>Laggards (người cản trở)</td><td>16%</td><td>Chống đổi mới, chỉ theo khi hết lựa chọn</td><td>Như trên</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Các bước:</strong> làm cho nhóm đầu có giá trị, dùng câu chuyện của họ thu hút nhóm kế tiếp; khi nhóm đa số sớm đã theo, bạn đã có một nửa số người. Với hai nhóm cuối, nếu coi AI là chuẩn mực thì nói rõ, hỗ trợ nhiều và giữ chuẩn.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi triển khai AI cho cả đội. Với nhóm vài người, các tỷ lệ này ít ý nghĩa (mình suy ra).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> kỳ vọng mọi người theo ngay; làm người có nỗi sợ thấy mình sai thay vì thừa nhận điều bạn chưa biết.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> các tỷ lệ là của lý thuyết lan tỏa chung. Sách không đưa bằng chứng rằng việc dùng AI trong doanh nghiệp tuân theo đúng đường cong này.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> không có ca cụ thể; tác giả dẫn con số 6/10 công việc hiện nay chưa tồn tại năm 1940 để trấn an người lo mất việc.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> đi từng nhóm một, bắt đầu từ nhóm đã sẵn lòng.</p>
+
+  <h3 class="card">Thẻ 11. Bảng đánh giá mức sẵn sàng AI (kèm ba nguồn giá trị) — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biết tổ chức nên bắt đầu dùng AI ở đâu, và chọn loại dự án nào hợp với mức sẵn sàng hiện tại.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> sách nói mọi tổ chức đều bắt đầu được, vấn đề là bắt đầu ở mức nào. Mỗi mức đi kèm rủi ro riêng, nên lời khuyên khác nhau.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> chấm 7 chủ đề, mỗi chủ đề 1 (thấp), 2 (trung bình) hoặc 3 (cao), cộng lại ra 7–21 điểm. Bảy chủ đề (từ bảng ở Phụ lục): sự ủng hộ của lãnh đạo, khả năng dẫn dắt thay đổi của bạn, nhân lực AI, ngân sách, dữ liệu sẵn dùng, mức sẵn sàng của nhân viên và khách hàng, và “Risk AI Disruption”.</p>
+  <table>
+    <thead><tr><th>Điểm</th><th>Rủi ro chính</th><th>Nên làm</th></tr></thead>
+    <tbody>
+      <tr><td>7–11 (sớm)</td><td>Thiếu ủng hộ, hạ tầng yếu, người liên quan chưa sẵn sàng</td><td>Tăng năng suất nhân viên; đưa AI cho người đổi mới và người theo sớm; thử nghiệm vài dự án; mời chuyên gia</td></tr>
+      <tr><td>12–18 (trung bình)</td><td>Triển khai rời rạc theo phòng ban, không có chiến lược dữ liệu</td><td>Thêm cải thiện hiệu quả vận hành (tìm 2–3 điểm nghẽn); ưu tiên dự án tác động cao, dễ thắng, lợi nhuận nhanh, rủi ro thấp; coi dữ liệu là cốt lõi</td></tr>
+      <tr><td>19–21 (cao)</td><td>Tự mãn, quá tham vọng</td><td>Cân bằng giữa giải pháp cho khách hàng và cho nhân viên; nhân rộng cái đã hiệu quả, bỏ cái không; cải tiến liên tục</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Ba nguồn giá trị của AI:</strong> tăng năng suất nhân viên, cải thiện hiệu quả vận hành, tạo sản phẩm và dịch vụ mới. Lời khuyên chung cho mọi công ty là bắt đầu từ năng suất nhân viên.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng để chọn điểm bắt đầu. Đây là hướng dẫn chung, không phải chẩn đoán.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> nhảy thẳng vào sản phẩm khi chưa đủ điều kiện; ở mức cao thì ôm dự án quá lớn mà chưa kiểm chứng.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách không giải thích chủ đề “Risk AI Disruption” chấm cao nghĩa là rủi ro lớn hay là đã sẵn sàng đối phó; nên hỏi thêm hoặc đọc lại bảng gốc. Ngưỡng điểm là phán đoán của tác giả.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> không có ca cụ thể cho bảng này.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> ai cũng bắt đầu được, và điểm xuất phát an toàn nhất là năng suất của người trong tổ chức.</p>
+
+  <h3 class="card">Thẻ 12. Quy tắc 20% ưu tiên của vai trò — của tác giả, mượn ý từ Dan Sullivan và Benjamin Hardy · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> tăng tác động của mỗi người bằng cách tập trung vào phần việc quyết định kết quả.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả mượn ý từ <em>10x Is Easier Than 2x</em>: bỏ 20% việc có thể nhân đôi tăng trưởng, nhưng muốn tăng gấp mười thì phải bỏ 80%. Ông áp dụng bằng cách coi mô tả công việc không phải danh sách mọi thứ cần làm, mà là 20% việc tạo ra 80% kết quả.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> quy tắc “nếu–thì”.</p>
+  <ul>
+    <li>Nếu bạn mô tả một vai trò: xác định 20% việc của vai trò đó tạo ra 80% kết quả theo mục tiêu công ty.</li>
+    <li>Nếu bạn phỏng vấn: dùng câu hỏi để kiểm tra ứng viên có làm tốt 20% đó không.</li>
+    <li>Nếu có người mới vào: vạch kế hoạch 90 ngày cho đúng 20% đó.</li>
+    <li>Nếu bạn giao một việc: so với 20% của người ấy và hỏi “đây là ưu tiên hay là phân tâm?”</li>
+  </ul>
+  <p class="entry"><strong>Các bước:</strong> năm câu hỏi của tác giả: 20% ưu tiên của công ty năm nay; 20% mà vai trò này phải làm xuất sắc; thế mạnh của người đang giữ vai trò; mình đã dùng đủ thế mạnh ấy chưa; cần đổi gì. Làm cho chính bạn trước.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi viết lại mô tả công việc, giao việc, tuyển người. Phần 80% còn lại xử lý bằng thẻ 13.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> tuyển người rồi giao việc tùy hứng, giống “thuê bác sĩ phẫu thuật đi cắt cỏ”; nghĩ chỉ cần cho nhân viên một tài khoản ChatGPT là tăng gấp mười.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> tỷ lệ 20/80 là kinh nghiệm chung, không phải số đo; sách không đưa dữ liệu rằng mỗi vai trò đều chia đúng như vậy.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> tác giả tuyển một VP Vận hành với ba ưu tiên: biến tầm nhìn thành kế hoạch rồi kết quả; xây và dẫn một đội hiệu suất cao; xây hệ thống để mở rộng mà không làm chậm công ty.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> mỗi việc giao ra đều phải qua câu hỏi “ưu tiên hay phân tâm?”</p>
+
+  <h3 class="card">Thẻ 13. Năm bước cải tiến quy trình của Musk — mượn từ Elon Musk, qua tiểu sử do Walter Isaacson viết · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> giải phóng người khỏi 80% việc giá trị thấp mà không vội tự động hóa những việc đáng ra không nên tồn tại.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả cho rằng nhiều quy trình chỉ tồn tại vì “xưa nay vẫn làm vậy”. Thứ tự năm bước ngăn bạn tối ưu hoặc tự động hóa thứ đáng bỏ ngay từ đầu, nên chỉ khi hết cách bỏ, hết cách đơn giản, hết cách tăng tốc bạn mới tự động hóa.</p>
+  <p class="flow"><strong>Cấu trúc:</strong> Hỏi lại mọi yêu cầu → Bỏ phần có thể bỏ → Đơn giản hóa và tối ưu → Tăng tốc → Tự động hóa</p>
+  <ol>
+    <li>Hỏi lại mọi yêu cầu: nó từ đâu ra, vì sao có, có hợp lý không.</li>
+    <li>Bỏ bất cứ phần nào có thể bỏ. Theo lời kể về Musk, nếu bạn không phải thêm lại khoảng 10% thì bạn chưa cắt đủ sâu.</li>
+    <li>Đơn giản hóa và tối ưu phần còn lại.</li>
+    <li>Tăng tốc để làm cùng lượng việc trong ít thời gian hơn.</li>
+    <li>Tự động hóa, bước cuối cùng.</li>
+  </ol>
+  <p class="entry">Ba câu hỏi mở đầu cho từng việc: nó quan trọng thế nào, nó giúp hay làm ta phân tâm, có thể ngừng làm không.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng cho phần việc lặp lại hoặc thủ tục hay làm theo thói quen. Không dùng để bỏ việc bắt buộc về pháp lý hay an toàn (mình suy ra, sách không nói).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> đi thẳng tới tự động hóa hoặc tối ưu một quy trình lẽ ra không nên có.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> năm quy tắc đến từ tiểu sử của Isaacson, sách không đối chiếu lại với nguồn. Con số 80% và 10% là của Musk cho yêu cầu sản phẩm, tác giả áp dụng sang tác vụ trong tổ chức.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> chiếc Tesla Model 3 tác giả thuê: không có nút khởi động, xe tự giảm tốc khi nhả ga nên ông không chạm phanh suốt hơn hai giờ trong kẹt xe, và xe tự khóa khi bạn đứng gần cửa. Ông coi đó là kết quả của việc hỏi lại những điều xe nào cũng có.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> đừng làm nhanh hơn một việc lẽ ra không nên làm.</p>
+
+  <h3 class="card">Thẻ 14. Ba cách tăng “thinking leverage” của đội — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> để người trong đội tự suy nghĩ trước khi hỏi sếp, thay vì đẩy việc nghĩ lên bạn.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả nói nhân viên hay mang câu hỏi tới sếp vì chính sếp đã tập cho họ như vậy: hỏi thì được trả lời. Ông gọi chuẩn mới là “thinking leverage”: với phần việc trong mô tả công việc, người đó nghĩ cách giải quyết trước rồi mới hỏi. Ông nêu hai lý do chuẩn này thường không có: chỉ có gợi ý chứ không có tiêu chuẩn, và thiếu tin cậy cùng kiên nhẫn.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> quy tắc “nếu–thì”.</p>
+  <ul>
+    <li>Nếu họ hỏi bạn: hỏi lại họ trước (“bạn nghĩ nên làm gì?”). Tác giả kể một người sếp từng dán ba câu hỏi lên cửa phòng: tên bạn là gì, câu hỏi là gì, ba giải pháp bạn nghĩ là gì.</li>
+    <li>Nếu bạn đưa đáp án: nói thêm “đây là lý do mình đề xuất thế này”, để họ học cách nghĩ ở tầm của bạn.</li>
+    <li>Nếu chuẩn không được đáp ứng: nêu hậu quả. Hậu quả không nhất thiết là phạt, có thể chỉ là một cuộc nói chuyện; tăng dần nếu lặp lại, và nếu vẫn không đạt thì xem họ có hợp vai trò không.</li>
+  </ul>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi người đó đủ khả năng nhưng quen hỏi. Khi họ thật sự cần hướng dẫn hoặc vướng chính trị nội bộ thì đưa đáp án kèm lý do.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> giọng bực bội; ông khuyên nói ôn hòa nhưng dứt khoát.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách không có dữ liệu về tác động; chỉ là kinh nghiệm của tác giả.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> khi trợ lý mới lần đầu mang tới một câu hỏi mà bà tự trả lời được, tác giả hỏi “bạn nghĩ nên làm gì?”; bà trình bày hợp lý và được khen, rồi hai bên thống nhất lần sau bà nêu hướng giải quyết trước khi xin ý kiến.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> hỏi nhiều, đáp ít, và luôn nói vì sao khi đã đáp.</p>
+
+  <h3 class="card">Thẻ 15. Kỹ thuật dùng AI để chất vấn giả định — của tác giả (tên các thiên kiến là kiến thức chung) · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> để AI giúp bạn phát hiện giả định sai thay vì củng cố chúng.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả nêu ba thiên kiến hay gặp ở lãnh đạo: thiên kiến xác nhận (chỉ nghe điều ủng hộ mình), thiên kiến neo (bám vào thông tin đầu tiên), ngụy biện chi phí đã chìm (đổ thêm vì đã đầu tư nhiều). AI giúp nếu bạn hỏi đúng cách, còn hỏi sai thì nó khuếch đại thiên kiến.</p>
+  <table>
+    <thead><tr><th>Kỹ thuật</th><th>Cách làm</th><th>Dùng cho</th></tr></thead>
+    <tbody>
+      <tr><td>Phân tích dữ liệu (Analyst)</td><td>Đưa dữ liệu và giả định, nhờ AI xác nhận hoặc bác bỏ</td><td>Kiểm tra dự báo bằng số liệu thật</td></tr>
+      <tr><td>Mô phỏng tình huống</td><td>Nhờ AI nghiên cứu người đối diện rồi đóng vai họ duyệt tài liệu của bạn</td><td>Chuẩn bị gặp đối tác, hội đồng</td></tr>
+      <tr><td>Devil’s Advocate</td><td>Nhờ AI hỏi những câu có thể làm lộ lỗ hổng kế hoạch</td><td>Soi chiến lược trước khi chốt</td></tr>
+      <tr><td>Premortem và postmortem</td><td>Dựng “hội đồng AI” từ hồ sơ từng thành viên, dự đoán phản ứng, sau họp so với thực tế rồi cập nhật</td><td>Họp có người hay chất vấn</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Quy tắc rút ra từ ca EMC:</strong> đừng nhờ AI “làm tốt hơn” ý của bạn, vì nó sẽ ở trong khuôn của ý đó. Hãy đưa ý của bạn rồi nhờ nó đề xuất các phương án khác sáng tạo hơn.</p>
+  <p class="entry"><strong>Tiêu chí câu hỏi hay:</strong> gắn với mục tiêu hoặc vấn đề đang cản trở; rõ và ngắn; kích thích suy nghĩ sâu. Câu hỏi kém thì quá hẹp hoặc quá rộng, dẫn dắt, không liên quan mục tiêu, hoặc không chất vấn giả định.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi bạn đã có một phương án và chuẩn bị chốt. Bạn vẫn là người quyết định.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> nhờ AI cải thiện ý cũ thay vì tìm ý mới.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> ca EMC do Joe Riesberg kể lại, liên quan một nghiên cứu đăng trên Harvard Business Review (tháng 3–4/2024). Sách không đưa chi tiết nghiên cứu. Lời kể về hội đồng AI đoán đúng cũng là ca ẩn danh.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> một nhà cung cấp hàng tiêu dùng chuẩn bị gặp CEO Whole Foods. AI nêu sáu điều ông quan tâm kèm đường dẫn, rồi đóng vai ông xem bài thuyết trình và chỉ ra bài thiếu phần nguồn cung ứng có đạo đức và thương mại công bằng. Cả quá trình chưa tới mười lăm phút.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> hỏi AI đề xuất phương án khác, đừng chỉ nhờ nó chỉnh phương án cũ.</p>
+
+  <h3 class="card">Thẻ 16. Bảy rủi ro của AI và cách quản lý — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biết trước rủi ro của AI và có sẵn cách đối phó, để dùng AI mà vẫn giữ vai người dẫn dắt.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả cho rằng người dẫn dắt phải hiểu rủi ro trước khi mở rộng việc dùng AI. Ông rút ra danh sách này sau lần nhận ra con gái mười tuổi tin AI hoàn toàn khi nó trò chuyện về chuyện ở trường.</p>
+  <table>
+    <thead><tr><th>Rủi ro</th><th>Cách quản lý theo sách</th></tr></thead>
+    <tbody>
+      <tr><td>Mất việc</td><td>Tập trung vào điều trong tầm kiểm soát, xây kỹ năng có giá trị ở mọi nơi; nhắc rằng 6/10 công việc hiện nay chưa có năm 1940</td></tr>
+      <tr><td>Thiên kiến</td><td>Đọc kết quả bằng con mắt phê phán, dùng phán đoán của bạn</td></tr>
+      <tr><td>Ảo giác (hallucination)</td><td>Kiểm tra lại, bảo AI dẫn nguồn hoặc giải thích lập luận</td></tr>
+      <tr><td>Quyền riêng tư</td><td>Mô hình công khai có thể học từ dữ liệu bạn nhập. Quy tắc tác giả dạy con: nếu chấp nhận để nội dung đó bị công bố ra thế giới thì cứ chia sẻ, nếu không thì giữ lại hoặc dùng mô hình có bảo mật tốt</td></tr>
+      <tr><td>Quan hệ với máy so với với người</td><td>Nhớ rằng đó là máy; giữ các cuộc trò chuyện thật với đồng đội và người liên quan</td></tr>
+      <tr><td>Từ bỏ vai người dẫn dắt</td><td>Dùng AI làm đối tác, bạn là người đưa bối cảnh và phán đoán</td></tr>
+      <tr><td>“Ngày tận thế”</td><td>Tác giả nói ông không phải chuyên gia; ông coi công nghệ không tự thiện hay ác, và cho rằng cần có quy định của nhà nước</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng trước khi cho người khác dùng AI hoặc đưa dữ liệu vào. Chương 13 thêm rủi ro pháp lý (một số ngành hạn chế AI) và cách nói chuyện với người lo ngại.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> tin AI vì giọng của nó dịu dàng, tự tin; chia sẻ dữ liệu nhạy cảm vào mô hình công khai.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> sách nói rõ không đưa khuyến nghị công cụ cụ thể vì công nghệ đổi nhanh. Phần “ngày tận thế” chỉ là quan điểm cá nhân.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> trong quán cà phê trước giờ học, tác giả nói với con bốn điều: dữ liệu huấn luyện có thể thiên kiến, AI có thể bịa, đừng nhập thứ không muốn công bố, và máy khác người. Ông chỉ cho con cách bảo AI tự kiểm chứng và dẫn nguồn.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> bảy rủi ro, nhưng cách giữ an toàn quy về một việc: vẫn là bạn quyết định.</p>
+
+  <h3 class="card">Thẻ 17. Quy tắc mục tiêu: kế hoạch vừa khít mục tiêu là kế hoạch thất bại — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> đặt mục tiêu và kế hoạch đủ lớn để sống sót khi kế hoạch va vào thực tế.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> tác giả nói mục tiêu không phải vạch đích mà là chiếc la bàn chỉ bạn có thể trở thành ai. Nếu mục tiêu đặt theo thứ bạn nghĩ làm được thì bạn tự đặt trần cho mình. Và vì không kế hoạch nào đi đúng như dự định, một kế hoạch mà mọi mục đều phải thành công mới đạt mục tiêu là kế hoạch thất bại.</p>
+  <p class="entry"><strong>Cấu trúc:</strong> quy tắc “nếu–thì”.</p>
+  <ul>
+    <li>Nếu mọi mục trong kế hoạch cộng lại vừa đúng mục tiêu: bạn chưa có đệm, hãy nâng mục tiêu hoặc kế hoạch lên.</li>
+    <li>Nếu mục tiêu nghe có vẻ không thể: tạm gác nghi ngờ, hỏi “ta phải trở thành ai để biến kế hoạch này thành kết quả?”</li>
+    <li>Nếu cần ngân sách: vẫn có thể lập ngân sách theo con số thận trọng, nhưng căn chỉnh hành động theo quỹ đạo cao hơn.</li>
+  </ul>
+  <p class="entry"><strong>Các bước:</strong> năm câu hỏi của tác giả: điều gì phải đúng để mục tiêu lớn khả thi; cần thêm nguồn lực nào; đội cần trông thế nào; cần dùng công nghệ ở đâu; hiện đang nói có với việc gì mà phải nói không để tập trung vào chiến lược cao hơn.</p>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng khi lập kế hoạch năm hoặc rà soát chiến lược. Mức đệm tùy loại doanh nghiệp, sách không đưa công thức chung.</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> coi một kế hoạch cộng lại đủ số là chắc thắng; bỏ cuộc khi khoảng cách giữa mục tiêu và thực tế quá rộng.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> chỉ có một ca (ẩn danh) và một kết quả. Sách không bàn trường hợp mục tiêu quá cao làm đội kiệt sức hoặc mất niềm tin; đây là điểm người phân tích thấy sách chưa nói tới.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> một công ty điện lực được hội đồng giao tăng dòng tiền tự do từ 525 triệu lên 725 triệu đô la, với thưởng nếu đạt 850 triệu. Nhóm lãnh đạo dựng được kế hoạch đạt 850 triệu, nhưng tác giả chỉ ra đó là kế hoạch dễ thất bại. CEO đặt mục tiêu 1 tỷ, và cuối năm họ đạt 828 triệu.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> kế hoạch phải có đệm, vì thực tế luôn lệch khỏi kế hoạch.</p>
+
+  <h3 class="card">Thẻ 18. Năm tình huống dùng AI ngay hôm nay — của tác giả · Tier C</h3>
+  <p class="entry"><strong>Mục đích:</strong> biết dùng AI vào việc nào trước để có kết quả sớm.</p>
+  <p class="entry"><strong>Vì sao hiệu quả:</strong> thay vì hỏi “AI làm được gì?”, bạn đổi câu hỏi thành “AI có thể giúp mình việc này thế nào?” và có sẵn năm nhóm việc để thử.</p>
+  <table>
+    <thead><tr><th>Tình huống</th><th>Cách dùng</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+      <tr><td>Tư duy chiến lược</td><td>Ba persona (thẻ 3)</td><td>Bạn vẫn là người dẫn dắt</td></tr>
+      <tr><td>Ra quyết định</td><td>Quy trình 7 bước (thẻ 1); đưa dữ liệu để AI tìm mẫu, rồi thảo luận</td><td>Cân nhắc cả yếu tố ngoài dữ liệu như văn hóa, kỳ vọng của người liên quan</td></tr>
+      <tr><td>Soạn nội dung</td><td>AI viết hoặc chỉnh giọng, bạn xem lại</td><td>AI thường chỉ đạt khoảng 50–60% yêu cầu; đừng dán nguyên văn</td></tr>
+      <tr><td>Tạo ý tưởng</td><td>Thêm ý, tìm ý không hiển nhiên, thu gọn thành danh sách ngắn</td><td>Có ý hay, có ý dở, bạn lọc</td></tr>
+      <tr><td>Phân tích (dữ liệu, nội dung, ý tưởng)</td><td>Tải bảng tính lên và hỏi như với đồng nghiệp; nhờ AI đóng vai nhà đầu tư hay khách hàng để đánh giá</td><td>Giữ yêu cầu trung thực khi chỉnh thông điệp</td></tr>
+    </tbody>
+  </table>
+  <p class="entry"><strong>Dùng khi / không dùng khi:</strong> dùng ở các bậc đầu của thẻ 4. Nếu kết quả kém, trước hết xem lại cách nói chuyện (thẻ 2).</p>
+  <p class="entry"><strong>Lỗi thường gặp:</strong> nhờ AI viết rồi gửi luôn mà không đọc lại.</p>
+  <p class="entry"><strong>Cần kiểm chứng:</strong> các ví dụ là lời kể của người dùng; con số 50–60% là ước lượng của tác giả.</p>
+  <p class="entry"><strong>Ví dụ trong sách:</strong> một CEO muốn nhân đôi doanh thu trong 24 tháng nhờ AI phỏng vấn rồi đề xuất năm chiến lược tăng trưởng. Ba cái tạm được, một cái vô dụng, một cái làm ông bất ngờ vì là điều đáng lẽ đã nhận ra từ đầu.</p>
+  <p class="takeaway"><strong>Để nhớ:</strong> mỗi lần gặp việc, hãy hỏi “AI có thể giúp mình việc này thế nào?” trước khi tự làm.</p>
+
+  <h2 class="chapter-break">Phần 3 — Cách các giải pháp khớp nhau</h2>
+  <p class="step">BƯỚC 3/5 — Cách các giải pháp khớp nhau (DRAW)</p>
+  <p>Bốn vùng xếp theo thứ tự áp dụng, từ việc của một người đến việc của cả tổ chức. Thứ tự này là cách xếp của người phân tích; sách chỉ theo gần đúng, vì Phần 2 của sách nói về cá nhân và Phần 3 về tổ chức. Mọi thẻ đều trỏ về vai Thought Leader – Thought Partner ở nền.</p>
+  <figure>
+<svg viewBox="0 0 680 612" role="img" aria-labelledby="fit-t fit-d"><title id="fit-t">Cách 18 giải pháp khớp nhau</title><desc id="fit-d">Bốn vùng nối tiếp: dùng AI cho chính bạn, nghĩ và quyết định cùng AI, dẫn dắt người và kế hoạch, đưa AI vào tổ chức. Các vòng tròn có chữ cái đánh dấu những thẻ trùng nhau hoặc cần xếp thứ tự.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5b6578" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="zc" x="40" y="20" width="600" height="148" rx="12"/>
+<text class="sv-th" x="56" y="36" dominant-baseline="central">Dùng AI cho chính bạn</text>
+<rect class="tn" x="50" y="54" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="118" y="70" text-anchor="middle" dominant-baseline="central">#18 Tình huống</text>
+<text class="sv-tu" x="118" y="86" text-anchor="middle" dominant-baseline="central">dùng AI hôm nay</text>
+<rect class="tn" x="198" y="54" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="266" y="70" text-anchor="middle" dominant-baseline="central">#2 Lời nhắc</text>
+<text class="sv-tu" x="266" y="86" text-anchor="middle" dominant-baseline="central">7 thành phần</text>
+<rect class="tn" x="346" y="54" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="414" y="70" text-anchor="middle" dominant-baseline="central">#3 Ba persona</text>
+<text class="sv-tu" x="414" y="86" text-anchor="middle" dominant-baseline="central">3 vai cho AI</text>
+<rect class="tn" x="494" y="54" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="562" y="70" text-anchor="middle" dominant-baseline="central">#6 3 bước</text>
+<text class="sv-tu" x="562" y="86" text-anchor="middle" dominant-baseline="central">từ 0 đến 1</text>
+<rect class="tn" x="50" y="110" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="118" y="126" text-anchor="middle" dominant-baseline="central">#4 Đường cong</text>
+<text class="sv-tu" x="118" y="142" text-anchor="middle" dominant-baseline="central">5 giai đoạn</text>
+<rect class="tn" x="198" y="110" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="266" y="126" text-anchor="middle" dominant-baseline="central">#5 Vòng quay</text>
+<text class="sv-tu" x="266" y="142" text-anchor="middle" dominant-baseline="central">thói quen hỏi</text>
+<rect class="tn" x="346" y="110" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="414" y="126" text-anchor="middle" dominant-baseline="central">#16 Rủi ro</text>
+<text class="sv-tu" x="414" y="142" text-anchor="middle" dominant-baseline="central">bảy rủi ro</text>
+<rect class="zc" x="40" y="192" width="600" height="92" rx="12"/>
+<text class="sv-th" x="56" y="208" dominant-baseline="central">Nghĩ và quyết định cùng AI</text>
+<rect class="tn" x="50" y="226" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="118" y="242" text-anchor="middle" dominant-baseline="central">#1 Quyết định</text>
+<text class="sv-tu" x="118" y="258" text-anchor="middle" dominant-baseline="central">7 bước</text>
+<rect class="tn" x="198" y="226" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="266" y="242" text-anchor="middle" dominant-baseline="central">#15 Chất vấn</text>
+<text class="sv-tu" x="266" y="258" text-anchor="middle" dominant-baseline="central">giả định bằng AI</text>
+<rect class="tn" x="346" y="226" width="136" height="44" rx="8"/>
+<text class="sv-tt" x="414" y="242" text-anchor="middle" dominant-baseline="central">#17 Mục tiêu</text>
+<text class="sv-tu" x="414" y="258" text-anchor="middle" dominant-baseline="central">kế hoạch có đệm</text>
+<rect class="zc" x="40" y="306" width="600" height="148" rx="12"/>
+<text class="sv-th" x="56" y="322" dominant-baseline="central">Dẫn dắt người và kế hoạch</text>
+<rect class="pu" x="50" y="340" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="118" y="356" text-anchor="middle" dominant-baseline="central">#7 Rà soát quý</text>
+<text class="sv-pu" x="118" y="372" text-anchor="middle" dominant-baseline="central">4 động lực</text>
+<rect class="pu" x="198" y="340" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="266" y="356" text-anchor="middle" dominant-baseline="central">#8 Thực thi</text>
+<text class="sv-pu" x="266" y="372" text-anchor="middle" dominant-baseline="central">4 nền tảng</text>
+<rect class="pu" x="346" y="340" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="414" y="356" text-anchor="middle" dominant-baseline="central">#12 Việc 20%</text>
+<text class="sv-pu" x="414" y="372" text-anchor="middle" dominant-baseline="central">ưu tiên vai trò</text>
+<rect class="pu" x="494" y="340" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="562" y="356" text-anchor="middle" dominant-baseline="central">#14 Tư duy đội</text>
+<text class="sv-pu" x="562" y="372" text-anchor="middle" dominant-baseline="central">thinking leverage</text>
+<rect class="pu" x="50" y="396" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="118" y="412" text-anchor="middle" dominant-baseline="central">#13 Quy trình</text>
+<text class="sv-pu" x="118" y="428" text-anchor="middle" dominant-baseline="central">5 bước của Musk</text>
+<rect class="zc" x="40" y="476" width="600" height="92" rx="12"/>
+<text class="sv-th" x="56" y="492" dominant-baseline="central">Đưa AI vào tổ chức</text>
+<rect class="pu" x="50" y="510" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="118" y="526" text-anchor="middle" dominant-baseline="central">#11 Sẵn sàng</text>
+<text class="sv-pu" x="118" y="542" text-anchor="middle" dominant-baseline="central">chấm 7–21 điểm</text>
+<rect class="pu" x="198" y="510" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="266" y="526" text-anchor="middle" dominant-baseline="central">#10 Chấp nhận</text>
+<text class="sv-pu" x="266" y="542" text-anchor="middle" dominant-baseline="central">5 nhóm người</text>
+<rect class="pu" x="346" y="510" width="136" height="44" rx="8"/>
+<text class="sv-pt" x="414" y="526" text-anchor="middle" dominant-baseline="central">#9 Ủng hộ</text>
+<text class="sv-pu" x="414" y="542" text-anchor="middle" dominant-baseline="central">5 bước thu hút</text>
+<line class="arr" x1="340" y1="168" x2="340" y2="190" marker-end="url(#ah)"/>
+<line class="arr" x1="340" y1="284" x2="340" y2="304" marker-end="url(#ah)"/>
+<line class="arr" x1="340" y1="454" x2="340" y2="474" marker-end="url(#ah)"/>
+<circle class="gy" cx="482" cy="54" r="8"/><text class="sv-g" x="482" y="54" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="gy" cx="458" cy="54" r="8"/><text class="sv-g" x="458" y="54" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="gy" cx="186" cy="110" r="8"/><text class="sv-g" x="186" y="110" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="gy" cx="334" cy="110" r="8"/><text class="sv-g" x="334" y="110" text-anchor="middle" dominant-baseline="central">A</text>
+<circle class="gy" cx="482" cy="110" r="8"/><text class="sv-g" x="482" y="110" text-anchor="middle" dominant-baseline="central">E</text>
+<circle class="gy" cx="186" cy="226" r="8"/><text class="sv-g" x="186" y="226" text-anchor="middle" dominant-baseline="central">C</text>
+<circle class="gy" cx="334" cy="226" r="8"/><text class="sv-g" x="334" y="226" text-anchor="middle" dominant-baseline="central">B</text>
+<circle class="gy" cx="186" cy="340" r="8"/><text class="sv-g" x="186" y="340" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="gy" cx="334" cy="340" r="8"/><text class="sv-g" x="334" y="340" text-anchor="middle" dominant-baseline="central">D</text>
+<circle class="gy" cx="186" cy="396" r="8"/><text class="sv-g" x="186" y="396" text-anchor="middle" dominant-baseline="central">F</text>
+<circle class="gy" cx="186" cy="510" r="8"/><text class="sv-g" x="186" y="510" text-anchor="middle" dominant-baseline="central">F</text>
+<circle class="gy" cx="482" cy="510" r="8"/><text class="sv-g" x="482" y="510" text-anchor="middle" dominant-baseline="central">C</text>
+<rect class="tn" x="40" y="583" width="14" height="14" rx="3"/><text class="sv-ts" x="62" y="590" dominant-baseline="central">Dùng cho cá nhân</text>
+<rect class="pu" x="190" y="583" width="14" height="14" rx="3"/><text class="sv-ts" x="212" y="590" dominant-baseline="central">Dùng cho tổ chức</text>
+<circle class="gy" cx="353" cy="590" r="8"/><text class="sv-ts" x="370" y="590" dominant-baseline="central">Thẻ trùng hoặc cần xếp thứ tự</text>
+</svg>
+  <figcaption>Hình: 18 giải pháp theo bốn vùng. Chữ cái trong vòng tròn nối các thẻ trùng hoặc cần xếp thứ tự (giải thích bên dưới).</figcaption>
+  </figure>
+
+  <h3>Những chỗ trùng hoặc cần xếp thứ tự</h3>
+  <ul>
+    <li><strong>A: thẻ 4 và 5.</strong> Đường cong cho biết các bậc, vòng quay là câu hỏi đẩy bạn qua các bậc. Hai thẻ nói về cùng một hành trình, nhưng dẫn tới hai hành động khác nhau nên được giữ riêng. Đây là cách đọc của người phân tích.</li>
+    <li><strong>B: thẻ 3 và 15.</strong> Challenger ở thẻ 3 và Devil’s Advocate ở thẻ 15 gần như cùng một việc. Đã gộp ở bước kiểm kê, đây là cách đọc của người phân tích.</li>
+    <li><strong>C: thẻ 1 và 9.</strong> Hai thẻ dùng chung bản đồ người liên quan. Tác giả nói rõ điều này ở chương 13, khi ông quay lại bốn nhóm đã trình bày ở chương 9.</li>
+    <li><strong>D: thẻ 7 và 8.</strong> Hai thẻ dùng chung bốn động lực. Thẻ 8 nối tiếp thẻ 7: sau mỗi buổi rà soát quý bạn đặt các mốc 30 ngày (tác giả nói rõ).</li>
+    <li><strong>E: thẻ 16 với thẻ 3.</strong> Thẻ 16 dặn chỉ nhập vào AI những gì bạn chấp nhận công bố ra ngoài. Nhiều ví dụ ở thẻ 3 lại tải lên bài trình bày hội đồng hay kế hoạch chiến lược. Tác giả có thêm điều kiện là chỉ làm vậy khi mô hình đáp ứng yêu cầu bảo mật hoặc đã có biện pháp riêng tư. Chỗ căng này là nhận xét của người phân tích; điều kiện kèm theo là của tác giả.</li>
+    <li><strong>F: thẻ 11 và 13.</strong> Thẻ 11 gợi ý tìm hai đến ba điểm nghẽn để giải phóng người; thẻ 13 bảo hỏi lại và bỏ trước, tự động hóa sau cùng. Hai thẻ không mâu thuẫn, nhưng nên dùng thẻ 13 trước khi chọn điểm nghẽn để tự động hóa. Đây là cách đọc của người phân tích.</li>
+  </ul>
+
+  <h3>Độ phủ (đối chiếu với toàn văn, Tier C)</h3>
+  <p>Các phần sau của sách không có giải pháp nào bao phủ:</p>
+  <ul>
+    <li>Chương 1: định nghĩa “AI-Driven Leader”, chỉ là khái niệm.</li>
+    <li>Chương 2: các bài học từ Nokia và các cuộc cách mạng công nghệ trước, là nguyên tắc chứ không có bước làm.</li>
+    <li>Chương 4, phần giải thích AI bằng sáu “búp bê” lồng nhau, từ AI tới AGI.</li>
+    <li>Chương 7: ca nghiên cứu và rút ngắn thời gian từ dữ liệu đến quyết định, không có công cụ riêng.</li>
+    <li>Chương 8: hệ thống thưởng ở Jindal Steel, năm đặc điểm của tư duy chiến lược và bảy câu hỏi tự hỏi (chỉ bốn động lực được dùng).</li>
+    <li>Chương 14, phần bốn thách thức phía trước và giới thiệu dịch vụ của tác giả.</li>
+    <li>Kết luận.</li>
+  </ul>
+
+  <h2 class="chapter-break">Phần 4 — Bảng dùng</h2>
+  <p class="step">BƯỚC 4/5 — Bảng dùng (USE)</p>
+  <p>Số thẻ trỏ về Phần 2; các chữ A–F trỏ về Phần 3.</p>
+  <h3>Khi gặp tình huống nào thì dùng gì</h3>
+  <table>
+    <thead><tr><th>Tình huống</th><th>Dùng</th><th>Bắt đầu từ</th></tr></thead>
+    <tbody>
+      <tr><td>Chưa biết dùng AI vào việc gì</td><td>#6 Khung 3 bước (và #5 câu hỏi “How might AI help me do this?”)</td><td>Nhờ AI phỏng vấn từng câu để tìm một việc của tuần này</td></tr>
+      <tr><td>Kết quả AI nhạt, thua tự làm</td><td>#2 Lời nhắc tốt</td><td>Thêm bối cảnh, persona và giới hạn; nhờ AI phỏng vấn bạn</td></tr>
+      <tr><td>Nản giữa chừng, muốn bỏ</td><td>#4 Đường cong</td><td>Nhận ra mình đang ở bậc 2, cam kết một khoảng thời gian dùng đều (tác giả tự cam kết mười giờ trong một tháng)</td></tr>
+      <tr><td>Bí ý, hoặc cần chuẩn bị bài trình bày</td><td>#3 Ba persona</td><td>Chọn Interviewer để rút ý ra, rồi Communicator để gói lại</td></tr>
+      <tr><td>Sắp trình kế hoạch cho hội đồng hay đối tác</td><td>#3 Challenger và #15 mô phỏng</td><td>Nhờ AI nghiên cứu người đối diện rồi đóng vai họ duyệt tài liệu của bạn (kiểm tra bảo mật trước, xem chỗ căng E)</td></tr>
+      <tr><td>Có một quyết định quan trọng</td><td>#1 Quy trình 7 bước</td><td>Bước 1: xác định đó là vấn đề gốc và khớp mục tiêu của bạn</td></tr>
+      <tr><td>Lo thiên kiến làm hỏng quyết định</td><td>#15 Chất vấn giả định</td><td>Đưa ý của bạn rồi nhờ AI đề xuất phương án khác, đừng nhờ nó cải thiện ý cũ</td></tr>
+      <tr><td>Lập kế hoạch năm</td><td>#17 Quy tắc mục tiêu</td><td>Hỏi “điều gì phải đúng để mục tiêu lớn hơn khả thi?”; kế hoạch cộng vừa đúng mục tiêu thì chưa đủ đệm</td></tr>
+      <tr><td>Mải việc tác nghiệp, mất tầm nhìn</td><td>#7 Rà soát quý</td><td>Chọn vài câu hỏi trong bốn động lực, viết bằng giấy bút trước rồi nhờ AI phỏng vấn</td></tr>
+      <tr><td>Kế hoạch tốt nhưng không thành việc</td><td>#8 Bốn nền tảng thực thi</td><td>Đặt mốc 30 ngày, rồi chặn lịch cho các việc đó</td></tr>
+      <tr><td>Giao việc mà đội đang quá tải</td><td>#8 Ngôn ngữ chung và #12</td><td>Hỏi “bạn sẽ nói không với việc gì để nói có việc này?”; đối chiếu với 20% ưu tiên của người đó</td></tr>
+      <tr><td>Tuyển người hoặc viết lại mô tả công việc</td><td>#12 Quy tắc 20%</td><td>Xác định 20% việc tạo ra 80% kết quả của vai trò đó</td></tr>
+      <tr><td>Nhân viên hay đẩy việc suy nghĩ lên sếp</td><td>#14 Thinking leverage</td><td>Khi họ hỏi, hỏi lại “bạn nghĩ nên làm gì?”</td></tr>
+      <tr><td>Quá nhiều việc lặp, thủ tục thừa</td><td>#13 Năm bước của Musk</td><td>Hỏi lại từng yêu cầu: nó từ đâu ra, có cần giữ không</td></tr>
+      <tr><td>Không biết tổ chức nên bắt đầu ở đâu</td><td>#11 Bảng sẵn sàng</td><td>Chấm bảy chủ đề từ 1 đến 3 điểm, đối chiếu mức điểm</td></tr>
+      <tr><td>Muốn xin duyệt một sáng kiến AI</td><td>#9 Năm bước thu hút ủng hộ</td><td>Bước 1: gắn với một vấn đề kinh doanh, không bắt đầu từ công cụ</td></tr>
+      <tr><td>Đội phản ứng với AI mỗi người một khác</td><td>#10 Đường cong chấp nhận</td><td>Bắt đầu với nhóm sẵn lòng nhất, giúp họ có giá trị rồi mới sang nhóm kế</td></tr>
+      <tr><td>Có người lo mất việc, lo dữ liệu</td><td>#9 (xác nhận mối lo) và #16</td><td>Hỏi ba câu: có thể được gì, mặt trái là gì, nên đi tiếp để đánh giá hay tạm dừng</td></tr>
+      <tr><td>Sắp đưa dữ liệu nhạy cảm vào AI</td><td>#16 Bảy rủi ro</td><td>Hỏi chính bạn: nếu thứ này bị công bố ra ngoài, bạn có chấp nhận không?</td></tr>
+    </tbody>
+  </table>
+  <h3>Khi nào không nên dùng</h3>
+  <p class="note">Mục có đánh dấu (sách) là tác giả nói rõ; (mình suy ra) là cách đọc của người phân tích. Số là số của thẻ.</p>
+  <table>
+    <thead><tr><th>Thẻ</th><th>Không dùng, hoặc dùng thận trọng khi</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Việc nhỏ, dễ đảo ngược; bảy bước là quá nặng (mình suy ra)</td></tr>
+      <tr><td>2</td><td>Không phải lời nhắc nào cũng cần đủ bảy thành phần (mình suy ra)</td></tr>
+      <tr><td>3</td><td>Đừng để Challenger hay bất kỳ persona nào quyết định thay bạn (sách)</td></tr>
+      <tr><td>4</td><td>Đừng dùng làm thước đo đánh giá nhân viên (mình suy ra)</td></tr>
+      <tr><td>5</td><td>Đừng tin vòng quay tự chạy khi kéo cả tổ chức; sách nói đơn giản không có nghĩa là dễ (sách)</td></tr>
+      <tr><td>6</td><td>Khi đã quen, tự viết lời nhắc có thể nhanh hơn (mình suy ra)</td></tr>
+      <tr><td>7</td><td>Đây không phải cuộc họp tác nghiệp, và không cần trả lời hết mọi câu hỏi (sách)</td></tr>
+      <tr><td>8</td><td>Sách không nêu rõ lúc nào không dùng; chỉ có ý nghĩa sau khi đã có kế hoạch (mình suy ra)</td></tr>
+      <tr><td>9</td><td>Thử nghiệm cá nhân nhỏ không cần đủ năm bước (mình suy ra)</td></tr>
+      <tr><td>10</td><td>Với nhóm vài người, các tỷ lệ phần trăm ít ý nghĩa (mình suy ra)</td></tr>
+      <tr><td>11</td><td>Đây là hướng dẫn chung, không phải chẩn đoán (sách)</td></tr>
+      <tr><td>12</td><td>Phần 80% còn lại xử lý bằng thẻ 13, đừng cố nhồi vào 20% (sách)</td></tr>
+      <tr><td>13</td><td>Đừng bỏ những việc bắt buộc về pháp lý hay an toàn (mình suy ra)</td></tr>
+      <tr><td>14</td><td>Khi người đó cần hướng dẫn chứ không cần câu hỏi, hãy đưa đáp án kèm lý do (sách)</td></tr>
+      <tr><td>15</td><td>Đừng nhờ AI “làm tốt hơn” ý cũ khi mục đích là tìm ý mới (sách)</td></tr>
+      <tr><td>16</td><td>Ngành có quy định hạn chế AI: kiểm tra phạm vi cấm trước khi dùng (sách, chương 13)</td></tr>
+      <tr><td>17</td><td>Sách không đưa công thức cho mức đệm, tùy loại doanh nghiệp; không có bằng chứng dùng chung (sách)</td></tr>
+      <tr><td>18</td><td>Nếu kết quả kém, xem lại cách nói chuyện trước khi kết luận AI không hợp (sách)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="chapter-break">Phần 5 — Bảng tóm tắt một trang</h2>
+  <p class="step">BƯỚC 5/5 — Bảng tóm tắt (USE)</p>
+  <p class="note">Xanh lục: dùng cho cá nhân. Tím: dùng cho tổ chức. Vai nền cho mọi thẻ: bạn là Thought Leader đưa bối cảnh và phán đoán, AI là Thought Partner; quyết định cuối thuộc về bạn.</p>
+  <p class="zone">Dùng AI cho chính bạn</p>
+  <div class="grid">
+    <div class="cs i"><div class="t">#18 Năm tình huống</div><div class="f">Tư duy chiến lược · Quyết định · Soạn nội dung · Ý tưởng · Phân tích</div><div class="w">Dùng khi chưa biết dùng AI vào việc nào trước.</div></div>
+    <div class="cs i"><div class="t">#2 Lời nhắc tốt</div><div class="f">Nhiệm vụ · Bối cảnh · Persona · Yêu cầu · Giới hạn · Vì sao · Phỏng vấn</div><div class="w">Dùng khi kết quả AI nhạt, thua tự làm.</div></div>
+    <div class="cs i"><div class="t">#3 Ba persona</div><div class="f">Rút ý → Interviewer<br>Gói ý → Communicator<br>Thử ý → Challenger</div><div class="w">Dùng trước khi trình bày hay chốt kế hoạch.</div></div>
+    <div class="cs i"><div class="t">#6 Khung 3 bước</div><div class="f">Phỏng vấn → Tạo lời nhắc → Chạy lời nhắc</div><div class="w">Dùng khi gặp việc mới, chưa biết bắt đầu từ đâu.</div></div>
+    <div class="cs i"><div class="t">#5 Vòng quay</div><div class="f">Hỏi “AI giúp việc này thế nào?” → Nhận ra → Thử → Kết quả ↻</div><div class="w">Làm thành thói quen hằng ngày.</div></div>
+    <div class="cs i"><div class="t">#4 Đường cong</div><div class="f">Bóng đèn → Thực tế → Có đà → Tăng tốc → Mở rộng</div><div class="w">Dùng khi nản: bậc “thực tế” là chuyện bình thường.</div></div>
+    <div class="cs i"><div class="t">#16 Bảy rủi ro</div><div class="f">Mất việc · Thiên kiến · Ảo giác · Riêng tư · Quan hệ với máy · Bỏ vai dẫn dắt · Ngày tận thế</div><div class="w">Xem trước khi đưa dữ liệu nhạy cảm vào AI.</div></div>
+  </div>
+  <p class="zone">Nghĩ và quyết định cùng AI</p>
+  <div class="grid">
+    <div class="cs i"><div class="t">#1 Quyết định 7 bước</div><div class="f">Mục tiêu → Người liên quan → Thông tin → Phương án → Rủi ro → Quyết định → Kết quả</div><div class="w">Dùng khi có một quyết định quan trọng.</div></div>
+    <div class="cs i"><div class="t">#15 Chất vấn giả định</div><div class="f">Phân tích dữ liệu · Mô phỏng · Devil’s Advocate · Premortem</div><div class="w">Dùng khi sắp chốt: nhờ AI tìm phương án khác, đừng chỉ chỉnh ý cũ.</div></div>
+    <div class="cs i"><div class="t">#17 Mục tiêu có đệm</div><div class="f">Kế hoạch cộng vừa đúng mục tiêu? → Nâng lên, thêm đệm</div><div class="w">Dùng khi lập kế hoạch năm.</div></div>
+  </div>
+  <p class="zone">Dẫn dắt người và kế hoạch</p>
+  <div class="grid">
+    <div class="cs o"><div class="t">#7 Rà soát quý</div><div class="f">Chiến lược · Thực thi · Con người · Công nghệ</div><div class="w">Mỗi quý, khi mải việc tác nghiệp.</div></div>
+    <div class="cs o"><div class="t">#8 Bốn nền tảng thực thi</div><div class="f">Mốc 30 ngày · Chặn lịch · Ngôn ngữ ưu tiên · Buổi một-một</div><div class="w">Sau mỗi buổi rà soát, khi kế hoạch không thành việc.</div></div>
+    <div class="cs o"><div class="t">#12 Việc 20%</div><div class="f">Giao việc → “Ưu tiên hay phân tâm?”</div><div class="w">Dùng khi tuyển người, viết mô tả công việc, giao việc.</div></div>
+    <div class="cs o"><div class="t">#14 Thinking leverage</div><div class="f">Hỏi lại → Nói vì sao → Nêu hậu quả</div><div class="w">Dùng khi nhân viên đẩy việc nghĩ lên bạn.</div></div>
+    <div class="cs o"><div class="t">#13 Năm bước của Musk</div><div class="f">Hỏi lại → Bỏ → Đơn giản → Tăng tốc → Tự động hóa</div><div class="w">Dùng trước khi tự động hóa việc lặp lại.</div></div>
+  </div>
+  <p class="zone">Đưa AI vào tổ chức</p>
+  <div class="grid">
+    <div class="cs o"><div class="t">#11 Mức sẵn sàng</div><div class="f">7–11 → năng suất nhân viên<br>12–18 → thêm hiệu quả vận hành<br>19–21 → cân bằng trong và ngoài</div><div class="w">Dùng khi chọn điểm bắt đầu cho tổ chức.</div></div>
+    <div class="cs o"><div class="t">#10 Đường cong chấp nhận</div><div class="f">2,5% → 13,5% → 34% → 34% → 16%</div><div class="w">Đi từng nhóm một, từ nhóm sẵn lòng nhất.</div></div>
+    <div class="cs o"><div class="t">#9 Thu hút ủng hộ</div><div class="f">Vấn đề → Tình huống → Người liên quan → Cùng viết → Dẫn dắt</div><div class="w">Dùng khi muốn xin duyệt một sáng kiến AI.</div></div>
+  </div>
+
+  <h2>Việc nên kiểm chứng ngoài sách</h2>
+  <p class="note">Chưa chạy bước Kiểm chứng (Verify) trong phiên này; đây là danh sách việc nên kiểm tra, rút từ các mục “Cần kiểm chứng” ở Phần 2.</p>
+  <ul>
+    <li>Quy trình 7 bước và bảy thành phần lời nhắc (thẻ 1, 2): sách chưa có bằng chứng đối chứng về kết quả.</li>
+    <li>Con số hội đồng AI đoán đúng 91% câu hỏi (thẻ 3): lời kể của một CEO, cần nguồn độc lập.</li>
+    <li>Ca EMC và nghiên cứu trên Harvard Business Review tháng 3–4/2024 (thẻ 15): sách không đưa chi tiết nghiên cứu.</li>
+    <li>Tăng trưởng doanh thu của Primally Pure từ 7 lên khoảng 50 triệu đô la (thẻ 8): lời kể của CEO.</li>
+    <li>Chủ đề “Risk AI Disruption” và các ngưỡng điểm 7–11, 12–18, 19–21 (thẻ 11): sách không giải thích cách chấm.</li>
+  </ul>
+</main>
+</body>
+</html>
